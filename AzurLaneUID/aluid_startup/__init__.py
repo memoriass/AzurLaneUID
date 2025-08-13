@@ -1,14 +1,12 @@
 from gsuid_core.logger import logger
-from gsuid_core.sv import SV
+from gsuid_core.server import on_core_shutdown, on_core_start
 
 from ..utils.download_resource import download_al_resource
 from ..utils.resource_path import init_dir
 from ..version import AzurLaneUID_version
 
-sv_startup = SV("碧蓝启动")
 
-
-@sv_startup.on_startup
+@on_core_start
 async def startup_init():
     """插件启动初始化"""
     logger.info(f"AzurLaneUID v{AzurLaneUID_version} 正在启动...")
@@ -33,7 +31,7 @@ async def startup_init():
         logger.error(f"AzurLaneUID 启动失败: {e}")
 
 
-@sv_startup.on_shutdown
+@on_core_shutdown
 async def shutdown_cleanup():
     """插件关闭清理"""
     logger.info("AzurLaneUID 正在关闭...")

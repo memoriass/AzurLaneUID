@@ -4,7 +4,8 @@ from gsuid_core.bot import Bot
 from gsuid_core.logger import logger
 from gsuid_core.models import Event
 from gsuid_core.sv import SV
-from gsuid_core.utils.database.api import bind_uid, delete_uid, get_uid
+from gsuid_core.utils.database.api import get_uid
+from gsuid_core.utils.database.models import GsBind
 
 from ..utils.error_reply import get_error_reply
 
@@ -23,21 +24,28 @@ async def bind_azur_lane_uid(bot: Bot, ev: Event):
         return
 
     # 验证UID格式（假设UID为9位数字）
-    if not re.match(r'^\d{9}$', uid):
+    if not re.match(r"^\d{9}$", uid):
         await bot.send(get_error_reply("INVALID_UID"))
         return
 
     try:
         # 绑定UID
-        result = await bind_uid(
-            bot=bot,
-            ev=ev,
+        result = await GsBind.insert_uid(
+            user_id=ev.user_id,
+            bot_id=ev.bot_id,
             uid=uid,
-            game_name="AzurLaneUID"
+            group_id=ev.group_id,
+            game_name="al",
         )
 
-        if result:
+        if result == 0:
             await bot.send(f"✅ 绑定成功！\nUID: {uid}")
+        elif result == -2:
+            await bot.send("❌ 该UID已经被绑定过了")
+        elif result == -1:
+            await bot.send("❌ UID格式不正确")
+        elif result == -3:
+            await bot.send("❌ UID必须为数字")
         else:
             await bot.send(get_error_reply("BIND_FAILED"))
 
@@ -53,15 +61,17 @@ async def unbind_azur_lane_uid(bot: Bot, ev: Event):
 
     try:
         # 获取当前绑定的UID
-        current_uid = await get_uid(bot, ev, "AzurLaneUID")
+        current_uid = await GsBind.get_uid_by_game(ev.user_id, ev.bot_id, "al")
         if not current_uid:
             await bot.send(get_error_reply("USER_NOT_BOUND"))
             return
 
         # 删除绑定
-        result = await delete_uid(bot, ev, "AzurLaneUID")
+        result = await GsBind.delete_uid(
+            user_id=ev.user_id, bot_id=ev.bot_id, uid=current_uid, game_name="al"
+        )
 
-        if result:
+        if result == 0:
             await bot.send(f"✅ 解绑成功！\n已解绑UID: {current_uid}")
         else:
             await bot.send("❌ 解绑失败，请稍后重试")
@@ -78,7 +88,7 @@ async def get_user_info(bot: Bot, ev: Event):
 
     try:
         # 获取当前绑定的UID
-        current_uid = await get_uid(bot, ev, "AzurLaneUID")
+        current_uid = await GsBind.get_uid_by_game(ev.user_id, ev.bot_id, "al")
 
         if not current_uid:
             await bot.send(get_error_reply("USER_NOT_BOUND"))
@@ -101,4 +111,4 @@ async def get_user_info(bot: Bot, ev: Event):
 
     except Exception as e:
         logger.error(f"获取用户信息失败: {e}")
-        await bot.send("❌ 获取用户信息失败，请稍后重试")        await bot.send("❌ 获取用户信息失败，请稍后重试")
+        await bot.send("❌ 获取用户信息失败，请稍后重试")
