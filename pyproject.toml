@@ -5,10 +5,9 @@ description = "碧蓝航线UID插件，提供舰船、装备查询等功能"
 readme = "README.md"
 requires-python = ">=3.10, <4.0"
 dependencies = [
-    "httpx",
-    "Pillow",
-    "beautifulsoup4",
-    "lxml"
+    "aiohttp>=3.8.0",
+    "httpx>=0.24.0",
+    "Pillow>=9.0.0"
 ]
 
 [project.urls]

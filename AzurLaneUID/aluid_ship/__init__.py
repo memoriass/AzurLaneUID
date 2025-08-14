@@ -3,93 +3,71 @@ from gsuid_core.logger import logger
 from gsuid_core.models import Event
 from gsuid_core.sv import SV
 
-from ..utils.alias import alias_manager
-from ..utils.api import api
 from ..utils.error_reply import get_error_reply
+from ..utils.map import alias_to_ship_name, get_ship_info
+from ..utils.map.alias_map import search_ship_by_keyword
+from .draw_ship_info import draw_ship_info_card
 
 sv_ship_query = SV("碧蓝舰船查询")
 
 
 @sv_ship_query.on_prefix(("舰船", "船", "角色"))
 async def search_ship_info(bot: Bot, ev: Event):
-    """查询舰船信息"""
+    """
+    查询舰船信息
+    支持别名查询，如：企业/塔塔开、贝尔法斯特/贝爷、克利夫兰/克爹等
+    """
     logger.info("开始执行[舰船查询]")
 
     # 获取舰船名称
     ship_name = ev.text.strip()
     if not ship_name:
-        await bot.send(get_error_reply("MISSING_PARAMETER"))
+        await bot.send(
+            "❌ 请输入舰船名称\n例如：al舰船 企业\n💡 支持别名查询：贝爷、克爹、塔塔开等"
+        )
         return
 
     try:
-        # 使用别名系统解析舰船名称
-        resolved_name = alias_manager.resolve_ship_name(ship_name)
+        # 尝试通过别名获取正式舰船名称
+        actual_ship_name = alias_to_ship_name(ship_name)
+        if actual_ship_name:
+            logger.info(f"通过别名 '{ship_name}' 找到舰船: {actual_ship_name}")
+            ship_name = actual_ship_name
+        else:
+            # 如果没有找到精确匹配，尝试模糊搜索
+            similar_ships = search_ship_by_keyword(ship_name)
+            if similar_ships:
+                if len(similar_ships) == 1:
+                    # 只有一个匹配结果，直接使用
+                    ship_name = similar_ships[0]
+                    logger.info(
+                        f"通过模糊搜索 '{ev.text.strip()}' 找到舰船: {ship_name}"
+                    )
+                elif len(similar_ships) <= 5:
+                    # 多个匹配结果，提示用户选择
+                    suggestions = "、".join(similar_ships)
+                    await bot.send(
+                        f"❓ 找到多个相似舰船：{suggestions}\n请输入更具体的名称"
+                    )
+                    return
+                else:
+                    # 太多匹配结果，只显示前5个
+                    suggestions = "、".join(similar_ships[:5])
+                    await bot.send(
+                        f"❓ 找到多个相似舰船：{suggestions}...\n请输入更具体的名称"
+                    )
+                    return
 
-        if not resolved_name:
-            # 如果没有找到匹配，提供建议
-            suggestions = alias_manager.get_ship_suggestions(ship_name)
-            if suggestions:
-                suggestion_text = "、".join(suggestions[:3])
-                await bot.send(
-                    f"❌ 未找到舰船「{ship_name}」\n💡 你是否想查询：{suggestion_text}"
-                )
-            else:
-                await bot.send(get_error_reply("SHIP_NOT_FOUND"))
-            return
+        # 生成舰船信息卡片
+        result = await draw_ship_info_card(ship_name, ev)
 
-        logger.info(f"舰船名称解析: {ship_name} -> {resolved_name}")
-
-        # 搜索舰船信息
-        ship_info = await api.search_ship(resolved_name)
-
-        if not ship_info:
-            await bot.send(get_error_reply("SHIP_NOT_FOUND"))
-            return
-
-        # 构建回复消息
-        reply_msg = format_ship_info(ship_info, resolved_name, ship_name)
-        await bot.send(reply_msg)
+        if isinstance(result, str):
+            # 返回错误信息
+            await bot.send(result)
+        else:
+            # 返回图片
+            await bot.send(result)
 
     except Exception as e:
         logger.error(f"舰船查询失败: {e}")
         await bot.send(get_error_reply("SHIP_DATA_ERROR"))
-
-
-def format_ship_info(ship_info: dict, resolved_name: str, original_query: str) -> str:
-    """格式化舰船信息"""
-    msg_parts = []
-
-    # 基本信息
-    ship_name = ship_info.get("name", resolved_name)
-    msg_parts.append(f"🚢 舰船名称：{ship_name}")
-
-    # 如果使用了别名，显示别名信息
-    if original_query.lower() != resolved_name.lower():
-        msg_parts.append(f"🔍 查询别名：{original_query}")
-
-    if ship_info.get("type"):
-        msg_parts.append(f"⚓ 舰船类型：{ship_info['type']}")
-
-    if ship_info.get("rarity"):
-        msg_parts.append(f"⭐ 稀有度：{ship_info['rarity']}")
-
-    if ship_info.get("faction"):
-        msg_parts.append(f"🏴 阵营：{ship_info['faction']}")
-
-    # 属性信息
-    if ship_info.get("stats"):
-        msg_parts.append("\n📊 属性信息：")
-        for stat_name, stat_value in ship_info["stats"].items():
-            msg_parts.append(f"  {stat_name}：{stat_value}")
-
-    # 技能信息
-    if ship_info.get("skills"):
-        msg_parts.append("\n🎯 技能信息：")
-        for skill in ship_info["skills"]:
-            msg_parts.append(f"  {skill}")
-
-    # 描述信息
-    if ship_info.get("description"):
-        msg_parts.append(f"\n📝 描述：{ship_info['description']}")
-
-    return "\n".join(msg_parts)

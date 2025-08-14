@@ -1,0 +1,45 @@
+{
+  "push_enabled": true,
+  "check_interval": 30,
+  "last_announcement_ids": [],
+  "sources": {
+    "wiki": {
+      "enabled": true,
+      "url": "https://wiki.biligame.com/blhx/%E6%96%B0%E9%97%BB%E5%85%AC%E5%91%8A",
+      "priority": 1
+    },
+    "weibo": {
+      "enabled": true,
+      "uid": "3109024135",
+      "priority": 2
+    },
+    "bilibili": {
+      "enabled": true,
+      "uid": "233114659",
+      "priority": 3
+    }
+  },
+  "filter": {
+    "keywords": [
+      "公告",
+      "维护",
+      "更新",
+      "活动",
+      "新增",
+      "开启",
+      "即将",
+      "限时"
+    ],
+    "exclude_keywords": [
+      "测试",
+      "内测"
+    ]
+  },
+  "push_settings": {
+    "max_title_length": 50,
+    "max_content_length": 200,
+    "include_images": true,
+    "delay_between_pushes": 3
+  },
+  "test_key": "test_value"
+}

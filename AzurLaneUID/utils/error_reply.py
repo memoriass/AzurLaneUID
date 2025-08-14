@@ -17,14 +17,6 @@ SHIP_DATA_ERROR = "舰船数据获取失败"
 EQUIPMENT_NOT_FOUND = "未找到该装备，请检查装备名称"
 EQUIPMENT_DATA_ERROR = "装备数据获取失败"
 
-# 兵装相关错误
-AUGMENT_NOT_FOUND = "未找到该兵装，请检查兵装名称"
-AUGMENT_DATA_ERROR = "兵装数据获取失败"
-
-# 排行榜相关错误
-RANKING_NOT_FOUND = "未找到排行榜信息，请稍后重试"
-RANKING_DATA_ERROR = "排行榜数据获取失败"
-
 # 用户相关错误
 USER_NOT_BOUND = "您还未绑定UID，请先使用 'al绑定 [UID]' 进行绑定"
 INVALID_UID = "UID格式不正确，请检查后重试"

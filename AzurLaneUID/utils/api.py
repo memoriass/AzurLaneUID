@@ -11,7 +11,12 @@ from urllib.parse import quote
 import httpx
 from bs4 import BeautifulSoup
 
-from .al_config import al_config
+from .al_config import (
+    AZUR_LANE_WIKI_BASE_URL,
+    EQUIPMENT_GALLERY_URL,
+    REQUEST_TIMEOUT,
+    SHIP_GALLERY_URL,
+)
 from .error_reply import get_error_reply
 
 
@@ -19,8 +24,8 @@ class AzurLaneAPI:
     """碧蓝航线API类"""
 
     def __init__(self):
-        self.base_url = al_config.get_config("AzurLaneWikiBaseUrl").data
-        self.timeout = int(al_config.get_config("RequestTimeout").data)
+        self.base_url = AZUR_LANE_WIKI_BASE_URL
+        self.timeout = REQUEST_TIMEOUT
         self.session = None
 
     async def _get_session(self) -> httpx.AsyncClient:

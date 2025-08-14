@@ -11,8 +11,10 @@ IMAGE_PATH = MAIN_PATH / "image"
 
 RESOURCE_PATH = MAIN_PATH / "resource"
 SHIP_ICON_PATH = RESOURCE_PATH / "ship_icon"
+SHIP_CARD_PATH = RESOURCE_PATH / "ship_card"
 EQUIPMENT_ICON_PATH = RESOURCE_PATH / "equipment_icon"
 SHIP_COLLECTION_PATH = RESOURCE_PATH / "ship_collection"
+FONT_PATH = RESOURCE_PATH / "fonts"
 
 
 def init_dir():
@@ -24,8 +26,10 @@ def init_dir():
         IMAGE_PATH,  # 图片资源
         RESOURCE_PATH,
         SHIP_ICON_PATH,
+        SHIP_CARD_PATH,
         EQUIPMENT_ICON_PATH,
         SHIP_COLLECTION_PATH,
+        FONT_PATH,
     ]:
         i.mkdir(parents=True, exist_ok=True)
 

@@ -3,86 +3,72 @@ from gsuid_core.logger import logger
 from gsuid_core.models import Event
 from gsuid_core.sv import SV
 
-from ..utils.alias import alias_manager
-from ..utils.api import api
 from ..utils.error_reply import get_error_reply
+from ..utils.name_convert import alias_to_equipment_name, search_equipment_by_keyword
+from .draw_equipment_info import draw_equipment_info_card
 
 sv_equipment_query = SV("碧蓝装备查询")
 
 
 @sv_equipment_query.on_prefix(("装备", "武器", "设备"))
 async def search_equipment_info(bot: Bot, ev: Event):
-    """查询装备信息"""
+    """
+    查询装备信息
+    支持别名查询，如：彩秋月、贝爷炮、克爹炮、MK6等
+    """
     logger.info("开始执行[装备查询]")
 
     # 获取装备名称
     equipment_name = ev.text.strip()
     if not equipment_name:
-        await bot.send(get_error_reply("MISSING_PARAMETER"))
+        await bot.send(
+            "❌ 请输入装备名称\n例如：al装备 127mm高平炮\n💡 支持别名查询：彩秋月、贝爷炮、MK6等"
+        )
         return
 
     try:
-        # 使用别名系统解析装备名称
-        resolved_name = alias_manager.resolve_equipment_name(equipment_name)
+        # 尝试通过别名获取正式装备名称
+        actual_equipment_name = alias_to_equipment_name(equipment_name)
+        if actual_equipment_name:
+            logger.info(
+                f"通过别名 '{equipment_name}' 找到装备: {actual_equipment_name}"
+            )
+            equipment_name = actual_equipment_name
+        else:
+            # 如果没有找到精确匹配，尝试模糊搜索
+            similar_equipment = search_equipment_by_keyword(equipment_name)
+            if similar_equipment:
+                if len(similar_equipment) == 1:
+                    # 只有一个匹配结果，直接使用
+                    equipment_name = similar_equipment[0]
+                    logger.info(
+                        f"通过模糊搜索 '{ev.text.strip()}' 找到装备: {equipment_name}"
+                    )
+                elif len(similar_equipment) <= 5:
+                    # 多个匹配结果，提示用户选择
+                    suggestions = "、".join(similar_equipment)
+                    await bot.send(
+                        f"❓ 找到多个相似装备：{suggestions}\n请输入更具体的名称"
+                    )
+                    return
+                else:
+                    # 太多匹配结果，只显示前5个
+                    suggestions = "、".join(similar_equipment[:5])
+                    await bot.send(
+                        f"❓ 找到多个相似装备：{suggestions}...\n请输入更具体的名称"
+                    )
+                    return
 
-        if not resolved_name:
-            # 如果没有找到匹配，提供建议
-            suggestions = alias_manager.get_equipment_suggestions(equipment_name)
-            if suggestions:
-                suggestion_text = "、".join(suggestions[:3])
-                await bot.send(
-                    f"❌ 未找到装备「{equipment_name}」\n💡 你是否想查询：{suggestion_text}"
-                )
-            else:
-                await bot.send(get_error_reply("EQUIPMENT_NOT_FOUND"))
-            return
+        # 生成装备信息卡片
+        result = await draw_equipment_info_card(equipment_name, ev)
 
-        logger.info(f"装备名称解析: {equipment_name} -> {resolved_name}")
-
-        # 搜索装备信息
-        equipment_info = await api.search_equipment(resolved_name)
-
-        if not equipment_info:
-            await bot.send(get_error_reply("EQUIPMENT_NOT_FOUND"))
-            return
-
-        # 构建回复消息
-        reply_msg = format_equipment_info(equipment_info, resolved_name, equipment_name)
-        await bot.send(reply_msg)
+        if isinstance(result, str):
+            # 返回错误信息
+            await bot.send(result)
+        else:
+            # 返回图片
+            await bot.send(result)
 
     except Exception as e:
         logger.error(f"装备查询失败: {e}")
         await bot.send(get_error_reply("EQUIPMENT_DATA_ERROR"))
-
-
-def format_equipment_info(
-    equipment_info: dict, resolved_name: str, original_query: str
-) -> str:
-    """格式化装备信息"""
-    msg_parts = []
-
-    # 基本信息
-    equipment_name = equipment_info.get("name", resolved_name)
-    msg_parts.append(f"⚙️ 装备名称：{equipment_name}")
-
-    # 如果使用了别名，显示别名信息
-    if original_query.lower() != resolved_name.lower():
-        msg_parts.append(f"🔍 查询别名：{original_query}")
-
-    if equipment_info.get("type"):
-        msg_parts.append(f"🔧 装备类型：{equipment_info['type']}")
-
-    if equipment_info.get("rarity"):
-        msg_parts.append(f"⭐ 稀有度：{equipment_info['rarity']}")
-
-    # 属性信息
-    if equipment_info.get("stats"):
-        msg_parts.append("\n📊 属性信息：")
-        for stat_name, stat_value in equipment_info["stats"].items():
-            msg_parts.append(f"  {stat_name}：{stat_value}")
-
-    # 描述信息
-    if equipment_info.get("description"):
-        msg_parts.append(f"\n📝 描述：{equipment_info['description']}")
-
-    return "\n".join(msg_parts)
