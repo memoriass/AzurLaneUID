@@ -7,6 +7,7 @@ MAIN_PATH = get_res_path("AzurLaneUID")
 GUIDE_PATH = MAIN_PATH / "guide"
 SHIP_PATH = MAIN_PATH / "ship"
 EQUIPMENT_PATH = MAIN_PATH / "equipment"
+AUGMENT_PATH = MAIN_PATH / "augment"
 IMAGE_PATH = MAIN_PATH / "image"
 
 RESOURCE_PATH = MAIN_PATH / "resource"
@@ -23,6 +24,7 @@ def init_dir():
         GUIDE_PATH,
         SHIP_PATH,  # 舰船图鉴
         EQUIPMENT_PATH,  # 装备图鉴
+        AUGMENT_PATH,  # 兵装图鉴
         IMAGE_PATH,  # 图片资源
         RESOURCE_PATH,
         SHIP_ICON_PATH,

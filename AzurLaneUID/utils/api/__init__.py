@@ -1,0 +1,65 @@
+"""
+碧蓝航线API统一接口
+集中管理所有API相关功能，提供统一的调用接口
+"""
+
+# 导入API常量
+from .api import *
+
+# 导入API请求类
+from .request import BaseALApi
+
+# 创建全局API实例 - 统一接口
+api = BaseALApi()
+
+
+# 统一的API接口函数
+async def get_ship_data(name: str):
+    """获取舰船数据 - 统一接口"""
+    return await api.get_wiki_ship_index(name)
+
+
+async def get_equipment_data(name: str):
+    """获取装备数据 - 统一接口"""
+    return await api.get_wiki_equipment_index(name)
+
+
+async def get_augment_data(name: str):
+    """获取特殊兵装数据 - 统一接口"""
+    return await api.get_wiki_augment_index(name)
+
+
+async def search_ship(name: str):
+    """搜索舰船 - 统一接口"""
+    return await api.search_ship(name)
+
+
+async def search_equipment(name: str):
+    """搜索装备 - 统一接口"""
+    return await api.search_equipment(name)
+
+
+async def search_augment(name: str):
+    """搜索特殊兵装 - 统一接口"""
+    return await api.search_augment(name)
+
+
+async def close_api():
+    """关闭API会话 - 统一接口"""
+    return await api.close()
+
+
+# 导出统一接口
+__all__ = [
+    # API类和实例
+    "BaseALApi",
+    "api",
+    # 统一接口函数
+    "get_ship_data",
+    "get_equipment_data",
+    "get_augment_data",
+    "search_ship",
+    "search_equipment",
+    "search_augment",
+    "close_api",
+]

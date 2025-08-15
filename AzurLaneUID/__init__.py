@@ -34,14 +34,15 @@ def load_modules():
     """延迟加载所有功能模块"""
     try:
         from . import aluid_announcement  # 公告推送
-        from . import aluid_charinfo  # 舰船信息查询 (gscore架构)
-        from . import aluid_equipinfo  # 装备信息查询 (gscore架构)
+        from . import aluid_augment  # 特殊兵装查询
         from . import aluid_equipment  # 装备查询
         from . import aluid_help  # 帮助系统
         from . import aluid_leaderboard  # 井号榜查询
         from . import aluid_ship  # 舰船查询
 
         # 暂时禁用有问题的模块
+        # from . import aluid_charinfo  # 舰船信息查询 (gscore架构) - 模块不存在
+        # from . import aluid_equipinfo  # 装备信息查询 (gscore架构) - 模块不存在
         # from . import aluid_user    # 用户绑定 - 数据库API不兼容
 
         return True

@@ -1,0 +1,73 @@
+{
+  "基础服务": {
+    "desc": "一些基础的查询功能",
+    "data": [
+      {
+        "name": "舰船查询",
+        "desc": "查询指定舰船的详细信息",
+        "eg": "舰船 企业",
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "装备查询",
+        "desc": "查询指定装备的详细信息",
+        "eg": "装备 三联装406mm主炮Mk6",
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "兵装查询",
+        "desc": "查询指定兵装的详细信息",
+        "eg": "兵装 一式穿甲弹",
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      }
+    ]
+  },
+  "用户功能": {
+    "desc": "用户绑定和管理功能",
+    "data": [
+      {
+        "name": "绑定UID",
+        "desc": "绑定碧蓝航线UID",
+        "eg": "绑定 123456789",
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "解绑UID",
+        "desc": "解绑当前UID",
+        "eg": "解绑",
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "我的信息",
+        "desc": "查看绑定信息",
+        "eg": "我的信息",
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      }
+    ]
+  },
+  "其他功能": {
+    "desc": "其他实用功能",
+    "data": [
+      {
+        "name": "帮助信息",
+        "desc": "查看插件帮助信息",
+        "eg": "帮助",
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      }
+    ]
+  }
+}
