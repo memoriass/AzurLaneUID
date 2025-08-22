@@ -39,6 +39,7 @@ def load_modules():
         from . import aluid_help  # 帮助系统
         from . import aluid_leaderboard  # 井号榜查询
         from . import aluid_ship  # 舰船查询
+        from . import aluid_stage  # 地图关卡查询
 
         # 暂时禁用有问题的模块
         # from . import aluid_charinfo  # 舰船信息查询 (gscore架构) - 模块不存在
