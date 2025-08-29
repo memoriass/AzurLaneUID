@@ -1,11 +1,17 @@
+# ==================== API 配置常量 ====================
 # 碧蓝航线WIKI基础URL
-SOME_URL = "https://wiki.biligame.com/blhx"
-WIKI_API_URL = "https://wiki.biligame.com/blhx/api.php"
+AZUR_LANE_WIKI_BASE_URL = "https://wiki.biligame.com/blhx"
+SOME_URL = AZUR_LANE_WIKI_BASE_URL  # 兼容性别名
+WIKI_API_URL = AZUR_LANE_WIKI_BASE_URL + "/api.php"
 
 # 图鉴页面URL
-SHIP_GALLERY_URL = SOME_URL + "/舰船图鉴"
-EQUIPMENT_GALLERY_URL = SOME_URL + "/装备图鉴"
-AUGMENT_GALLERY_URL = SOME_URL + "/兵装图鉴"
+SHIP_GALLERY_URL = AZUR_LANE_WIKI_BASE_URL + "/舰船图鉴"
+EQUIPMENT_GALLERY_URL = AZUR_LANE_WIKI_BASE_URL + "/装备图鉴"
+AUGMENT_GALLERY_URL = AZUR_LANE_WIKI_BASE_URL + "/兵装图鉴"
+
+# 请求配置
+REQUEST_TIMEOUT = 30  # API请求的超时时间（秒）
+CACHE_EXPIRE_TIME = 3600  # 数据缓存的过期时间（秒）
 
 # 搜索API
 WIKI_SEARCH_API = WIKI_API_URL + "?action=opensearch&format=json&search={}&limit=10"

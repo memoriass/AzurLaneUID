@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 from .api import (
     AUGMENT_SEARCH_API,
     EQUIPMENT_SEARCH_API,
+    REQUEST_TIMEOUT,
     SHIP_SEARCH_API,
     SOME_URL,
     WIKI_IMAGE_API,
@@ -26,7 +27,8 @@ class BaseALApi:
         """获取HTTP会话"""
         if self.session is None or self.session.closed:
             self.session = aiohttp.ClientSession(
-                headers=self.headers, timeout=aiohttp.ClientTimeout(total=30)
+                headers=self.headers,
+                timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
             )
         return self.session
 

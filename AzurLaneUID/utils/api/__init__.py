@@ -51,6 +51,14 @@ async def close_api():
 
 # 导出统一接口
 __all__ = [
+    # API配置常量
+    "AZUR_LANE_WIKI_BASE_URL",
+    "SHIP_GALLERY_URL",
+    "EQUIPMENT_GALLERY_URL",
+    "AUGMENT_GALLERY_URL",
+    "REQUEST_TIMEOUT",
+    "CACHE_EXPIRE_TIME",
+    "SOME_URL",  # 兼容性别名
     # API类和实例
     "BaseALApi",
     "api",

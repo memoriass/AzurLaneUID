@@ -3,15 +3,6 @@ AzurLaneUID 工具模块
 提供API接口、配置管理、错误处理等工具函数
 """
 
-# 导入配置
-from .al_config import (
-    AZUR_LANE_WIKI_BASE_URL,
-    CACHE_EXPIRE_TIME,
-    EQUIPMENT_GALLERY_URL,
-    REQUEST_TIMEOUT,
-    SHIP_GALLERY_URL,
-)
-
 # 导入别名转换通用接口
 from .alias import (
     alias_to_augment_name,
@@ -24,8 +15,13 @@ from .alias import (
     is_alias,
 )
 
-# 导入API统一接口
+# 导入API统一接口和配置常量（从API模块统一管理）
 from .api import (
+    AZUR_LANE_WIKI_BASE_URL,
+    CACHE_EXPIRE_TIME,
+    EQUIPMENT_GALLERY_URL,
+    REQUEST_TIMEOUT,
+    SHIP_GALLERY_URL,
     BaseALApi,
     api,
     close_api,

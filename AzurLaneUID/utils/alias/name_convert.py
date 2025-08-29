@@ -80,9 +80,15 @@ def _process_special_version(
 
 def _find_alias_match(name: str, alias_data: Dict[str, List[str]]) -> str:
     """查找别名匹配"""
-    for key in alias_data:
-        if (name in key) or (name in alias_data[key]):
+    # 精确匹配 - 检查是否是正式名称
+    if name in alias_data:
+        return name
+
+    # 别名匹配 - 检查是否在别名列表中
+    for key, aliases in alias_data.items():
+        if name in aliases:
             return key
+
     return name
 
 
@@ -130,34 +136,26 @@ def alias_to_stage_name(stage_name: str) -> str:
     """地图关卡别名转换为正式名称"""
     stage_name = _clean_name(stage_name)
 
-    # 先尝试直接匹配
-    direct_match = _find_alias_match(stage_name, stage_alias_data)
-    if direct_match != stage_name:
-        return direct_match
+    # 首先尝试地图映射系统（数字ID转换）
+    try:
+        from ..map.stage_map import stage_id_to_name
 
-    # 处理困难模式标识
-    is_hard = any(
-        hard_mark in stage_name for hard_mark in ["困难", "hard", "Hard", "HARD"]
-    )
+        mapped_name = stage_id_to_name(stage_name)
+        if mapped_name:
+            return mapped_name
+    except ImportError:
+        pass
 
-    if is_hard:
-        # 移除困难标识
-        for hard_mark in ["困难", "hard", "Hard", "HARD"]:
-            stage_name = stage_name.replace(hard_mark, "")
-        stage_name = stage_name.strip()
+    # 精确匹配 - 检查是否是正式名称
+    if stage_name in stage_alias_data:
+        return stage_name
 
-        # 先尝试匹配基础名称，然后添加H
-        base_match = _find_alias_match(stage_name, stage_alias_data)
-        if base_match != stage_name:
-            # 如果基础名称有匹配，添加H后缀
-            if not base_match.endswith("H"):
-                return base_match + "H"
+    # 别名匹配 - 检查是否在别名列表中
+    for key, aliases in stage_alias_data.items():
+        if stage_name in aliases:
+            return key
 
-        # 如果没有基础匹配，直接添加H后缀
-        if not stage_name.endswith("H"):
-            stage_name = stage_name + "H"
-
-    return _find_alias_match(stage_name, stage_alias_data)
+    return stage_name
 
 
 # 通用别名转换接口
