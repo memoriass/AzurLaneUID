@@ -10,11 +10,12 @@ AUGMENT_PATH = MAIN_PATH / "augment"
 STAGE_MAPS_PATH = MAIN_PATH / "stage_maps"  # 地图关卡图片资源路径
 
 RESOURCE_PATH = MAIN_PATH / "resource"
-SHIP_ICON_PATH = RESOURCE_PATH / "ship_icon"
-EQUIPMENT_ICON_PATH = RESOURCE_PATH / "equipment_icon"
-SHIP_COLLECTION_PATH = RESOURCE_PATH / "ship_collection"
-SKILLS_PATH = RESOURCE_PATH / "skills"  # 技能图标
-UI_PATH = RESOURCE_PATH / "ui"  # UI
+SHIP_ICON_PATH = RESOURCE_PATH / "ship_icon"  # 舰船头像
+EQUIPMENT_ICON_PATH = RESOURCE_PATH / "equipment_icon"  # 装备图标
+AUGMENT_ICON_PATH = RESOURCE_PATH / "augment_icon"  # 兵装图标
+BG_RESOURCE_PATH = RESOURCE_PATH / "bg"  # 背景图片
+SKILLS_PATH = RESOURCE_PATH / "skills_icon"  # 技能图标
+UI_ICONS_PATH = RESOURCE_PATH / "ui_icons"  # UI
 
 
 def init_dir():
@@ -27,9 +28,10 @@ def init_dir():
         RESOURCE_PATH,
         SHIP_ICON_PATH,  # 舰船头像
         EQUIPMENT_ICON_PATH,  # 装备图像
+        AUGMENT_ICON_PATH,  # 兵装图标
         SKILLS_PATH,  # 技能图标
-        SHIP_COLLECTION_PATH,  # 舰船合集
-        UI_PATH,  # UI元素
+        UI_ICONS_PATH,  # UI元素
+        BG_RESOURCE_PATH,  # 背景图片
     ]:
         i.mkdir(parents=True, exist_ok=True)
 

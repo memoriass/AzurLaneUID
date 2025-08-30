@@ -1,0 +1,4898 @@
+{
+  "special_augments": [
+    {
+      "name": "超级彩虹锤1号",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 99,
+          "max_enhance": 99,
+          "retrofit": 0
+        },
+        "幸运": {
+          "initial": 9,
+          "max_enhance": 9,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "布里Full Charge！",
+        "effect_description": "战斗开始时，自身炮击、雷击、航空、防空、装填、机动、命中、反潜属性提高9"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "勇敢的美梦之枕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 7,
+          "max_enhance": 13,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "拉菲",
+        "skill_name": "所罗门的战神+",
+        "skill_description": "炮击有5%概率发动，8秒内自身炮击、装填、机动属性提升20.0%（40.0%）；战斗开始时，回复自身耐久4.0%（10.0%），并在8秒内降低自身航速，该效果结束后，自身炮击、雷击属性提高4.5%（12.0%），持续至战斗结束"
+      }
+    },
+    {
+      "name": "波涛与优雅的午后",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 8,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "贝尔法斯特",
+        "skill_name": "燃烧号令+",
+        "skill_description": "高爆弹伤害提高15.0%（25.0%），造成起火概率提高1.2%（3.0%）；自身对处于被点燃状态下的敌方角色造成的伤害上升6.0%（16.0%），当场上有被点燃的敌人时，自身机动提高6.0%（16.0%）"
+      }
+    },
+    {
+      "name": "幸运舰的“惩罚”",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "机动": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "破甲炮击",
+        "effect_description": "自身一号武器栏位的武器命中时，有8%概率对其命中的敌方单位造成破甲"
+      },
+      "skill_enhancement": {
+        "character_name": "欧根亲王",
+        "skill_name": "不破之盾+",
+        "skill_description": "每20秒，有40.0%（70.0%）概率触发护盾，每个护盾阻挡12发子弹，护盾持续10秒；每次触发护盾时，自身炮击提升10.0%（20.0%），持续10秒；若自身为先锋领舰，战斗开始时，触发护盾"
+      }
+    },
+    {
+      "name": "不再哭泣",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "提速装填",
+        "effect_description": "自身主炮加载时间缩短10%，主炮造成的伤害降低15%"
+      },
+      "skill_enhancement": {
+        "character_name": "亚利桑那",
+        "skill_name": "白鹰之泪+",
+        "skill_description": "当队友受到伤害导致耐久低于20%时，回复其耐久的5.0%（15.0%），并触发一轮特殊弹幕(威力依据技能等级)，每场战斗仅能触发一次；主炮射击时有50%概率恢复先锋部队4.0%（10.0%）耐久——“这次，一定要保护好大家”"
+      }
+    },
+    {
+      "name": "探测平衡装置",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 2,
+          "max_enhance": 7,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "储备氧气",
+        "effect_description": "自身氧气存量额外提高20点"
+      },
+      "skill_enhancement": {
+        "character_name": "伊58",
+        "skill_name": "谢幕演出+",
+        "skill_description": "自身到达就位位置时，编队中重樱阵营潜艇、潜母角色的雷击、命中提高4.0%（10.0%），对重巡、超巡伤害提高5.0%（15.0%）；从战场撤离时，发射一轮鱼雷攻击(威力和样式依据技能等级)"
+      }
+    },
+    {
+      "name": "护教骑士战旗",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 6,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发1次"
+      },
+      "skill_enhancement": {
+        "character_name": "让·巴尔",
+        "skill_name": "最后的炮火+",
+        "skill_description": "战斗中每20秒，发动一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)；装备【四联装380mm主炮Mle1935】主炮时，主炮的暴击率提高10.0%（30.0%），主炮暴击造成的伤害提高20.0%（50.0%）"
+      }
+    },
+    {
+      "name": "准时的怀表",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 17,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "防空": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "快速压制-航空",
+        "effect_description": "自身首次空袭加载所需时间降低20%"
+      },
+      "skill_enhancement": {
+        "character_name": "光荣",
+        "skill_name": "舰队空母·光荣",
+        "skill_description": "每次执行空袭后为先锋部队提高5.0%（15.0%）伤害，持续8秒，技能效果与【舰队空母】技能不叠加；战斗开始后，自身舰载机武器效率提高10.0%（20.0%）"
+      }
+    },
+    {
+      "name": "近卫兵的骄傲与安心",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "龙骑兵",
+        "skill_name": "巨龙之链+",
+        "skill_description": "进入战斗时，若自身处于先锋舰队尾部，且先锋舰队人数不为1，战斗中每20秒有70.0%（100.0%）概率触发，接下来的10秒内，自身造成的伤害提升5.0%（15.0%），先锋领舰的造成的伤害提升5.0%（15.0%）；战斗中每20秒，触发一轮特殊弹幕Lv.1（Lv.10）"
+      }
+    },
+    {
+      "name": "三五式“绫波”对舰强击械装",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 7,
+          "max_enhance": 13,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "绫波",
+        "skill_name": "鬼神+",
+        "skill_description": "战斗中，自身造成的雷击伤害提升1.0%（10.0%），炮击有5%概率发动，12秒内自身雷击提升30.0%（60.0%），触发后进入5秒冷却；进入战斗后触发，8秒内自身雷击提升50.0%（100.0%）；进入战斗8秒后，自身受到的伤害降低3.5%（8.0%），持续至战斗结束"
+      }
+    },
+    {
+      "name": "爱与和平之海",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 17,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "守卫压制-航空",
+        "effect_description": "若制空状态不为制空权劣势或制空权丧失，自身战斗中首次进行空袭后，50秒内先锋舰队受到伤害减少5%"
+      },
+      "skill_enhancement": {
+        "character_name": "光辉",
+        "skill_name": "装甲空母+",
+        "skill_description": "每次执行空袭时额外触发一轮特殊弹幕Lv.1（Lv.10），并为先锋部队增加一个护盾，抵消释放者自身耐久5.0%（10.0%）的伤害，持续8秒，若护盾在持续时间内被击破，回复该角色3%耐久"
+      }
+    },
+    {
+      "name": "夜姬的任性组合",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 150,
+          "retrofit": 20
+        },
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "吸血鬼",
+        "skill_name": "吸血鬼之吻+",
+        "skill_description": "每隔35.0（25.0）秒发射一轮额外鱼雷(3发)，造成伤害的20.0%回复自身耐久，回复先锋舰队其他成员额外鱼雷造成伤害的8.0%耐久"
+      }
+    },
+    {
+      "name": "破风神拳？",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "卡尔斯鲁厄",
+        "skill_name": "火力全开·卡尔斯鲁厄",
+        "skill_description": "每隔20秒，有30.0%（60.0%）的概率发动，提高自身20.0%（40.0%）炮击，持续10秒，发动成功时，额外触发一轮特殊斩击"
+      }
+    },
+    {
+      "name": "大姐头的披风",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 8,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "蒙彼利埃",
+        "skill_name": "防空模式·蒙彼利埃",
+        "skill_description": "防空炮开火时有25%概率触发，自身防空提高20.0%（40.0%）但炮击降低40.0%（20.0%），持续3秒，若自身装备任意白鹰阵营装备，取消炮击降低效果，防空提高效果翻倍；战斗开始时，自身受到的伤害降低5.0%（15.0%），每20秒有25%的概率提高自身伤害5.0%（25.0%），持续8秒"
+      }
+    },
+    {
+      "name": "一分钱硬币（大量）",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 2,
+          "max_enhance": 7,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "储备氧气",
+        "effect_description": "自身氧气存量额外提高20点"
+      },
+      "skill_enhancement": {
+        "character_name": "U-557-狼群战术·U",
+        "skill_name": "557",
+        "skill_description": "出击时，编队中每有一个铁血阵营潜艇角色，自身雷击、命中、装填属性上升1.5%（6.0%），从战场撤退时，根据本次战斗中使用鱼雷武器命中的颗数发射一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "皮罗什基",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 8,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "阿芙乐尔",
+        "skill_name": "改变时代的炮声+",
+        "skill_description": "队伍中所有先锋伤害提高15.0%（35.0%）；每20秒，触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)，并提高自身炮击、雷击属性10.0%（20.0%），持续10秒"
+      }
+    },
+    {
+      "name": "小鲁莽与小倔强",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射性",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "鲁莽",
+        "skill_name": "猛进射击+",
+        "skill_description": "战斗中自身机动提高6.0%（12.0%）炮击提升13.0%（25.0%），航速提升3，每20秒有40.0%（70.0%）概率触发一轮特殊弹幕Lv.1（Lv.10）(威力与样式依据技能等级)；战斗开始时若先锋舰队中存在其他自由鸢尾、维希教廷阵营的角色，战斗开始后3秒触发一轮特殊弹幕Lv.1（Lv.10）(威力与样式依据技能等级)"
+      }
+    },
+    {
+      "name": "鸾凤流丽",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "幸运": {
+          "initial": 1,
+          "max_enhance": 6,
+          "retrofit": 2
+        }
+      },
+      "augment_effect": {
+        "effect_name": "航空演训",
+        "effect_description": "自身轰炸机、鱼雷机装备栏位获得10%额外效率"
+      },
+      "skill_enhancement": {
+        "character_name": "大凤",
+        "skill_name": "命运之骰+",
+        "skill_description": "自身空袭整备完毕时，随机在流星、彗星、彩云舰载机编队中触发两种攻击，其余一种编队有10.0%（25.0%）概率触发攻击(彩云编队不携带弹药，触发时提高己方主力舰队成员造成的伤害10%，持续8秒)"
+      }
+    },
+    {
+      "name": "闪耀梦想",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 13,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "照明度",
+        "effect_description": "提升战斗开始时，随机触发自身装备的一个【道具】效果"
+      },
+      "skill_enhancement": {
+        "character_name": "莱莎琳·斯托特",
+        "skill_name": "北斗七星+",
+        "skill_description": "主炮每4次开火，增加10点AP；战斗中自身炮击、防空、机动属性提高4.5%（12.0%）；战斗中【闪光爆裂】触发2次后，触发特殊攻击：【致命驱动——北斗七星】Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "暗夜星矢",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 32,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 9,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "阵光",
+        "effect_description": "自身发动【道具】时，有50%几率额外增加10点AP"
+      },
+      "skill_enhancement": {
+        "character_name": "科洛蒂娅·巴兰茨",
+        "skill_name": "纯白镇魂歌+",
+        "skill_description": "自身航空、命中属性提高5.0%（15.0%），战斗中每8秒，获得8点AP；战斗中【冰结百合】触发2次时，触发特殊攻击：【致命驱动——纯白镇魂歌】Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "爱瑟尔剑",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 9,
+          "max_enhance": 11,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "高雅姿态",
+        "effect_description": "在战斗中受到伤害，导致血量低于30%时，自身回避率提高5%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "帕特莉夏·阿贝尔海姆",
+        "skill_name": "完美愿望+",
+        "skill_description": "战斗中，自身炮击、命中属性提高5.0%（15.0%）；战斗开始后每9秒，获得10点AP；战斗中【红焰斩】触发2次时，触发特殊攻击：【致命驱动——完美愿望】Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "幽兰爪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 12,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "元素之歌",
+        "effect_description": "获得精灵时，战斗中自身受到伤害降低2%，最多叠加4层（减伤效果不因精灵消耗降低）"
+      },
+      "skill_enhancement": {
+        "character_name": "莉拉·德西亚斯",
+        "skill_name": "一骑当千+",
+        "skill_description": "自身装备的鱼雷武器开火时，增加10点AP；战斗中，自身炮击、雷击属性提高5.0%（15.0%）；战斗中【元素链接】触发4次时，清除通过【元素链接】获得的所有元素精灵并触发特殊攻击【致命驱动——一骑当千】Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "百花盛开",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "盛开花海",
+        "effect_description": "战斗开始50秒内，自身受到的伤害降低5%，造成的伤害提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "赛莉·古劳斯",
+        "skill_name": "永恒盛开+",
+        "skill_description": "自身发动空中支援时，增加5点AP；战斗中自身航空属性提高5%，防空属性提高5.0%（15.0%）；战斗中第一次获得5个木精后，清除自身所有木精并触发特殊攻击：【致命驱动——永恒盛开】Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "百合长老",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 180,
+          "max_enhance": 280,
+          "retrofit": 0
+        },
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "不灭百合",
+        "effect_description": "战斗中受到致命伤害时，有50%概率回避本次伤害，不会阵亡，并在5秒内回避所有伤害，回避效果结束后自身回复200耐久值，该效果每场战斗仅触发1次"
+      },
+      "skill_enhancement": {
+        "character_name": "卡菈·伊迪亚斯",
+        "skill_name": "月之审判+",
+        "skill_description": "主炮每2次开火，增加10点AP；自身对塞壬造成的伤害提高4.0%（10.0%）；战斗中【暗黑灵体】触发3次时，触发特殊攻击：【致命驱动——月之审判】Lv.1（Lv.10）(威力依据技能等级)，并为除自身外的其他Atelier Ryza联动角色赋予【月精】(【月精】存在3秒，期间受到致命伤害时，不会阵亡，消耗【月精】，3秒内回避所有伤害并立即回复3%耐久)"
+      }
+    },
+    {
+      "name": "特制舰装铁血兽Raubtier",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 110,
+          "max_enhance": 170,
+          "retrofit": 30
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "Z23",
+        "skill_name": "铁血先锋+",
+        "skill_description": "战斗中，自身主炮栏位武器效率提高1.0%（10.0%），自身受到的伤害降低3.5%（8.0%）；炮击有5%概率发动，8秒内自身炮击提升30.0%（60.0%）"
+      }
+    },
+    {
+      "name": "美味的便当",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "长良",
+        "skill_name": "火力全开·长良",
+        "skill_description": "每隔20秒，有30.0%（60.0%）的概率发动，提高自身20.0%（40.0%）炮击，持续10秒，发动成功时，为我方先锋耐久百分比最低的角色恢复该角色最大耐久值的1.5%，若该角色为重樱阵营舰船，则自己和目标角色额外提升1.0%（10.0%）防空，持续5秒"
+      }
+    },
+    {
+      "name": "优雅与沉稳的勋章",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 6,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "防卫射击",
+        "effect_description": "自身副炮武器栏位获得30%额外效率"
+      },
+      "skill_enhancement": {
+        "character_name": "胡德",
+        "skill_name": "皇家舰队的荣耀+",
+        "skill_description": "主炮开火时，有70.0%（100.0%）概率朝自己前方发射一轮专属弹幕+(弹幕子弹强化，威力依据技能等级)，所有主力舰队角色装填提高20.0%（40.0%），持续8秒"
+      }
+    },
+    {
+      "name": "将军的战袍",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "威奇塔",
+        "skill_name": "主炮连射·威奇塔",
+        "skill_description": "战斗中自身机动提高5.0%（20.0%），主炮攻击时有15.0%（25.0%）的概率额外发射1组炮弹，并额外追加触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "本日的惊喜！",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 14,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "大青花鱼",
+        "skill_name": "意外赠礼+",
+        "skill_description": "潜艇进入战斗后5秒、氧气不足上浮及从战场撤离时，各发射一组技能鱼雷Lv.1（Lv.10）(形态、威力强化，随技能等级提升)，技能鱼雷会对命中的敌人造成点燃(点燃伤害依据雷击属性)"
+      }
+    },
+    {
+      "name": "奇妙的午茶时间",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 17,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "反潜": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "恬静的午后",
+        "effect_description": "战斗开始后，自身反潜属性提高10%，自身对潜艇、潜母的命中率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "追赶者",
+        "skill_name": "816中队+",
+        "skill_description": "自身每次释放空袭时，触发一次反潜搜索，暴露敌方在场潜艇5.0（10.0）秒，并释放剑鱼816中队进行反潜及鱼雷攻击，5.0（10.0）秒内所有在场的地方潜艇减速40%、受到的伤害提高10%(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "凯旋的护腕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 130,
+          "max_enhance": 180,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "凯旋",
+        "skill_name": "鸢尾之光+",
+        "skill_description": "主炮连续命中同一个目标时(同一子弹命中复数目标时，均可作为判定对象)，提升自身填装属性20.0%（40.0%）、炮击属性5.0%，最高叠加4层，每秒最多触发一次；属性提升效果生效期间，若命中非判定目标，则生效层数清零；战斗中自身属性提升效果第一次叠加至4层后，本场战斗中触发的【专属弹幕-凯旋】弹药强化，自身受到的伤害减少12.0%"
+      }
+    },
+    {
+      "name": "西姆斯的快乐时间",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 70,
+          "max_enhance": 120,
+          "retrofit": 30
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "西姆斯",
+        "skill_name": "炮术指挥·西姆斯",
+        "skill_description": "提高舰队中所有驱逐舰5.0%（15.0%）炮击属性，同类指挥技能无法同时生效；战斗中每10秒，触发一轮特殊弹幕Lv.1（Lv.10），被特殊弹幕命中的敌人5秒内受到驱逐舰造成的炮击伤害提高15%"
+      }
+    },
+    {
+      "name": "三十三天月白长巾",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 14,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "万夜裂空",
+        "effect_description": "自身防空武器效率提高10%，战斗中额外装备一座特殊防空炮武器"
+      },
+      "skill_enhancement": {
+        "character_name": "摩耶",
+        "skill_name": "万夜·忉利天+",
+        "skill_description": "自身防空属性提高50.0%（100.0%），装填属性提高15.0%（35.0%），调整自身装备的鱼雷武器散布形态，每次使用鱼雷时有50.0%（100.0%）的概率再次发射一轮，并提高自身15%机动，持续6秒"
+      }
+    },
+    {
+      "name": "老女士扮演套装",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "加富尔伯爵",
+        "skill_name": "变迁的记忆·加富尔伯爵",
+        "skill_description": "开场10秒后发射一轮鱼雷弹幕Lv.1（Lv.10）(威力依据雷击属性和技能等级)；第一轮主炮射击5秒后，提升自身炮击5.0%（15.0%）及自身对轻巡造成的伤害10.0%（20.0%），鱼雷属性归0，持续至战斗结束；鱼雷弹幕发射后每15秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据炮击属性和技能等级)并提升自身命中属性8.0%，效果最多叠加3层。"
+      }
+    },
+    {
+      "name": "狩猎者的徽记",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 5
+        },
+        "装填": {
+          "initial": 8,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "精准狩猎",
+        "effect_description": "自身在战斗中击破敌舰时，自身命中属性提升10%，持续12秒，每秒最多触发一次，不可叠加，持续时间内触发刷新时间"
+      },
+      "skill_enhancement": {
+        "character_name": "明尼阿波利斯",
+        "skill_name": "杜尔拉汗+",
+        "skill_description": "在战斗中受到伤害，导致血量低于30%后，自身受到的伤害降低5.0%（10.0%），触发后的16秒内，航速降低2，每3秒恢复自身总耐久度1.0%（4.0%）的耐久并恢复其他先锋舰队成员其总耐久度1.0%的耐久(该技能每场战斗只能发动1次)，若战斗开始后40秒未能触发该技能效果，则恢复自身总耐久度1.0%（5.0%）的耐久"
+      }
+    },
+    {
+      "name": "摇曳悠然",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 8,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "阳炎",
+        "skill_name": "雷击指挥·阳炎",
+        "skill_description": "提高舰队中所有先锋5.0%（15.0%）雷击属性，同类指挥技能无法同时生效；自身所在编队进入战斗时，若自身存活，额外提高自身5.0%（15.0%）雷击属性，提高舰队中所有先锋鱼雷暴击率5.0%（15.0%）"
+      }
+    },
+    {
+      "name": "全开标枪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 7,
+          "max_enhance": 13,
+          "retrofit": 5
+        },
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "标枪",
+        "skill_name": "标枪突袭+",
+        "skill_description": "战斗开始后每5秒发射一颗特殊子弹Lv.1（Lv.10）(威力依据雷击属性和技能等级)，每第4次发射的特殊子弹形态会被强化；自身对被特殊子弹命中的敌方单位造成的伤害提高1.0%（10.0%）；特殊子弹发射时有20%概率发动，8秒内自身机动提升30.0%（60.0%），不可叠加"
+      }
+    },
+    {
+      "name": "孤独女王之旗",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击调高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "提尔比茨",
+        "skill_name": "北方的孤独女王+",
+        "skill_description": "主力舰队中不存在非铁血阵营的战列、战巡角色时，自身造成的伤害提升10.0%（30.0%）"
+      }
+    },
+    {
+      "name": "幻想之环",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 8,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "幻想之环",
+        "effect_description": "自身和先锋舰队中的驱逐舰在战斗中击破敌舰时，触发一轮特殊弹幕(弹幕触发后进入15秒冷却)"
+      },
+      "skill_enhancement": {
+        "character_name": "埃米尔·贝尔汀",
+        "skill_name": "爱丽丝之心+",
+        "skill_description": "战斗开始时，自身和队伍中自由鸢尾、维希教廷阵营的驱逐舰角色炮击、雷击、命中属性提高5%（15.0%），并为自身和队伍中自由鸢尾、维希教廷阵营的驱逐舰角色生成一枚护盾，护盾可抵消其自身最大耐久值1.0%（4.0%）的伤害，先锋舰队中每有一名驱逐角色，护盾可额外抵消其自身最大耐久值1.0%（4.0%）的伤害，护盾持续至战斗结束"
+      }
+    },
+    {
+      "name": "另一个重要的东西",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 8,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "爱丁堡",
+        "skill_name": "穿甲弹精通·爱丁堡",
+        "skill_description": "穿甲弹伤害提高15.0%（25.0%），自身装备穿甲弹主炮命中敌方单位时有1.0%（10.0%）的概率造成持续6秒的特殊破甲效果"
+      }
+    },
+    {
+      "name": "公主蛋糕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 18,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "蔷薇舞",
+        "effect_description": "战斗开始前60秒，自身装填属性提高15%，该效果结束后，降低自身受到的伤害15%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "玛莉萝丝",
+        "skill_name": "玫瑰边刺+",
+        "skill_description": "战斗中，自身受到攻击时，有4.0%（10.0%）概率触发一轮必定暴击的特殊弹幕Lv.1（Lv.10）(威力依据技能等级，触发后进入10秒冷却)，被特殊弹幕命中的敌方单位在接下来的5秒内受到来自玛丽萝丝的炮击和雷击伤害提高15%(该效果不可叠加)；进入战斗后60秒内，自身炮击、雷击属性提高5.0%（15.0%）"
+      }
+    },
+    {
+      "name": "鲜奶油泡芙",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 7,
+          "max_enhance": 12,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "必杀☆翠雀",
+        "effect_description": "战斗开始前50秒，自身命中属性提高10%，该效果结束后，立即回复自身5%耐久"
+      },
+      "skill_enhancement": {
+        "character_name": "穗香",
+        "skill_name": "必杀☆大爆发+",
+        "skill_description": "自身主炮武器开火时，使随机2名舰队成员回复5%耐久，并有45.0%（100.0%）概率触发一次特殊弹幕Lv.1（Lv.10）(弹幕子弹强化、威力依据技能等级)"
+      }
+    },
+    {
+      "name": "草莓千层酥",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 12,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "机动": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "琉璃光",
+        "effect_description": "战斗开始前50秒，自身受到伤害降低5%，该效果结束后，立即回复自身3%耐久"
+      },
+      "skill_enhancement": {
+        "character_name": "霞DOA",
+        "skill_name": "霞镜花+",
+        "skill_description": "自身在战斗中击破敌舰时，自身炮击、装填属性提高1.0%（5.0%），最高叠加3层；自身在战斗中击破3艘敌舰后，额外提升自身命中5.0%（15.0%），每场战斗仅能触发1次(属性提升效果持续至战斗结束)。战斗开始时，若自身为先锋领舰，命中提升效果直接触发并提高本场战斗自身造成的伤害3.5%（8.0%）"
+      }
+    },
+    {
+      "name": "芒果香草可丽饼",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 13,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "美味可口可丽饼",
+        "effect_description": "战斗开始前60秒。每10秒回复自身最大耐久1.5%，该效果结束后，自身受到的伤害降低5%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "海咲",
+        "skill_name": "害羞的助理少女+",
+        "skill_description": "进入战斗后60秒内，提高自身炮击及对轻型装甲敌人造成的伤害5.0%（15.0%），造成的炮击属性伤害提高4.5%（12.0%）；进入战斗时，若队伍中存在其他维纳斯假期阵营舰船，自身防空属性提高5.0%（15.0%），受到炮击属性造成的伤害降低4.5%（12.0%）"
+      }
+    },
+    {
+      "name": "舒芙蕾松饼",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 14,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "舒芙蕾攻势",
+        "effect_description": "战斗开始前40秒，自身炮击提高10%，该效果结束后，自身装填提高10%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "凪咲",
+        "skill_name": "神秘的维纳斯+",
+        "skill_description": "战斗中，自身受到的伤害降低5.0%（15.0%），主炮开火时，随机使一名敌方单位速度降低15.0%（30.0%）、机动属性降低4.0%（10.0%），持续8秒"
+      }
+    },
+    {
+      "name": "甜馅馒头",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 14,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 17,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "天狗之羽",
+        "effect_description": "战斗开始前40秒，自身造成伤害提高10%，该效果结束后，自身受到伤害降低5%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "女天狗",
+        "skill_name": "花神乐+",
+        "skill_description": "自身对战列舰造成的伤害提升4.0%（10.0%），自身发动空袭时，有40.0%（100.0%）概率使先锋领舰在未来的8秒内受伤降低4.5%（12.0%）"
+      }
+    },
+    {
+      "name": "帕帕纳西",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "防空": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "黑杰克",
+        "effect_description": "战斗开始前21秒，自身防空属性提高15%，该效果结束后，自身造成的伤害提高15%,持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "莫妮卡",
+        "skill_name": "皇家同花顺+",
+        "skill_description": "自身装备的主炮炮弹的飞行速度提高10%；防空圈内，敌方飞机被击落5架后，全体先锋舰队成员雷击、防空属性提高4.5%（12.0%），持续至战斗结束"
+      }
+    },
+    {
+      "name": "马卡龙",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 18,
+          "max_enhance": 28,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "Iconic Direction",
+        "effect_description": "战斗开始前30秒，自身受到的伤害降低20%，该效果结束后，提升队伍中所有维纳斯假期阵营角色防空属性15%"
+      },
+      "skill_enhancement": {
+        "character_name": "环",
+        "skill_name": "lisianthus Halation+",
+        "skill_description": "自身装备的主炮武器的武器效率提高1.0%（10.0%）；战斗开始时，自身炮击、命中属性提高1.0%（10.0%）；自身主炮武器开火时，有50.0%（100.0%）概率触发一轮特殊弹幕Lv.1（Lv.10）(特殊弹幕会对命中的敌方单位附加破甲效果，弹幕威力依据技能等级，每场战斗副炮武器第一次开火时，额外触发一次该弹幕)"
+      }
+    },
+    {
+      "name": "烤白薯",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "幸福的用餐时间",
+        "effect_description": "战斗开始前30秒自身命中属性提高10%，该效果结束后自身受到的伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "露娜",
+        "skill_name": "忙碌后的饥饿感+",
+        "skill_description": "战斗开始时，自身航空属性提高1.0%（10.0%）；自身前两轮空袭加载所需时间减少50%"
+      }
+    },
+    {
+      "name": "计算完成的作战计划",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "格奈森瑙",
+        "skill_name": "鱼雷发射·格奈森瑙",
+        "skill_description": "每隔35（20）秒，朝前方发射12颗磁性鱼雷（威力依据技能等级）；自身及我方铁血阵营的轻巡、驱逐对正航造成的伤害提高4.0%（10.0%）"
+      }
+    },
+    {
+      "name": "御狐的赠礼",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "江风",
+        "skill_name": "塔萨法隆格逆袭+",
+        "skill_description": "出击时，队伍中重樱阵营的驱逐对巡洋舰的伤害提高5%（15.0%）；战斗中主炮每进行5次攻击，触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），并在3秒内降低自身受到的伤害15.0%（30.0%）"
+      }
+    },
+    {
+      "name": "往昔的书中世界",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 16,
+          "max_enhance": 26,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 200,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "防空作战技术",
+        "effect_description": "自身防空武器效率提高30%，战斗中自身受到的航空伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "Z46",
+        "skill_name": "穿甲弹精通·Z46",
+        "skill_description": "穿甲弹伤害提高15.0%（25.0%）；自身装备穿甲弹主炮时: ①自身暴击率提高1.0%（10.0%）②自身主炮对所有护甲的伤害比例提高5.0%（15.0%）③自身专属弹幕强化"
+      }
+    },
+    {
+      "name": "睦月的糖果！",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "睦月",
+        "skill_name": "快速装填·睦月",
+        "skill_description": "每隔20秒，有40.0%（70%）的概率发动，提高自身20.0%（40.0%）装填，持续10秒，并恢复先锋舰队随机一名角色5%耐久，战斗中首次成功发动时，3秒后使自身当前轮次鱼雷装填时间减少20秒"
+      }
+    },
+    {
+      "name": "萨拉酱的魔法手杖",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "萨拉托加",
+        "skill_name": "舰炮掩护·萨拉托加",
+        "skill_description": "每20（10）秒发动一次重巡级的掩护炮击Lv.1（Lv.10）（弹幕子弹强化、威力依据技能等级），并额外召唤特殊编队进行一轮攻击Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "好朋友的魔法",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "倔强",
+        "skill_name": "不服输的小魔女+",
+        "skill_description": "战斗中，自身防空、机动提高5.0%（15%），耐久低于80%时，依据当前损失耐久百分比,提升自身炮击、雷击，最高提升30（60）点，持续至战斗结束；每20秒有40.0%（70.0%）概率触发一轮鱼雷弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "魅力四射",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "利托里奥",
+        "skill_name": "Rose Bombardamento+",
+        "skill_description": "主炮开火时，有45.0%（75.0%）概率触发一轮专属弹幕（威力依据技能等级，弹幕样式强化）"
+      }
+    },
+    {
+      "name": "皇家骑士的勇毅",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "威尔士亲王",
+        "skill_name": "皇家同盟+",
+        "skill_description": "出击时，队友中每有一个白鹰阵营或皇家阵营角色，自身炮击、防空、装填、机动属性上升4.5%（12.0%），最高叠加3层，队友中有三个或以上白鹰阵营或皇家阵营角色时，自身首轮主炮装填时间降低85%，提升所有先锋舰队中白鹰阵营和皇家阵营成员炮击、防空4.5%（12.0%），主力舰队中白鹰阵营和皇家阵营成员航空、防空4.5%（12.0%）"
+      }
+    },
+    {
+      "name": "休斯敦的腾飞",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 80,
+          "max_enhance": 200,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "轻量化护甲",
+        "effect_description": "战斗开始时，为自身生成一枚可以阻挡6枚子弹的护盾，护盾被击破后，自身回避率提高5.0%，效果持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "休斯敦",
+        "skill_name": "爪哇海岸的跳跳鬼+",
+        "skill_description": "主炮射击时有20%概率触发，自身机动属性提升60.0%（100.0%），持续15秒，每累计触发失败4次时，发射一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "爆裂钻孔机强化组件",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "防空": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "爆裂钻孔机强化组件",
+        "effect_description": "自身鱼雷进行2次开火后，提升自身雷击属性12%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "莲SSSS",
+        "skill_name": "一齐射击+",
+        "skill_description": "使用了【爆裂钻孔机】的力量，战斗中，主炮每进行6次攻击，触发一次弹幕射击Lv.10（威力根据技能等级并获得额外强化），并生成烟幕，烟幕持续5秒，处于烟幕中的我方单位清除自身受到的普通点燃状态"
+      }
+    },
+    {
+      "name": "征战巨坦强化组件",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 12,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "机动": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "征战巨坦强化组件",
+        "effect_description": "自身主炮进行3次开火后，提升自身炮击属性10%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "奈美子",
+        "skill_name": "巨坦炮击+",
+        "skill_description": "使用了【征战巨坦】的力量，强化了自带副炮；战斗开始后15秒，有50%（100%）概率触发一轮炮击弹幕Lv.1（Lv.10）（威力根据技能等级并获得额外强化）"
+      }
+    },
+    {
+      "name": "戴拿飞翼",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "机动": {
+          "initial": 9,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "戴拿飞翼",
+        "effect_description": "进入战斗后15秒，召唤戴拿赛诺参与战斗，持续15秒；宝多六花使用【原始接收器】召唤古立特时；若自身及携带【巨大煌翼炎龙的禅绕画】的飞鸟川千濑存活，暂停自身和宝多六花的武器攻击及技能效果，将召唤形态强化为狂战帝王古立特"
+      },
+      "skill_enhancement": {
+        "character_name": "南梦芽",
+        "skill_name": "那什么光线！+",
+        "skill_description": "战斗开始前90秒，自身机动提高5%（15.0%），受到的伤害降低8%；战斗开始后每18秒，触发一轮【穿甲光炮】光线射击Lv.1（Lv.10）（光线会对命中的重甲敌人造成破甲效果，光线威力根据技能等级并获得额外强化）"
+      }
+    },
+    {
+      "name": "巨大煌翼炎龙的禅绕画",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "巨大煌翼炎龙的禅绕画",
+        "effect_description": "本场战斗中自身航空属性提高8%；宝多六花使用【原始接收器】召唤古立特时，若自身及携带【戴拿飞翼】的南梦芽存活，将召唤形态强化为狂战帝王古立特"
+      },
+      "skill_enhancement": {
+        "character_name": "飞鸟川千濑",
+        "skill_name": "炎龙展翼+",
+        "skill_description": "战斗中自身第1次、第3次空中支援时，召唤煌翼炎龙进行一次支援轰炸Lv.1（Lv.10）（威力根据技能等级并获得额外强化），随后为先锋领舰生成一枚可以防御15枚子弹的护盾，护盾存续时，所有先锋舰队成员收到的伤害降低8%（护盾持续10秒）"
+      }
+    },
+    {
+      "name": "怪兽种子",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 14,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "怪兽种子",
+        "effect_description": "战斗开始后5秒，发动【实例控制】，控制两架塞壬舰载机进行特殊攻击"
+      },
+      "skill_enhancement": {
+        "character_name": "貉SSSS",
+        "skill_name": "实例控制·焰+",
+        "skill_description": "自身主炮武器开火时，发动【实例控制】，使用控制的塞壬武装额外进行一轮弹幕射击Lv.1（Lv.10）（弹幕样式强化，威力依据技能等级）"
+      }
+    },
+    {
+      "name": "演出棒",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "航空": {
+          "initial": 12,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "桑德拉斯",
+        "effect_description": "战斗中每25秒，召唤桑德拉斯(要塞模式)进行一次支援攻击"
+      },
+      "skill_enhancement": {
+        "character_name": "第二代",
+        "skill_name": "桑德拉斯 爆发射击+",
+        "skill_description": "自身炮击、命中属性提高5.0%（15.0%），战斗中自身主炮武器发射时，有50.0%（100.0%）概率额外发动一轮特殊射击Lv.1（Lv.10）(威力依据技能等级及炮击属性)"
+      }
+    },
+    {
+      "name": "龙的饰品",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 19,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "机动": {
+          "initial": 14,
+          "max_enhance": 22,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "支援怒吼",
+        "effect_description": "战斗中每30秒，由戴拿赛诺发动一次支援攻击"
+      },
+      "skill_enhancement": {
+        "character_name": "公主",
+        "skill_name": "打起精神！+",
+        "skill_description": "战斗开始及随后每20秒，提升自身及领舰角色炮击、命中属性10.0%，持续10秒（自身为领舰时仅能生效1层，若领舰为SSSS联动角色，属性提升幅度提高至12.0%）；自身装备货物时，自身航速降低1，受到的伤害降低15.0%"
+      }
+    },
+    {
+      "name": "原始接收器",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 13,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "原始接收器",
+        "effect_description": "自身炮击、雷击属性提高15%；战斗开始后3秒，召唤古立特(宇宙斗士)参与战斗，持续15秒"
+      },
+      "skill_enhancement": {
+        "character_name": "宝多六花",
+        "skill_name": "古立特光线+",
+        "skill_description": "战斗开始前90秒，自身炮击属性提高5.0%（15.0%）；战斗开始后每20秒，使用古立特光线进行一次攻击Lv.1（Lv.10）(光线威力根据技能等级并获得额外强化，自身装备【征战巨坦T0】、【爆裂钻孔机T0】，或与奈美子/莲一同出击时，光线样式强化)"
+      }
+    },
+    {
+      "name": "监禁程序",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 7,
+          "max_enhance": 12,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "监禁程序",
+        "effect_description": "战斗开始后15秒，召唤亚历克西斯·凯利夫(新秩序)参与战斗，持续30秒"
+      },
+      "skill_enhancement": {
+        "character_name": "新条茜",
+        "skill_name": "能量脉冲+",
+        "skill_description": "自身主炮武器开火时，有50.0%（100.0%）概率触发一轮特殊攻击Lv.1（Lv.10）(爆炸威力根据技能等级并获得额外强化)"
+      }
+    },
+    {
+      "name": "信义的重锤",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "阿尔及利亚",
+        "skill_name": "热风之炽焰+",
+        "skill_description": "自身对于被点燃状态下的敌方角色造成的伤害上升5.0%（15.0%）；进入战斗后每20秒，触发一轮能造成特殊点燃效果的特殊弹幕Lv.1（Lv.10）(威力与样式依据技能等级)，主炮射击时，有40.0%（70.0%）概率触发该弹幕"
+      }
+    },
+    {
+      "name": "絮库夫的星期天",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "絮库夫",
+        "skill_name": "水面作战·絮库夫",
+        "skill_description": "自身氧气不足浮上水面后，水面作战的持续时间增加4.5（12.0）秒；自身舰炮开火时，触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "最硬最强之盾",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 13,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发一次"
+      },
+      "skill_enhancement": {
+        "character_name": "南达科他",
+        "skill_name": "最强之盾+",
+        "skill_description": "开场后10秒触发，随后每20秒再次触发本技能，自身承受全体主力舰队受到的50%伤害，并降低受到该伤害的4.0%（10.0%），持续10秒，随后恢复承受伤害20.0%（50.0%）耐久，并额外提高自身炮击、命中属性4.0%（10.0%），属性提升效果最高叠加3层，持续至战斗结束"
+      }
+    },
+    {
+      "name": "莱伯君",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 13,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "Z2",
+        "skill_name": "战意提升+",
+        "skill_description": "主炮每进行5次攻击，自身装填提高4.0%（10.0%），本场战斗中自身造成的伤害提高3.5%（8.0%），最多叠加3层"
+      }
+    },
+    {
+      "name": "遮掩表情的外装",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "U-47",
+        "skill_name": "斯卡帕湾之牛+",
+        "skill_description": "鱼雷命中敌人后，若在5秒内自身鱼雷再次对该敌人造成伤害，造成的伤害提高20.0%（40.0%）；自身氧气不足上浮时，受到的伤害降低15%，并额外发射一组特殊弹幕Lv.1（Lv.10)(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "云朵观察成果",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "萨福克",
+        "skill_name": "主炮连射·萨福克",
+        "skill_description": "主炮攻击时有45.0%（75.0%）的概率触发，额外发射1组炮弹并恢复自身2%耐久"
+      }
+    },
+    {
+      "name": "来自妹妹的关爱",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "最上",
+        "skill_name": "穿甲防护·最上",
+        "skill_description": "受到穿甲弹的伤害降低10.0%（20.0%）；战斗开始10秒后为自身生成一个护盾，随后每20秒自身生成一个相同的护盾，每个护盾可以抵消相当于自身最大耐久值1.2%（3.0%）伤害，持续10秒，若护盾被击破或超时消失，发射一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "于碧海晴空下闪耀",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "胜利",
+        "skill_name": "胜利之歌+",
+        "skill_description": "对战列舰伤害提高10.0%（20.0%），受到跨射攻击的伤害减少10.0%（20.0%）；队伍中其他正航、轻航角色对战列舰造成的伤害提高5.0%（10.0%），我方旗舰对战列舰造成的伤害额外提高5%；自身空袭整备完成时，提高自身航空属性4.0%（10.0%），最多叠加2层"
+      }
+    },
+    {
+      "name": "除厄七五三",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 6,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "扶桑",
+        "skill_name": "火力覆盖·扶桑",
+        "skill_description": "自身炮击和航空属性提高10.0%（20.0%），主炮武器开火时或空中支援时，有50%概率朝自己前方发射一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "黄金时代之枪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 110,
+          "max_enhance": 170,
+          "retrofit": 30
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 9,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的复苏",
+        "effect_description": "自身受到的航空伤害降低20%，战斗开始第40秒，回复自身8%最大耐久值"
+      },
+      "skill_enhancement": {
+        "character_name": "圣马丁号",
+        "skill_name": "圣洁轰炸+",
+        "skill_description": "战斗开始时，自身首轮主炮装填时间缩短50.0%（80.0%），自身护甲类型修改为中甲；自身每次主炮发射时，触发一轮特殊弹幕Lv.1（Lv.10），特殊弹幕有10%概率对命中的敌方单位造成进水持续伤害，持续18秒，(进水效果每3秒结算一次，弹幕与进水伤害依据炮击属性和技能等级)"
+      }
+    },
+    {
+      "name": "一张字条",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 9,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的庇佑",
+        "effect_description": "自身受到的航空伤害降低25%，战斗开始前40秒，自身受到的伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "加里冒险号",
+        "skill_name": "宝藏守护+",
+        "skill_description": "战斗开始时，自身回避率提高2.5%（7.0%）；自身在战斗中受到伤害导致耐久低于50%时，回复自身3.5%（8.0%）最大耐久，该效果每战斗最多触发一次；自身在战斗中受到伤害导致耐久低于35%时，回复自身3.5%（8.0%）最大耐久，该效果每场战斗最多触发一次"
+      }
+    },
+    {
+      "name": "驶向远方之舵",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的庇佑",
+        "effect_description": "自身受到的航空伤害降低25%，战斗开始前40秒，自身受到的伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "金鹿号",
+        "skill_name": "深海的恩典+",
+        "skill_description": "战斗中，自身受到的伤害降低5.0%（15.0%），每18秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)，被特殊弹幕命中的敌方单位6秒内受到来自我方飓风阵营角色造成的伤害提高3.5%（8.0%）；自身在战斗中受到伤害导致耐久低于50%时，回复自身5.0%（15.0%）最大耐久并在3秒内回避所有伤害，每场战斗最多触发一次"
+      }
+    },
+    {
+      "name": "阿尔戈之刃",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 150,
+          "retrofit": 20
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的加护",
+        "effect_description": "自身受到的航空伤害降低15%；进入战斗时，为自身生成一枚可以阻挡6枚子弹的护盾，护盾持续10秒"
+      },
+      "skill_enhancement": {
+        "character_name": "玛丽·西莱斯特号",
+        "skill_name": "暗影无形+",
+        "skill_description": "战斗中，自身造成的伤害提高10.0%（20.0%）；自身受到攻击时，有20.0％（50.0%）概率进入【暗影】状态，【暗影】状态持续5秒，持续期间自身回避率提高4.0%（10.0%），结束后随机选定一名敌人使自身在接下来5秒对其造成的伤害提高15%，同时发射一轮必定暴击的特殊弹幕Lv.1（LV.10）（弹幕威力依据技能等级），【暗影】状态触发后进入15秒冷却"
+      }
+    },
+    {
+      "name": "便携式“小的们”",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 150,
+          "retrofit": 20
+        },
+        "装填": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的加护",
+        "effect_description": "自身受到的航空伤害降低15%；进入战斗时，为自身生成一枚可以阻挡6枚子弹的护盾，护盾持续10秒"
+      },
+      "skill_enhancement": {
+        "character_name": "维达号",
+        "skill_name": "只为安眠+",
+        "skill_description": "进入战斗时及进入战斗后每10秒，进行一次特殊攻击Lv.1 （Lv.10）（威力依据技能等级），任意被特殊攻击命中的单位存活时，维达号自身受到的所有伤害降低10.0%（25.0%）"
+      }
+    },
+    {
+      "name": "光风霁月",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "炮击": {
+          "initial": 15,
+          "max_enhance": 35,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "高雄",
+        "skill_name": "重点打击·高雄",
+        "skill_description": "自身炮击属性提高5.0%（15.0%），主炮射击时有15.0%（30.0%）概率造成2倍伤害；战斗开始后每10秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "恰到好处的一根",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "麦考尔",
+        "skill_name": "鱼雷连射·麦考尔",
+        "skill_description": "每次使用鱼雷有30.0%（50.0%）的概率再次发射一轮，并使自身当前鱼雷装填时间减少3秒"
+      }
+    },
+    {
+      "name": "双刀・两舷缭闪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "双刀·两弦缭闪",
+        "effect_description": "战斗中，自身幸运提高9点，受到的伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "飞鸟",
+        "skill_name": "刀刃交锋+",
+        "skill_description": "自身炮击和雷击属性提升5.0%(15.0%)，战斗开始时，若队伍中存在其他闪乱神乐阵营角色自身机动属性提升5.0% (15.0%);战斗中受到伤害导致耐久低于30%时触发，自身回避率提升1.0%(10.0%)，并发动秘传忍法【半藏流百花齐放】 Lv.1(Lv.10)，该次特殊攻击造成伤害的15%回复自身耐久(特殊攻击威力依据技能等级，炮击属性和雷击属性，该效果每场战斗只可触发一次)，【半藏流百花齐放】发动时，若场上只有一名敌方单位，该次特殊攻击必定暴击，(若【半藏流百花齐放】击破敌舰，额外进行三次【双刀追斩】特殊攻击)"
+      }
+    },
+    {
+      "name": "拔刀・凤闪飞燕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 12,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 8,
+          "max_enhance": 18,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "拔刀·凤闪飞燕",
+        "effect_description": "自身幸运提高6点;战斗开始后每20秒，使随机一个敌人的炮击、雷击、航空属性降低5%，持续5秒"
+      },
+      "skill_enhancement": {
+        "character_name": "斑鸠",
+        "skill_name": "烈空凰闪+",
+        "skill_description": "战斗开始后每25秒，自身停止移动3秒，发射一轮特殊弹幕Lv.1 (Lv.10)(弹幕威力依据技能等级)并发动秘传忍法【绝华凤凰闪】 Lv.1(Lv.10)(威力依据技能等级)，停止移动期间自身生成一个可以抵消相当于自身最大耐久值3%的护盾，若护盾被击破或超时消失，释放一轮特殊斩击弹幕Lv.1(Lv.10) (威力依据技能等级)"
+      }
+    },
+    {
+      "name": "六刀・魁之焰",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 27,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 9,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "六刀·魁之焰",
+        "effect_description": "战斗中，自身幸运提高12点，自身鱼雷武器暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "焰",
+        "skill_name": "殉身飞舞+",
+        "skill_description": "进入战斗后5秒，浮上水面并发动秘传忍法【魁】 Lv.1(Lv.10)(威力依据技能等级)，并对被命中的敌方单位造成特殊点燃效果(特殊点燃威力依据雷击属性，持续20秒)，攻击期间自身受到的前3次伤害变为1，攻击结束后重新下潜，水上期间每秒恢复10点氧气，场上有处于本技能造成的特殊点燃状态的角色时，自身暴击伤害提高5.0%(20.0%)"
+      }
+    },
+    {
+      "name": "扇・霜袖雪舞",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "扇·双袖雪舞",
+        "effect_description": "战斗中，自身幸运提高7点，自身命中、装填属性提高15.0%"
+      },
+      "skill_enhancement": {
+        "character_name": "雪泉",
+        "skill_name": "冰雪扇舞+",
+        "skill_description": "战斗开始时，自身航空属性提高5.0%(15.0%)自身空袭时，发动秘传忍法【剧目~冰浴~】Lv.1(Lv.10) (威力依据技能等级)，每次命中敌人时，对敌人附加一层【雪舞】，持续5秒，处于【雪舞】状态中的敌人航速降低30%，再次被【剧目~冰浴~】 命中时，有概率使航速在2秒内变为0 (每层【雪舞】提高20%概率)"
+      }
+    },
+    {
+      "name": "扇・紫冰连华",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "扇·紫冰连华",
+        "effect_description": "战斗中，自身幸运提高4点，自身受到伤害导致耐久低于50%时，炮击属性提高10%，持续至战斗结束，每场战斗最多触发一次"
+      },
+      "skill_enhancement": {
+        "character_name": "雪不归",
+        "skill_name": "紫冰爆破+",
+        "skill_description": "战斗中，自身炮击、命中属性提升5.0% (15.0%)，主炮开火时，有50.0% (100.0%) 概率发动秘传忍法【紫冰连牙】 Lv.1 (Lv.10) (威力依据技能等级)被特殊弹幕命中5次的敌方单位将受到特殊破甲效果，受到的航空伤害提高5%，持续至战斗结束"
+      }
+    },
+    {
+      "name": "手里剑・圆月潜影",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 27,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "防空": {
+          "initial": 9,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "手里剑·圆月潜影",
+        "effect_description": "战斗中，自身幸运降低6点(?)，航空属性提高5%，机动属性提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "紫",
+        "skill_name": "祸魂紫舞+",
+        "skill_description": "战斗中，首轮空袭装填所需时间减少45%，自身存活时，若主力舰队成员在战斗中受到伤害5次，获得【祸魂之力】，自身下次空袭时，消耗【祸魂之力】，发动秘传忍法【谁来..帮帮我。】Lv.1(Lv.10)(威力依据技能等级)，对被命中的角色赋予【中毒】效果，每秒造成105点伤害，持续20秒"
+      }
+    },
+    {
+      "name": "太刀・钢",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "太刀·钢",
+        "effect_description": "战斗中，自身幸运提高9点，自身装备的主炮、副炮武器命中敌人时有10%概率使命中的敌人造成伤害降低5%，持续5秒，触发后进入10秒冷却;"
+      },
+      "skill_enhancement": {
+        "character_name": "夕烧",
+        "skill_name": "远野之魂+",
+        "skill_description": "自身装备的主炮、副炮武器命中敌人时有10.0%(20.0%)概率触发，自身炮击、装填属性提升5%，该效果最多叠加3次，当效果叠加至满层时，释放特殊斩击: 秘传忍法【PoroKamiashi]】Lv.1(Lv.10)(威力依据技能等级)，同时提高自身主炮造成的伤害10%，之后【连环斩击】触发特殊弹幕后也会触发一轮相同的特殊斩击，效果持续至战斗结束"
+      }
+    },
+    {
+      "name": "艳丽的Fioretto",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 12,
+          "max_enhance": 32,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "扎拉",
+        "skill_name": "特尔尼之盾+",
+        "skill_description": "自身受到攻击时，有8.0%（18.0%）的概率生成2枚护盾，每个护盾阻挡10发子弹，持续12秒，护盾生成时自身回复最大耐久值的1.5%;战斗开始时，若自身存活，自身机动提高15%，扎拉级角色在战斗中造成的伤害提高5%."
+      }
+    },
+    {
+      "name": "探险家眼镜",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "香格里拉",
+        "skill_name": "天与海的观测者+",
+        "skill_description": "开场10秒放飞一架F6F地狱猫遥控战机，若战机被击落，触发一轮航空弹幕(威力依据技能等级)；放飞战机后每6秒提高自身命中2.5%（7.0%），提高自身伤害5.0%（15.0%），最高叠加3层"
+      }
+    },
+    {
+      "name": "承载命运之环",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 16,
+          "max_enhance": 26,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 200,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "命运女神",
+        "skill_name": "紧急回避·命运女神",
+        "skill_description": "每隔15秒，有15.0%（30.0%）的概率发动，自体完全回避所有攻击，持续8秒，触发失败时，8秒内自身受到的伤害降低10%"
+      }
+    },
+    {
+      "name": "本大人的风格",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 5,
+          "max_enhance": 13,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "Z1",
+        "skill_name": "Z系先驱+",
+        "skill_description": "出击时，自身装填、命中属性提升20.0%（40.0%），队伍中Z系驱逐的炮击、机动、防空属性提高20.0%（40.0%）；战斗中，自身主炮栏位武器效率提高10%，若队伍中有其他Z系驱逐，强化自身专属弹幕样式"
+      }
+    },
+    {
+      "name": "七桥智慧的训诫",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "柯尼斯堡",
+        "skill_name": "装填指挥·柯尼斯堡",
+        "skill_description": "提高我方全体先锋舰队成员5.0%（15.0%）装填属性，同类指挥技能无法同时生效；战斗中，每20秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "骑士团长之徽",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发1次"
+      },
+      "skill_enhancement": {
+        "character_name": "英王乔治五世",
+        "skill_name": "日不落的辉光+",
+        "skill_description": "自身对重樱群岛、铁血公国、撒丁帝国及塞壬阵营舰船造成的伤害提升4.0%（10.0%）；队友中存在其他皇家阵营角色时，自身炮击、装填、机动、防空属性上升4.0%（20.0%），不存在其他皇家阵营角色时，【最适化武装】技能不再限制装备的主炮种类"
+      }
+    },
+    {
+      "name": "SMILE酱",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "Z18",
+        "skill_name": "穿甲弹精通·Z18",
+        "skill_description": "战斗开始时，自身穿甲弹伤害提高15.0%（25.0%），自身主炮栏位武器效率提高1.0%（10.0%）；每隔20秒，自身炮击属性提高15.0%（30.0%），持续10秒，触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "大宝",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 5
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 12,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "宁海",
+        "skill_name": "姐妹同心+",
+        "skill_description": "战斗中，自身主炮武器效率提高15.0%（35.0%），全弹发射II强化为全弹发射III，触发所需主炮射击次数变更为4次；与平海同在一个舰队时，炮击性能提高15.0%（35.0%）；与逸仙同在一个舰队时，若自身不处于尾舰位置，自身回避率降低10%，自身造成的伤害提高5.0%（15.0%），全弹发射III强化为全弹发射IV"
+      }
+    },
+    {
+      "name": "二宝",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 5
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 12,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "平海",
+        "skill_name": "姐妹同心+",
+        "skill_description": "战斗中，自身主炮武器效率提高15.0%（35.0%），全弹发射II强化为全弹发射III，触发所需主炮射击次数变更为4次；与宁海同在一个舰队时，炮击性能提高15.0%（35.0%）；与逸仙同在一个舰队时，若自身不处于领舰位置，自身回避率降低10%，自身造成的伤害提高5.0%（15.0%），全弹发射III强化为全弹发射IV"
+      }
+    },
+    {
+      "name": "值得夸赞的武器",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "伊19",
+        "skill_name": "致命穿透+",
+        "skill_description": "战斗中，自身雷击、命中属性提高4.5%（12.0%）；进入战斗8秒后，发射一轮穿透鱼雷Lv.1（Lv.10）(威力和样式依据技能等级)，穿透鱼雷可以对一名敌方造成伤害后，穿透并继续前进，仍可对第二个敌方造成伤害；从战场撤退时，发射一轮特殊弹幕Lv.1（Lv.10）(威力依据雷击属性及技能等级)"
+      }
+    },
+    {
+      "name": "朝夕苦练",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "川内",
+        "skill_name": "水雷战队·川内",
+        "skill_description": "战斗中，自身每累计受伤5次，自身受到的伤害降低4.0%（10.0%），最多叠加两层；每场战斗自身首次受到伤害导致耐久低于35%时，回复自身3.5%（8.0%）最大耐久；在队伍中(存活)时，队伍内所有驱逐、轻巡的雷击和装填属性提高3.0%（15.0%）"
+      }
+    },
+    {
+      "name": "严禁丢弃",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "黛朵",
+        "skill_name": "For The Queen+",
+        "skill_description": "出击时，队伍中每有一个皇家阵营角色，自身炮击、防空、装填属性上升5.0%（15.0%），最高叠加2层，效果叠加至满层时，强化自身专属弹幕样式；与伊丽莎白女王共同出击时，提升伊丽莎白女王炮击、命中、装填、机动2.5%（7.0%），提升自身和伊丽莎白女王主炮暴击率5.0%（20.0%）"
+      }
+    },
+    {
+      "name": "勇气的初蕾",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 15,
+          "retrofit": 10
+        },
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "勒马尔",
+        "skill_name": "骑士之剑+",
+        "skill_description": "战斗开始后，自身雷击属性提高10.0%（20.0%），每15秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)；当先锋舰队只有自由鸢尾、维希教廷阵营的角色时生效，每隔20秒，有75%的概率发动，我方所有单位造成的伤害上升5.0%（25.0%），持续10秒，同技能效果不叠加"
+      }
+    },
+    {
+      "name": "变成雕像的道具",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "尼古拉斯",
+        "skill_name": "The Nick+",
+        "skill_description": "炮击有5%概率发动，8秒内自身机动提升16.0%（40.0%），受到航空伤害降低16.0%（40.0%），造成的伤害提升16.0%（40.0%），随机使一名敌方单位航速降低5.0%（15.0%）"
+      }
+    },
+    {
+      "name": "白骑兵的缰绳",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 17,
+          "max_enhance": 28,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 8,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "恰巴耶夫",
+        "skill_name": "虚空的白骑兵+",
+        "skill_description": "每15秒，有40.0%（70.0%）概率触发一次强化型特殊弹幕Lv.1（Lv.10）(弹幕威力与样式依据技能等级，进入战斗后3秒额外触发一次)，特殊弹幕可对命中单位造成特殊点燃效果并附加【白骑兵的冰炎】状态，持续6秒，先锋舰队成员对处于该状态的敌方单位造成的伤害提高5.0%（20.0%）"
+      }
+    },
+    {
+      "name": "闪耀彗星",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 150,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "彗星",
+        "skill_name": "雷击指挥·彗星",
+        "skill_description": "提高舰队中所有驱逐舰5.0%（15.0%）雷击属性，同类指挥技能无法同时生效；战斗中自身主炮开火时，额外触发一轮特殊攻击Lv.1（Lv.10）(威力依据雷击属性及技能等级)"
+      }
+    },
+    {
+      "name": "“个性”装备",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "北卡罗来纳",
+        "skill_name": "对空掩护+",
+        "skill_description": "在队伍中（存活）时，主力舰队受到航空伤害降低5.0%（15.0%），队伍中远程防空武器开火时，回复我方全体先锋舰队成员1.0%（5.0%）最大耐久并发射一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），该效果每10秒最多触发一次"
+      }
+    },
+    {
+      "name": "鲁莽与谨慎",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "沙恩霍斯特",
+        "skill_name": "狙击手+",
+        "skill_description": "每35（15）秒，对随机敌人额外发动一轮必定暴击的专属通常弹（穿甲弹）弹幕，随后旗舰额外发动一轮相同的通常弹（穿甲弹）弹幕，（通常弹（穿甲弹）弹幕威力依据炮击属性及技能等级，不增加被侦测数值）"
+      }
+    },
+    {
+      "name": "恶毒之刃",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 200,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "恶毒",
+        "skill_name": "Gassing Breath+",
+        "skill_description": "主炮每命中同一敌人10次时，使其受到来自我方先锋舰队全体成员的伤害提高4.5%（12.0%），持续5秒，并触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）；每次自身在战斗中击破敌舰时，自身炮击、命中、防空属性提高1.5%（6.0%），最多叠加4层"
+      }
+    },
+    {
+      "name": "不听就不怕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "斯彭斯",
+        "skill_name": "快速装填·斯彭斯",
+        "skill_description": "每隔20秒，有40.0%（70.0%）的概率发动，提高自身20.0%（40.0%）装填，持续10秒；自身受到伤害时，触发一轮特殊弹幕Lv.1（Lv.10）（每15秒最多触发一次，威力依据技能等级）并提高自身雷击、命中属性1.0%（5.0%），属性提高最多叠加3层"
+      }
+    },
+    {
+      "name": "村正・正宗",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 18,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "幽・正邪双刃",
+        "effect_description": "自身主炮暴击率提高20%、散布减少4点"
+      },
+      "skill_enhancement": {
+        "character_name": "出云",
+        "skill_name": "特殊护甲+",
+        "skill_description": "自身受到穿甲弹的伤害降低15.0%（30.0%）；主炮开火时，自身造成的伤害提高5.0%（15.0%），持续8秒；【神话之传承】/【神话之传承 +】弹幕触发概率提升30%"
+      }
+    },
+    {
+      "name": "星辉闪耀爆射枪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 10,
+          "max_enhance": 17,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "星之守护",
+        "effect_description": "自身防空属性提高20%，【我是NO.1！】/【我是NO.1！+】技能的防空属性提升效果持续期间内，自身受到的伤害降低15%"
+      },
+      "skill_enhancement": {
+        "character_name": "圣地亚哥",
+        "skill_name": "我是NO.1！+",
+        "skill_description": "防空炮开火时有15%概率触发，队伍防空属性提升30.0%（50.0%），持续8秒；主炮开火时，额外触发一轮无视护盾阻挡的星星弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "雷速引擎",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "牙买加",
+        "skill_name": "正义的伙伴+",
+        "skill_description": "与谢菲尔德或谢菲尔德(μ兵装)同时出击时，自身机动提高5.0%（15.0%），自身与谢菲尔德或谢菲尔德(μ兵装)炮击、雷击提高5.0%(15.0%)"
+      }
+    },
+    {
+      "name": "林间晨风",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 17,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "空域演训",
+        "effect_description": "自身战斗机、鱼雷机装备栏位获得10%额外效率"
+      },
+      "skill_enhancement": {
+        "character_name": "半人马",
+        "skill_name": "空域控制+",
+        "skill_description": "战斗开始时，若队伍中存在3个以上皇家阵营角色，自身造成的伤害提升4.0%（10.0%）；每次执行空袭后，己方后排航空属性提高5.0%（15.0%）、炮击属性提高4.0%（10.0%），持续8秒"
+      }
+    },
+    {
+      "name": "莱比锡保护者",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 14,
+          "max_enhance": 35,
+          "retrofit": 10
+        },
+        "防空": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "莱比锡",
+        "skill_name": "战术指挥·莱比锡",
+        "skill_description": "提高舰队中所有巡洋舰1.0%（10.0%）炮击、雷击、装填属性，同类指挥技能无法同时生效；战斗开始后，自身雷击及防空属性额外提高15.0%（25.0%），每15秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "直播攻略装备",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "航空演训-轰炸",
+        "effect_description": "自身轰炸机装备栏位获得15%额外效率"
+      },
+      "skill_enhancement": {
+        "character_name": "长岛",
+        "skill_name": "快速起飞·长岛",
+        "skill_description": "空中支援后有5%（15%）概率使自己的下一轮空中支援立即冷却；战斗开始后每20秒有40%（70%）概率触发一轮航空弹幕Lv.1（Lv.10）（威力依据技能等级）,自身装备任意白鹰阵营的装备时,强化该弹幕样式"
+      }
+    },
+    {
+      "name": "风味特调（勿饮）",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "U-96",
+        "skill_name": "微笑猎手+",
+        "skill_description": "战斗中，自身雷击属性提高4.0%（10.0%），鱼雷暴击率提高10.0%（20.0%）；进入战斗时，发射一轮技能鱼雷弹幕Lv.1（Lv.10）（威力和弹幕样式依据技能等级），若所在潜艇编队有其他角色存活，强化弹幕样式"
+      }
+    },
+    {
+      "name": "甜点工具套组",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "敦刻尔克",
+        "skill_name": "正面火力+",
+        "skill_description": "主炮开火时，有40.0%（70.0%）的概率(每场战斗首次主炮开火必定触发)朝自己前方直线发射一轮专属弹幕(弹幕子弹强化，威力和弹幕样式依据技能等级)，并随机制作以下三种甜品中的一种，所有甜品效果持续8秒，甜品效果结束后食用者恢复1.0%（5.0%）耐久①甜甜圈：自身和随机一名先锋舰队成员炮击属性、暴击率、暴击伤害提高1.0%（10.0%）"
+      }
+    },
+    {
+      "name": "冰妖精的温柔",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 130,
+          "max_enhance": 180,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "塔什干",
+        "skill_name": "火力向导+",
+        "skill_description": "战斗开始时，队伍中北方联合阵营驱逐舰主炮效率额外提高4.0%（10.0%）、命中提高5.0%（15.0%）；【天蓝色的巡洋舰】召唤的【冰之妖精】持续时间以及弹幕威力翻倍，【冰之妖精】持续时间内，自身闪避率提高4%"
+      }
+    },
+    {
+      "name": "传承的证明",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发1次"
+      },
+      "skill_enhancement": {
+        "character_name": "埃克塞特",
+        "skill_name": "火力全开·埃克塞特",
+        "skill_description": "战斗开始时发动，随后每隔20秒，有30.0%（60.0%）的概率发动，提高自身20.0%（40.0%）炮击，持续10秒，并发射一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）；被特殊弹幕子弹命中4次的敌方单位将受到持续6秒的破甲效果，破甲效果结束后开始下一轮计数"
+      }
+    },
+    {
+      "name": "灵峰之刃",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 14,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "伊吹",
+        "skill_name": "一闪+",
+        "skill_description": "每次使用鱼雷时有50.0%（100.0%）的概率发射一轮强化型特殊弹幕(威力和弹幕样式依据技能等级)，发动成功后1.5秒内，自身完全回避所有攻击"
+      }
+    },
+    {
+      "name": "胜利者之钟",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发1次"
+      },
+      "skill_enhancement": {
+        "character_name": "华盛顿",
+        "skill_name": "英勇炮击+",
+        "skill_description": "每20秒，有40.0%（70.0%）概率发射强力弹幕Lv.1（Lv.10）（威力依据技能等级）；战斗开始时，自身炮击属性提高5.0%（15.0%）；战斗开始后10秒及之后每20秒，触发一轮特殊跨射弹幕Lv.1（Lv.10）（威力依据技能等级），若跨射弹幕命中的敌方单位为战列、战巡或该敌方单位在3秒内被击破，下一轮强力弹幕触发概率提高30%且弹幕触发成功时强化弹幕样式"
+      }
+    },
+    {
+      "name": "伙伴们的纪念",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "大斗犬",
+        "skill_name": "紧急回避·大斗犬",
+        "skill_description": "每隔20秒，有20.0%（40.0%）的概率发动，自体完全回避所有攻击，持续6秒；战斗开始后3秒触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），触发弹幕时提升自身雷击、炮击1.0%（5.0%），属性提高最多叠加3层，战斗中每15秒再次触发该特殊弹幕。"
+      }
+    },
+    {
+      "name": "海神三叉戟",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "海王星",
+        "skill_name": "海之女神+",
+        "skill_description": "战斗中，自身暴击率提高10.0%（20.0%），战斗开始每10秒，触发一轮特殊弹幕Lv.1（Lv.10），并为自身生成一枚能够抵挡自身5%耐久的护盾，持续5秒；在战斗中受到伤害，导致耐久低于20%时，恢复总耐久度15.0%（25.0%）的耐久，技能触发后装填提高30%，持续至战斗结束，每场战斗只能发动1次"
+      }
+    },
+    {
+      "name": "刹车请注意！",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "白露",
+        "skill_name": "雷击指挥·白露",
+        "skill_description": "提高舰队中所有先锋5.0%（15.0%）雷击属性，同类指挥技能无法同时生效；战斗中，每5秒触发一轮鱼雷弹幕攻击Lv.1（Lv.10）（威力依据雷击属性及技能等级）"
+      }
+    },
+    {
+      "name": "制作工具PROMAX",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "雷击": {
+          "initial": 10,
+          "max_enhance": 25,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "夕张",
+        "skill_name": "火力全开·夕张",
+        "skill_description": "战斗中每20秒，触发研发中的各类特殊装置Lv.1（Lv.10）（效果随技能等级提高），并有30.0%（60.0%）的概率发动，提高自身20.0%（40.0%）炮击，持续10秒"
+      }
+    },
+    {
+      "name": "少女的日用品",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "罗恩",
+        "skill_name": "专业装填手+",
+        "skill_description": "主炮每进行一轮炮击，炮击、装填提高1.0%（3.5%），最多叠加12层；每20秒，触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)，被特殊弹幕命中的敌人，10秒内受到来自罗恩的伤害提高4.0%（10.0%）；主炮每进行2轮炮击后，会切换当前主武器的弹药种类(弹药强化，第一轮炮弹为高爆弹，之后在高爆和穿甲间切换)"
+      }
+    },
+    {
+      "name": "仲裁之枪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "路易九世",
+        "skill_name": "高爆穿甲弹+",
+        "skill_description": "提高自身高爆弹造成的伤害15.0%（35.0%）；战斗中，自身装备高爆弹主炮时，自身装备的主炮武器武器效率提高10.0%（20.0%），暴击率提高10.0%（20.0%），对轻型、中型护甲的伤害提升5.0%（15.0%）；每15秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "再来一球！",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "博格",
+        "skill_name": "快速起飞·博格",
+        "skill_description": "空中支援后有5%（15%）概率使自己的下一轮空中支援立即冷却；空中支援后，发射一轮由棒球组成的特殊弹幕Lv.1（Lv.10）(威力依据技能等级)，敌方单位被特殊弹幕的棒球命中三次后，对其再来一次投球攻击Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "绚烂花簪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "凤翔",
+        "skill_name": "制空支援·凤翔",
+        "skill_description": "每次执行空袭后提高己方其他航母5.0%（15.0%）航空和命中持续8秒，并在三秒内进行三次回复，每次回复目标为主力舰队耐久百分比最低的角色，单次回复量为凤翔总耐久的1.0%（3.5%），若回复目标为航母角色，则回复量提高100%并触发一轮航空弹幕攻击Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "魔物之心",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的庇佑",
+        "effect_description": "自身受到的航空伤害降低25%，战斗开始前40秒，自身受到的伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "幻想号",
+        "skill_name": "深渊魔影+",
+        "skill_description": "战斗开始时，为自身生成一枚可抵消自身最大耐久1.0%（5.0%）的触手护盾，触手护盾被击破时，触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）并在10秒内提高自身回避率4.0%（10.0%），回避率提高效果结束后，重新生成触手护盾"
+      }
+    },
+    {
+      "name": "流火冠冕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 150,
+          "retrofit": 20
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的加护",
+        "effect_description": "自身受到的航空伤害降低15%；进入战斗时，为自身生成一枚可以阻挡6枚子弹的护盾，护盾持续10秒"
+      },
+      "skill_enhancement": {
+        "character_name": "和睦号",
+        "skill_name": "假寐诱敌+",
+        "skill_description": "战斗中，自身航速减少10%，对和睦号进行攻击的敌方单位受到的伤害上升3.5%（8.0%），机动属性降低4%，效果持续4秒；自身每被攻击10次，回复自身4.0%（10.0%）耐久，并触发一轮特殊弹幕Lv.1（Lv.10），弹幕触发5秒后重新开始计数，（回复效果每场战斗最多触发3次）"
+      }
+    },
+    {
+      "name": "神秘灵灯",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的复苏",
+        "effect_description": "自身受到的航空伤害降低20%，战斗开始第40秒，回复自身8%最大耐久值"
+      },
+      "skill_enhancement": {
+        "character_name": "冈依沙瓦号",
+        "skill_name": "祓除与治愈之风+",
+        "skill_description": "战斗开始时，自身炮击、命中属性提升1.0%（10.0%），自身护甲类型修改为中甲；自身每次主炮发射时，触发一轮特殊弹幕Lv.1（Lv.10）（弹幕样式强化、威力依据技能等级），同时回复自身以及先锋部队中耐久最低角色1.0%（3.0%）耐久，若战斗开始时队伍中存在2个及以上飓风阵营角色，回复效果更改为回复自身以及全体先锋角色1.0%（3.0%）耐久"
+      }
+    },
+    {
+      "name": "璀璨宝环",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的加护",
+        "effect_description": "自身受到的航空伤害降低15%；进入战斗时，为自身生成一枚可以阻挡6枚子弹的护盾，护盾持续10秒"
+      },
+      "skill_enhancement": {
+        "character_name": "海豚号",
+        "skill_name": "深海的回音+",
+        "skill_description": "战斗中，自身造成的伤害提高1.0%（10.0%）；进入战斗后15秒，触发一轮可以点亮敌方潜艇单位的声呐扫描，点亮持续8秒;触发声呐扫描后8秒内，使在场的敌方潜艇命中属性下降15.0%（25.0%），使在场随机一名敌方单位受到伤害提高3.5%（8.0%）并使己方先锋舰队角色受到的雷击伤害降低5.0%（15.0%）"
+      }
+    },
+    {
+      "name": "强力秘药",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的庇佑",
+        "effect_description": "自身受到的航空伤害降低25%，战斗开始前40秒，自身受到的伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "朴茨茅斯冒险号",
+        "skill_name": "烈酒与秘药+",
+        "skill_description": "战斗开始时，自身受到伤害降低5.0%（15.0%）；每20秒，若场上存在耐久值低于50%的友方水面舰队角色，选择队伍中血量最低的角色回复4%耐久，并使该友方角色进入【醉熏】状态：自身命中降低15.0%（5.0%），炮击属性提高5.0%（15.0%）、暴击率提高5.0%（15.0%）、暴击伤害提高5.0%（15.0%），持续15秒"
+      }
+    },
+    {
+      "name": "万能工具",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "戴比路克之力",
+        "effect_description": "战斗中每15秒，发动特殊光线攻击，队伍中包含娜娜·阿丝达·戴比路克或梦梦·贝莉雅·戴比路克时，特殊攻击威力提高"
+      },
+      "skill_enhancement": {
+        "character_name": "菈菈·撒塔琳·戴比路克",
+        "skill_name": "发明！战斗！Almighty！+",
+        "skill_description": "战斗中自身炮击、命中属性提高5.0%（15.0%）；战斗开始后每20秒，发射一轮强化型特殊弹幕Lv.1（Lv.10）（特殊弹幕威力依据技能等级），并在8秒内降低此时在场的所有敌方单位防空属性1.5%（5.0%）、命中属性5.0%（15.0%），效果发动3秒后，降低自身防空属性1%，持续1秒"
+      }
+    },
+    {
+      "name": "突进雪友",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 12,
+          "max_enhance": 18,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "戴比路克之力",
+        "effect_description": "战斗中每18秒，发动特殊光线攻击，队伍中包含菈菈·撒塔琳·戴比路克或梦梦·贝莉雅·戴比路克时，特殊攻击威力提高"
+      },
+      "skill_enhancement": {
+        "character_name": "娜娜·阿丝达·戴比路克",
+        "skill_name": "异星动物伙伴+",
+        "skill_description": "战斗开始时，自身雷击、命中属性提高5.0%（15.0%）；战斗中自身主炮每10次开火时，召唤异星动物伙伴发射一轮特殊弹幕Lv.1（Lv.10）（弹幕形态强化，威力依据技能等级），被特殊弹幕命中的敌方单位受到自身的雷击伤害提高10%"
+      }
+    },
+    {
+      "name": "爆裂之花",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 11,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "戴比路克之力",
+        "effect_description": "战斗中每15秒，发动特殊光线攻击，队伍中包含菈菈·撒塔琳·戴比路克或娜娜·阿丝达·戴比路克时，特殊攻击威力提高"
+      },
+      "skill_enhancement": {
+        "character_name": "梦梦·贝莉雅·戴比路克",
+        "skill_name": "异星植物伙伴+",
+        "skill_description": "战斗开始时，自身炮击、雷击属性提升5.0%（15.0%）；主炮每进行8次攻击，触发一轮特殊弹幕Lv.1（Lv.10）（强化弹幕样式、威力依据技能等级）；战斗开始后及随后每20秒，梦梦召唤出植物伙伴进行战斗，植物伙伴继承部分属性，单独部署并使用专属武器进行攻击（植物伙伴数量增加，继承属性百分比随技能等级提高），植物伙伴最多持续15秒；自身受到伤害导致耐久低于15.0%（35.0%）时，额外触发一轮特殊弹幕Lv.1（Lv.10），每场战斗仅能触发一次"
+      }
+    },
+    {
+      "name": "金色重击",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "生物兵器",
+        "effect_description": "战斗开始后每30秒，触发一次光刃斩击"
+      },
+      "skill_enhancement": {
+        "character_name": "金色暗影",
+        "skill_name": "武装变幻+",
+        "skill_description": "战斗开始时，自身主炮效率提高10.0%（20.0%）；战斗中自身主炮开火时，随机标记一名敌方单位，若其为轻型护甲，发射一轮高爆特殊弹幕Lv.1（Lv.10）（威力依据技能等级），被特殊弹幕子弹命中的敌方单位减速20%（该效果不可叠加），持续6秒；若其为中型护甲或重型护甲，发射一轮穿甲特殊弹幕Lv.1（Lv.10）（威力依据技能等级），被特殊弹幕子弹命中的敌方单位受到炮击伤害提高5%（该效果不可叠加），持续6秒"
+      }
+    },
+    {
+      "name": "紧急维护罐",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "大家，来我这边",
+        "effect_description": "战斗中每20秒，使用紧急维护罐喷射烟雾，烟雾持续5秒，处于烟雾中的我方单位清除自身受到的普通点燃状态"
+      },
+      "skill_enhancement": {
+        "character_name": "西连寺春菜",
+        "skill_name": "深藏于心的感情+",
+        "skill_description": "战斗开始时，选择一名自身以外的耐久百分比最低的角色，回复该角色5%耐久；本场战斗中，该角色受到的伤害降低3.5%（8.0%），在战斗中受到伤害，导致耐久低于20%时，回复该角色1.0%（10.0%）耐久，该效果每场战斗只能触发1次；该角色因本技能以外的效果回复耐久时，使其造成的伤害提高5%，持续至战斗结束，该效果每场战斗只能触发1次"
+      }
+    },
+    {
+      "name": "纪律旗帜",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 14,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 17,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "风纪整肃！",
+        "effect_description": "战斗开始时，提升先锋舰队角色机动属性5.0%、炮击5.0%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "古手川唯",
+        "skill_name": "不知廉耻！+",
+        "skill_description": "战斗中每20（10）秒，有40.0%（70.0%）概率触发特殊弹幕Lv.1（Lv.10）（威力依据技能等级），被特殊弹幕的尺子型子弹命中3次的敌方单位将受到特殊破甲效果，受到的航空伤害提高5%，持续至战斗结束，若累计3个及以上数量的敌方单位受到特殊破甲效果，自身航空属性提升1.0%（10.0%），持续至战斗结束；被特殊弹幕的手铐型子弹命中的敌方单位在3秒内减速15%。"
+      }
+    },
+    {
+      "name": "紫霞絮语",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "应瑞-除恶务尽",
+        "skill_name": "应瑞+",
+        "skill_description": "进入战斗时，自身炮击、防空提升15.0%（25.0%），额外装备一座特殊防空炮武器Lv.1（Lv.10）（威力依据技能等级），自身主炮武器效率提升5.0%（15.0%），防空武器效率提升30.0%（50.0%）；战斗中每20秒，发动一轮强化特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "红梅轻舞",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "肇和-除恶务尽",
+        "skill_name": "肇和+",
+        "skill_description": "进入战斗时，自身炮击、防空、反潜提升15.0%（25.0%），额外装备一座特殊防空炮武器Lv.1（Lv.10）（威力依据技能等级），自身主炮武器效率提升5.0%（15.0%），防空武器效率提升15.0%（30.0%）；战斗中每20秒，发动一轮强化特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "超粘着MAX",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 200,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "哥伦比亚",
+        "skill_name": "防空模式·哥伦比亚",
+        "skill_description": "防空炮开火时有25%概率触发，自身防空提高20.0%（40.0%），持续3秒；战斗开始后每20秒触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "龙奇月轮",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "炮击": {
+          "initial": 15,
+          "max_enhance": 35,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "爱宕",
+        "skill_name": "鱼雷连射·爱宕",
+        "skill_description": "战斗开始时，自身炮击属性提高5.0%（15.0%）；自身每次使用鱼雷时触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），并有50.0%（100.0%）的概率再次发射一轮鱼雷；【纵火狂魔】技能中的高爆弹武器伤害提高效果额外增加15%"
+      }
+    },
+    {
+      "name": "超重的一箱",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发1次"
+      },
+      "skill_enhancement": {
+        "character_name": "马萨诸塞",
+        "skill_name": "2700磅的正义+",
+        "skill_description": "战斗中，自身主炮的弹药种类更换为穿甲超重弹，自身装备的主炮武器命中目标时，根据飞行距离提高炮弹伤害，最高提高20.0%（50.0%）；自身主炮开火时，有20.0%（50.0%）概率触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级）"
+      }
+    },
+    {
+      "name": "白玫瑰徽章",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "约克-魔炮",
+        "skill_name": "Armageddon！+",
+        "skill_description": "开火时，有20%概率触发，自身炮击提升30.0%（60.0%）、暴击率提升15.0%（30.0%），持续8秒，并触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "长女的迷人之处",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "吹雪",
+        "skill_name": "特型领舰+",
+        "skill_description": "出击时，队伍中驱逐舰的炮击、机动提高15.0%（30.0%），雷击提高10.0%（20.0%），自身鱼雷武器暴击伤害提高1.0%（10.0%）；自身每次使用鱼雷时有20.0%（50.0%）的概率再次发射一轮；战斗开始后每15秒发射一轮弹幕Lv.1（Lv.10）(弹幕威力依据技能等级）"
+      }
+    },
+    {
+      "name": "公私日程表",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "科隆",
+        "skill_name": "火力全开·科隆",
+        "skill_description": "每隔20秒，有50.0%（80.0%）的概率发动，提高自身20.0%（40.0%）炮击，持续10秒，发动成功时，额外触发一轮特殊弹幕Lv.1（Lv.10）（弹幕样式在多种弹幕中随机，威力依据技能等级）"
+      }
+    },
+    {
+      "name": "冬日权杖剑",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "苏维埃罗西亚",
+        "skill_name": "冰结锋芒+",
+        "skill_description": "战斗开始时，队伍存在除自身之外的北方联合角色时，自身暴击率提高5.0%（10.0%）、暴击伤害提高10.0%（20.0%）；主炮开火时，自身炮击属性提高7.5%（炮击属性最多提升2次），有45.0%（75.0%）概率触发一轮的专属弹幕Lv.1（Lv.10）(威力依据技能等级)；炮击属性提高2次后，专属弹幕触发概率增加25%"
+      }
+    },
+    {
+      "name": "扫除用道具",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "谢菲尔德",
+        "skill_name": "巴伦支海的逆袭+",
+        "skill_description": "主炮暴击率提高4.5%（12.0%），暴击伤害提高30%；战斗开始时，回复自身耐久4.0%（10.0%），自身炮击、雷击属性提高4.5%（12.0%）；每次使用鱼雷时有50.0%（100.0%）的概率再次发射一轮；战斗开始后每20秒触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "“大鱼”",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "U-101",
+        "skill_name": "大鱼突击！+",
+        "skill_description": "战斗中，自身雷击、命中属性提高5.0%（15.0%）；位于潜艇编队僚舰位时，开始战斗后向前移动，18秒后，开始撤退回特定位置"
+      }
+    },
+    {
+      "name": "一张王牌",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "巴尔的摩-Final-AP",
+        "skill_name": "Ride+",
+        "skill_description": "主炮的弹药种类更换为特殊穿甲弹Lv.1（Lv.10），特殊穿甲弹的对护甲比例随技能等级提高而提高，特殊穿甲弹命中敌人时有1.0%（3.5%）概率附加【弱点暴露】状态：受到的炮击伤害提高8%，持续8秒；战斗开始后15秒及之后每20秒触发，自身在接下来3秒进入隐身状态，期间回避所有伤害，隐身状态结束后发射一轮强力特殊弹幕LV.1（LV.10）（威力依据技能等级），强力特殊弹幕使被命中的敌人附加【弱点暴露】状态"
+      }
+    },
+    {
+      "name": "属于夜晚的余兴",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "甘古特",
+        "skill_name": "为革命献上祝福+",
+        "skill_description": "主炮开火时，提升编队中北方联合全员炮击、雷击、航空、防空、装填属性8.0%（18.0%），持续12秒；装备【三联装305mm主炮Mode11907】主炮时，自身主炮效率提高60.0%（90.0%），每场战斗的前4轮主炮装填时间减少20.0%（35.0%），主炮对中型和重型护甲的伤害比例提升5.0%（15.0%）"
+      }
+    },
+    {
+      "name": "“Lucky Lou”",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "圣路易斯",
+        "skill_name": "LuckyLou+",
+        "skill_description": "每隔20秒，有50.0%（100%）概率发动，提高自身10.0%（30.0%）炮击、装填、机动属性，持续8秒，并发射一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）；每隔25秒，有30.0%（60.0%）概率发动，为在场的敌方单位附加10秒【雷达指示】状态，先锋舰队角色受到处于【雷达指示】状态单位造成的炮击伤害降低10.0%（20.0%）"
+      }
+    },
+    {
+      "name": "老女士的王家之剑",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "皇家的荣耀",
+        "effect_description": "战斗开始时，自身命中属性提高10%，自身主炮造成的暴击伤害提高15%"
+      },
+      "skill_enhancement": {
+        "character_name": "厌战",
+        "skill_name": "神射手·改+",
+        "skill_description": "战斗中，自身主炮武器栏位武器效率提高1.0%（10.0%）；战斗开始后10秒及之后每35（15）秒，触发神射手·改弹幕Lv.1（Lv.10）（弹幕样式强化、威力依据技能等级），该弹幕必定暴击，选择最远目标，每场战斗第一轮该弹幕伤害提高80.0%（130%），我方皇家主力编队自动跨射瞄准其目标单位概率提高；战斗开始后5秒及之后每35（15）秒，召唤王家之剑Lv.1（Lv.10）进行攻击（威力依据技能等级，优先对精英目标生效）并为命中的敌人附加【精准定位】标记；厌战对附带【精准定位】标记的角色造成的伤害提高12%，战斗中触发神射手·改弹幕时，若场上存在附带【精准定位】标记的角色，额外触发一轮优先锁定附带【精准定位】标记角色的神射手·改弹幕"
+      }
+    },
+    {
+      "name": "坚毅而温柔",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "勇敢",
+        "skill_name": "峡湾之星+",
+        "skill_description": "战斗开始时，自身鱼雷武器效率提高10.0%（20.0%）；每场战斗中，前3次自身鱼雷武器开火时，发射一轮强化特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "岩清水仙龙真言锋",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "炮击": {
+          "initial": 15,
+          "max_enhance": 35,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "鸟海",
+        "skill_name": "萨沃岛突袭+",
+        "skill_description": "自身炮击提高5.0%（15.0%）；每20秒，有70.0%（100%）的概率发动，我方巡洋舰炮击、雷击提高5.0%（20.0%），持续10秒，自身触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "轻冕针近战仪式舰装LS",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "彼得·史特拉塞",
+        "skill_name": "迅击铁翼+",
+        "skill_description": "自身发动空中支援时有50.0%（100%）概率额外发动一轮专属鱼雷机空袭（空袭弹幕威力和样式依据技能等级），并使所有敌人在3秒内航速变为0；队伍中的铁血阵营角色对航速为0的单位造成的伤害提高10%"
+      }
+    },
+    {
+      "name": "Rock Cannon",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 25,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "★ROCK Fire",
+        "effect_description": "自身战斗中首次进行跨射后，提升自身主炮暴击伤害15%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "BLACK★ROCK SHOOTER",
+        "skill_name": "超越世界·限制解除+",
+        "skill_description": "战斗中，自身主炮栏位武器效率提高1.0%（10.0%）；自身主炮武器装填完毕时发动，使自身进入【限制解除】状态：自身炮击、命中、装填属性提升5.0%（15.0%），持续10秒：战斗中主炮开火时提高自身主炮暴击率5.0%（15.0%），持续5秒，同时触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），偶数次主炮齐射时额外触发一轮追加弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "Dead Scythe",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "Dead Reaping",
+        "effect_description": "自身战斗中首次进行空袭时，提升自身装填15%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "DEAD MASTER",
+        "skill_name": "死律审判+",
+        "skill_description": "战斗中若自身耐久不大于70%，自身航空属性提升1.0%（10.0%）；战斗开始后每10秒，触发一轮特殊弹幕ILv.1（Lv.10）（威力依据技能等级），自身对被特殊弹幕I的镰刀型炮弹命中的敌人造成的伤害提升3.5%（8.0%），持续5秒：战斗开始后每20秒，触发一轮特殊弹幕IILv.1（Lv.10）（威力依据技能等级），被特殊弹幕II命中的敌人10秒内航速降低15%；受到致命伤害时回避本次伤害，不会阵亡，5（15）秒内回避所有伤害，每场战斗只能触发一次"
+      }
+    },
+    {
+      "name": "千鹤唳",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "航空演训",
+        "effect_description": "自身轰炸机、鱼雷机装备栏位获得10%额外效率"
+      },
+      "skill_enhancement": {
+        "character_name": "翔鹤",
+        "skill_name": "五航战+",
+        "skill_description": "战斗开始时，自身航空性能提高12.0%（30.0%），命中属性提升10.0%（20.0%），与鹤同在一个舰队时，自身与鹤造成的伤害提高3.5%（8.0%），受到伤害降低1.0%（10.0%）"
+      }
+    },
+    {
+      "name": "“兔兔”套装",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "威严",
+        "skill_name": "火力全开·威严",
+        "skill_description": "战斗开始时，自身雷击、主炮武器效率、鱼雷武器效率提升5.0%（15.0%）；每隔20秒，触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），有70.0%（100.0%）的概率提高自身20.0%（40.0%）炮击，持续10秒。"
+      }
+    },
+    {
+      "name": "刹那追忆",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "时间压缩优米雅·利斯菲尔德",
+        "effect_description": "触发道具效果时，优米雅·利斯菲尔德所有特殊攻击下次发动所需时间减少2秒"
+      },
+      "skill_enhancement": {
+        "character_name": "优米雅·利斯菲尔德",
+        "skill_name": "迈向明日的一步+",
+        "skill_description": "战斗中每5秒，对一名随机敌人发动特殊攻击【锋锐武技】或【强击武技】Lv.1（Lv.10）（威力依据技能等级）；Atelier Yumia联动角色触发道具效果时，获得25%环境玛那；环境玛那大于50%或自身处于【降临】状态时，自身每次发动特殊攻击时追加发动【攻击合成】：强化特殊攻击样式，获得一点玛那流；发动空中支援后，若自身处于【降临】状态，则消耗所有玛那流发动【极限降临——奏击安魂曲】Lv.1（Lv.10）（威力依据技能等级和消耗的玛那流数量，样式依据消耗的玛那流数量），之后解除【降临】状态"
+      }
+    },
+    {
+      "name": "秘枪三叉戟",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 25,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "扩散伤痕每次",
+        "effect_description": "触发特殊攻击【心回意转】或【极限降临——心灵破坏者】会使自身当前鱼雷装填时间减少2秒."
+      },
+      "skill_enhancement": {
+        "character_name": "艾菈·冯·杜勒",
+        "skill_name": "阿尔巴的眷顾+",
+        "skill_description": "战斗中，自身主炮每开火3次，获得一层【阿尔巴的协助】，提升自身炮击、雷击3.5%（8.0%），最多叠加3层；【阿尔巴的协助】叠加到3层时，触发特殊攻击【心回意转】Lv.1（Lv.10）（威力依据技能等级）并在2秒后清除【阿尔巴的协助】，若此时自身处于【降临】状态，将特殊攻击【心回意转】强化为【极限降临——心灵破坏者】Lv.1（Lv.10）（威力依据技能等级），之后解除【降临】状态。"
+      }
+    },
+    {
+      "name": "女猎人",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 25,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "无限精力",
+        "effect_description": "战斗中，自身每有一层【战斗倍率】，造成的伤害提高1%"
+      },
+      "skill_enhancement": {
+        "character_name": "妮娜·弗里德",
+        "skill_name": "快速射击+",
+        "skill_description": "战斗开始时、自身炮击、装填属性提高1.0%（10.0%）；战斗中每5秒或自身主炮武器装填完毕时，获得10%环境玛那；战斗中自身主炮开火时，触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），若触发特殊弹幕时自身65距离内存在敌方角色，改变特殊弹幕的威力和弹幕样式；战斗开始后每20秒，释放一轮强力斩击弹幕Lv.1（Lv.10）（威力依据技能等级），若此时处于【降临】状态，将强力斩击弹幕强化为【极限降临——零点时刻】Lv.1（Lv.10）（威力依据技能等级），之后解除【降临】状态"
+      }
+    },
+    {
+      "name": "黄泉之螳螂",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 25,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "黄泉之螳螂",
+        "effect_description": "战斗开始时，立即获得3层【飞剑】；战斗中，自身受到的伤害降低5%，自身每击沉一名敌方单位，自身装填属性提高3%（效果最多叠加5层）"
+      },
+      "skill_enhancement": {
+        "character_name": "蕾妮雅",
+        "skill_name": "兽耳人的荣耀+",
+        "skill_description": "战斗中，自身主炮每次开火，获得2%环境玛那，若此时环境玛那不少于10%，消耗10%环境玛那获得1层【飞剑】（【飞剑】最多叠加5层），每层【飞剑】提高自身炮击、雷击、机动属性1.0%（4.0%）；每20秒进行一次判定，若此时自身处于【降临】状态，消耗所有【飞剑】，发动【极限降临——兽王无尽】Lv.1（Lv.10）（威力依据技能等级），随后解除【降临】状态，并在接下来的15秒内，自身对血量低于30%的敌方单位造成的伤害提高Lv.1（Lv.10），效果持续时间内，自身每次击沉敌方单位，立即获得1层【飞剑】"
+      }
+    },
+    {
+      "name": "探索者的证明",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "快速装填手",
+        "effect_description": "自身主炮效率提高15%"
+      },
+      "skill_enhancement": {
+        "character_name": "阿布鲁齐公爵",
+        "skill_name": "荣光的紫焰+",
+        "skill_description": "战斗开始时，自身炮击、防空、机动、命中属性提高5.0%（15.0%），自身对轻型、中型护甲敌人造成的伤害提高5.0%（15.0%）；战斗中每次使用鱼雷时，触发一轮特殊弹幕Lv.1（Lv.10）(弹幕威力依据技能等级)"
+      }
+    },
+    {
+      "name": "双剑",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 14,
+          "max_enhance": 20,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 7,
+          "max_enhance": 12,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型（强化+10解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "单手锤",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 5
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 7,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型（强化+10解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "铁剑",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 14,
+          "max_enhance": 20,
+          "retrofit": 5
+        },
+        "装填": {
+          "initial": 5,
+          "max_enhance": 9,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型（强化+10解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "手弩",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 14,
+          "max_enhance": 21,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "防空掩护",
+        "effect_description": "（强化+10解锁）己方先锋舰队角色受到的航空伤害降低5.0%，同技能效果不叠加"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "大剑",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 20,
+          "retrofit": 5
+        },
+        "雷击": {
+          "initial": 10,
+          "max_enhance": 15,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型（强化+10解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "骑枪",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 12,
+          "max_enhance": 19,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 12,
+          "max_enhance": 18,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "（强化+10解锁）自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发1次"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "指挥刀",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 10,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 10,
+          "max_enhance": 17,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击（强化+10解锁）",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "轻弩",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 14,
+          "max_enhance": 20,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "弹药调整-穿甲（强化+10解锁）",
+        "effect_description": "自身一号武器栏位的武器对重甲敌人造成的伤害提高5%，对轻甲敌人造成的伤害降低5%"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "猎弓",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 17,
+          "max_enhance": 25,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "制空战术",
+        "effect_description": "（强化+10解锁）自身舰载机击落5架敌机后，自身航空属性提高20，持续至战斗结束"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "权杖",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 17,
+          "max_enhance": 25,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空（强化+10解锁）",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "短剑",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 10,
+          "max_enhance": 15,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷（强化+10解锁）",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "苦无",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 24,
+          "max_enhance": 35,
+          "retrofit": 5
+        },
+        "命中": {
+          "initial": 3,
+          "max_enhance": 5,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "致伤武器-鱼雷（强化+10解锁）",
+        "effect_description": "自身鱼雷武器命中时，有8%概率使其命中的敌方单位在接下来的10秒内，造成的伤害降低5%，不可叠加"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "双剑",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 5,
+          "max_enhance": 12,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 3,
+          "max_enhance": 7,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型（突破解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "单手锤",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 8,
+          "max_enhance": 18,
+          "retrofit": 5
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 4,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型（突破解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "铁剑",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 6,
+          "max_enhance": 12,
+          "retrofit": 5
+        },
+        "装填": {
+          "initial": 1,
+          "max_enhance": 5,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型（突破解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "手弩",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 3,
+          "max_enhance": 9,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 4,
+          "max_enhance": 12,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "防空掩护",
+        "effect_description": "（突破解锁）己方先锋舰队角色受到的航空伤害降低5.0%，同技能效果不叠加"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "大剑",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 7,
+          "max_enhance": 12,
+          "retrofit": 5
+        },
+        "雷击": {
+          "initial": 4,
+          "max_enhance": 9,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型（突破解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "骑枪",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 6,
+          "max_enhance": 11,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "（突破解锁）自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发1次"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "指挥刀",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 4,
+          "max_enhance": 9,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击（突破解锁）",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "轻弩",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 5,
+          "max_enhance": 12,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "弹药调整-穿甲（突破解锁）",
+        "effect_description": "自身一号武器栏位的武器对重甲敌人造成的伤害提高5%，对轻甲敌人造成的伤害降低5%"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "猎弓",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 7,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "制空战术",
+        "effect_description": "（突破解锁）自身舰载机击落5架敌机后，自身航空属性提高20，持续至战斗结束"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "权杖",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 7,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空（突破解锁）",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "短剑",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 1,
+          "max_enhance": 4,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 2,
+          "max_enhance": 9,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷（突破解锁）",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "苦无",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 10,
+          "max_enhance": 21,
+          "retrofit": 5
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 3,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "致伤武器-鱼雷（突破解锁）",
+        "effect_description": "自身鱼雷武器命中时，有8%概率使其命中的敌方单位在接下来的10秒内，造成的伤害降低5%，不可叠加"
+      },
+      "skill_enhancement": {}
+    }
+  ],
+  "total_count": 192,
+  "last_updated": "2025-08-30 18:20:31"
+}

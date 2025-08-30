@@ -167,9 +167,9 @@ async def draw_equipment_info_card(equipment_name: str, ev: Event) -> Union[byte
         # 缓存功能暂时禁用
         # cache_key = f"equipment_info_{hashlib.md5(equipment_name.encode()).hexdigest()}"
 
-        # 获取装备数据
-        equipment_data = await api.search_equipment(equipment_name)
-        if not equipment_data:
+        # 获取装备数据（从本地JSON）
+        equipment_data = await api.get_wiki_augment_index(equipment_name)
+        if isinstance(equipment_data, int) or not equipment_data:
             return get_error_reply("EQUIPMENT_NOT_FOUND")
 
         # 解析装备数据

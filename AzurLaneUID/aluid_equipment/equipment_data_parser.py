@@ -23,22 +23,28 @@ async def parse_equipment_data(
     解析和增强装备数据
 
     Args:
-        raw_data: 原始装备数据
+        raw_data: 原始装备数据（来自本地JSON）
         equipment_name: 装备名称
 
     Returns:
         增强后的装备数据
     """
     try:
+        # 从API返回的数据中提取第一个装备数据
+        if raw_data.get("status") == 200 and raw_data.get("data"):
+            equipment_info = raw_data["data"][0]
+        else:
+            return None
+
         # 基础数据
         parsed_data = {
             "id": generate_equipment_id(equipment_name),
-            "name": raw_data.get("name", equipment_name),
-            "type": parse_equipment_type(raw_data.get("type", "")),
-            "rarity": parse_equipment_rarity(raw_data.get("rarity", "")),
-            "stats": parse_equipment_stats(raw_data.get("stats", {})),
-            "effects": parse_equipment_effects(raw_data.get("description", "")),
-            "description": raw_data.get("description", ""),
+            "name": equipment_info.get("name", equipment_name),
+            "type": equipment_info.get("type", "特殊兵装"),
+            "rarity": equipment_info.get("rarity", "T0"),
+            "stats": parse_equipment_stats_from_json(equipment_info.get("stats", {})),
+            "effects": parse_equipment_effects_from_json(equipment_info),
+            "description": build_description_from_json(equipment_info),
             "suitable_ships": get_suitable_ships(equipment_name),
             "obtain_method": get_obtain_method(equipment_name),
             "upgrade_materials": get_upgrade_materials(equipment_name),
@@ -129,8 +135,45 @@ def parse_equipment_rarity(rarity: str) -> str:
     return rarity or "T1"
 
 
+def parse_equipment_stats_from_json(stats: Dict[str, Any]) -> Dict[str, str]:
+    """解析来自JSON的装备属性"""
+    parsed_stats = {}
+
+    # 标准属性映射
+    stat_mapping = {
+        "炮击": "火力",
+        "雷击": "雷击",
+        "防空": "防空",
+        "航空": "航空",
+        "装甲": "装甲",
+        "机动": "机动",
+        "命中": "命中",
+        "装填": "装填",
+        "耐久": "耐久",
+        "幸运": "幸运",
+    }
+
+    for key, value in stats.items():
+        mapped_key = stat_mapping.get(key, key)
+        if isinstance(value, dict):
+            # JSON格式：{"initial": 11, "enhanced": 22, "retrofit": 10}
+            initial = value.get("initial", 0)
+            enhanced = value.get("enhanced", 0)
+            retrofit = value.get("retrofit", 0)
+            # 显示强化后的值
+            parsed_stats[mapped_key] = (
+                f"{enhanced}(+{retrofit})" if retrofit > 0 else str(enhanced)
+            )
+        elif isinstance(value, (int, float)):
+            parsed_stats[mapped_key] = str(int(value))
+        else:
+            parsed_stats[mapped_key] = str(value)
+
+    return parsed_stats
+
+
 def parse_equipment_stats(stats: Dict[str, Any]) -> Dict[str, str]:
-    """解析装备属性"""
+    """解析装备属性（兼容旧格式）"""
     parsed_stats = {}
 
     # 标准属性映射
@@ -157,6 +200,40 @@ def parse_equipment_stats(stats: Dict[str, Any]) -> Dict[str, str]:
             parsed_stats[mapped_key] = str(value)
 
     return parsed_stats
+
+
+def parse_equipment_effects_from_json(equipment_info: Dict[str, Any]) -> List[str]:
+    """解析来自JSON的装备效果"""
+    effects = []
+
+    # 添加兵装效果
+    effect_text = equipment_info.get("effect", "")
+    if effect_text and effect_text.strip():
+        effects.append(effect_text)
+
+    # 添加技能强化
+    skill_text = equipment_info.get("skill_enhancement", "")
+    if skill_text and skill_text.strip():
+        effects.append(skill_text)
+
+    return effects
+
+
+def build_description_from_json(equipment_info: Dict[str, Any]) -> str:
+    """从JSON数据构建装备描述"""
+    description_parts = []
+
+    # 添加兵装效果
+    effect_text = equipment_info.get("effect", "")
+    if effect_text and effect_text.strip():
+        description_parts.append(f"兵装效果：{effect_text}")
+
+    # 添加技能强化
+    skill_text = equipment_info.get("skill_enhancement", "")
+    if skill_text and skill_text.strip():
+        description_parts.append(f"技能强化：{skill_text}")
+
+    return "\n".join(description_parts) if description_parts else "暂无描述"
 
 
 def parse_equipment_effects(description: str) -> List[str]:

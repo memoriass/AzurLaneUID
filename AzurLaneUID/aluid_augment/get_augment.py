@@ -1,39 +1,136 @@
-from typing import Optional
-
-from PIL import Image
-
-from gsuid_core.utils.image.convert import convert_img
+import json
+from pathlib import Path
+from typing import Dict, Optional
 
 from ..utils.alias import convert_alias
-from ..utils.api import SOME_URL, get_augment_data
-from ..utils.download import download_file
-from ..utils.resource_path import AUGMENT_PATH
+from .draw_augment_info import draw_augment_info
+
+
+def load_local_augment_data() -> list:
+    """加载本地特殊兵装JSON数据"""
+    try:
+        # 本地JSON文件路径 - 修改为使用data文件夹内的JSON文件
+        json_file = Path(__file__).parent / "data" / "special_augments.json"
+
+        if not json_file.exists():
+            return []
+
+        with open(json_file, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        return data.get("special_augments", [])
+    except Exception as e:
+        print(f"加载本地JSON数据失败: {e}")
+        return []
+
+
+def find_augment_by_name(augments: list, name: str) -> Optional[Dict]:
+    """根据名称查找特殊兵装"""
+    for augment in augments:
+        augment_name = augment.get("name", "")
+        if name in augment_name or augment_name in name:
+            return augment
+    return None
+
+
+def parse_local_augment_data(augment: Dict) -> tuple:
+    """解析本地JSON格式的特殊兵装数据"""
+    # 解析属性数据 - 只取前两个属性作为第一栏和第二栏
+    stats = {}
+    stats_items = list(augment.get("stats", {}).items())
+
+    # 只处理前两个属性
+    for stat_name, stat_data in stats_items[:2]:
+        if isinstance(stat_data, dict):
+            stats[stat_name] = {
+                "initial": stat_data.get("initial", 0),
+                "enhanced": stat_data.get("max_enhance", 0),
+                "retrofit": stat_data.get("retrofit", 0),
+            }
+
+    # 解析兵装效果 - 作为下方第一栏数据
+    augment_effect_data = augment.get("augment_effect", {})
+    effect_name = augment_effect_data.get("effect_name", "")
+    effect_desc = augment_effect_data.get("effect_description", "")
+
+    # 组合效果名称和描述
+    if effect_name and effect_desc:
+        augment_effect = f"{effect_name}: {effect_desc}"
+    elif effect_name:
+        augment_effect = effect_name
+    elif effect_desc:
+        augment_effect = effect_desc
+    else:
+        augment_effect = "暂无兵装效果信息"
+
+    # 解析技能强化 - 作为下方第二栏数据
+    skill_enhancement_data = augment.get("skill_enhancement", {})
+    char_name = skill_enhancement_data.get("character_name", "")
+    skill_name = skill_enhancement_data.get("skill_name", "")
+    skill_desc = skill_enhancement_data.get("skill_description", "")
+
+    # 直接使用skill_description作为描述栏位，避免重复显示角色和技能名称
+    if skill_desc:
+        skill_enhancement = skill_desc  # 直接使用描述，不重复角色技能名称
+        # 技能类型标题显示角色和技能名称
+        if char_name and skill_name:
+            skill_type = f"{char_name} - {skill_name}"
+        elif char_name:
+            skill_type = char_name
+        elif skill_name:
+            skill_type = skill_name
+        else:
+            skill_type = "技能强化"
+    else:
+        skill_enhancement = "暂无技能强化信息"
+        skill_type = "暂无"
+
+    # 效果类型用于显示标题
+    effect_type = effect_name if effect_name else "兵装效果"
+
+    return stats, augment_effect, skill_enhancement, effect_type, skill_type
 
 
 async def get_augment_img(name: str) -> Optional[bytes]:
+    """获取兵装图片 - 使用本地JSON数据渲染"""
     # 使用通用别名转换接口
     name = convert_alias(name, "augment")
 
-    data = await get_augment_data(name)
-    if isinstance(data, int):
+    # 加载本地JSON数据
+    augments = load_local_augment_data()
+    if not augments:
         return None
 
-    if data.get("status") != 200:
+    # 查找匹配的特殊兵装
+    augment = find_augment_by_name(augments, name)
+    if not augment:
         return None
 
-    augment_data = data["data"][0]
-    pic_name = augment_data["hash"]
+    try:
+        # 解析兵装数据
+        stats, augment_effect, skill_enhancement, effect_type, skill_type = (
+            parse_local_augment_data(augment)
+        )
 
-    # 如果path是完整URL，直接使用；否则拼接SOME_URL
-    path = augment_data["path"]
-    if path.startswith("http"):
-        url = path
-    else:
-        url = SOME_URL + path
+        # 获取兵装名称
+        augment_name = augment.get("name", name)
 
-    img = await download_file(url, AUGMENT_PATH, f"{pic_name}.png")
+        # 渲染兵装信息图片
+        result = await draw_augment_info(
+            augment_name,
+            stats,
+            augment_effect,
+            skill_enhancement,
+            effect_type,
+            skill_type,
+        )
+        if result:
+            return result
 
-    if isinstance(img, Image.Image):
-        return await convert_img(img)
+    except Exception as e:
+        print(f"渲染兵装信息失败: {e}")
+        import traceback
+
+        traceback.print_exc()
 
     return None

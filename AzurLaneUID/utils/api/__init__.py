@@ -24,11 +24,6 @@ async def get_equipment_data(name: str):
     return await api.get_wiki_equipment_index(name)
 
 
-async def get_augment_data(name: str):
-    """获取特殊兵装数据 - 统一接口"""
-    return await api.get_wiki_augment_index(name)
-
-
 async def search_ship(name: str):
     """搜索舰船 - 统一接口"""
     return await api.search_ship(name)
@@ -37,11 +32,6 @@ async def search_ship(name: str):
 async def search_equipment(name: str):
     """搜索装备 - 统一接口"""
     return await api.search_equipment(name)
-
-
-async def search_augment(name: str):
-    """搜索特殊兵装 - 统一接口"""
-    return await api.search_augment(name)
 
 
 async def close_api():
@@ -65,9 +55,7 @@ __all__ = [
     # 统一接口函数
     "get_ship_data",
     "get_equipment_data",
-    "get_augment_data",
     "search_ship",
     "search_equipment",
-    "search_augment",
     "close_api",
 ]

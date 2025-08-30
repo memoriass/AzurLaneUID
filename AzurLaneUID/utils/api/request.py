@@ -1,12 +1,14 @@
 import json
+from pathlib import Path
 from typing import Dict, List, Optional, Union
-from urllib.parse import quote
 
 import aiohttp
-from bs4 import BeautifulSoup
+
+from gsuid_core.logger import logger
 
 from .api import (
     AUGMENT_SEARCH_API,
+    AZUR_LANE_WIKI_BASE_URL,
     EQUIPMENT_SEARCH_API,
     REQUEST_TIMEOUT,
     SHIP_SEARCH_API,
@@ -18,10 +20,12 @@ from .api import (
 
 class BaseALApi:
     def __init__(self):
-        self.session: Optional[aiohttp.ClientSession] = None
-        self.headers = {
-            "User-Agent": "AzurLaneUID/1.0.0 (https://github.com/KimigaiiWuyi/GenshinUID)"
-        }
+        # 本地数据文件路径
+        self.data_path = Path(__file__).parent.parent.parent / "aluid_equipment"
+        self.special_equipments_file = self.data_path / "special_equipments.json"
+
+        # 缓存数据
+        self._special_equipments_cache: Optional[Dict] = None
 
     async def _get_session(self) -> aiohttp.ClientSession:
         """获取HTTP会话"""
@@ -39,6 +43,18 @@ class BaseALApi:
             async with session.get(url) as response:
                 if response.status == 200:
                     return await response.json()
+                else:
+                    return None
+        except Exception:
+            return None
+
+    async def _request_html(self, url: str) -> Optional[str]:
+        """发送HTTP请求获取HTML内容"""
+        try:
+            session = await self._get_session()
+            async with session.get(url) as response:
+                if response.status == 200:
+                    return await response.text()
                 else:
                     return None
         except Exception:
@@ -174,52 +190,6 @@ class BaseALApi:
         except Exception:
             return -1
 
-    async def get_wiki_augment_index(self, name: str) -> Union[Dict, int]:
-        """获取兵装信息"""
-        try:
-            # 搜索兵装
-            search_results = await self._search_wiki(AUGMENT_SEARCH_API, name)
-            if not search_results:
-                return -1
-
-            # 使用第一个搜索结果
-            augment_name = search_results[0]
-
-            # 获取页面内容
-            page_content = await self._get_page_content(augment_name)
-            if not page_content:
-                return -1
-
-            # 查找图片
-            images = page_content.get("images", [])
-            image_url = None
-            if images:
-                # 尝试找到兵装图标
-                for img in images:
-                    if any(
-                        keyword in img.lower() for keyword in ["图标", "icon", "兵装"]
-                    ):
-                        image_url = await self._get_image_url(img)
-                        break
-
-                # 如果没找到特定图片，使用第一张
-                if not image_url and images:
-                    image_url = await self._get_image_url(images[0])
-
-            return {
-                "status": 200,
-                "data": [
-                    {
-                        "name": augment_name,
-                        "hash": augment_name.replace(" ", "_"),
-                        "path": image_url or f"/兵装/{augment_name}.png",
-                    }
-                ],
-            }
-
-        except Exception:
-            return -1
-
     async def search_ship(self, ship_name: str) -> Optional[Dict]:
         """搜索舰船信息（兼容原API）"""
         result = await self.get_wiki_ship_index(ship_name)
@@ -253,15 +223,14 @@ class BaseALApi:
         return None
 
     async def search_augment(self, augment_name: str) -> Optional[Dict]:
-        """搜索兵装信息"""
+        """搜索特殊兵装信息（兼容原API）"""
         result = await self.get_wiki_augment_index(augment_name)
         if isinstance(result, dict) and result.get("status") == 200:
             data = result["data"][0]
             return {
                 "name": data["name"],
-                "type": "",
-                "rarity": "",
-                "stats": {},
+                "title": data["name"],
+                "url": f"{AZUR_LANE_WIKI_BASE_URL}/{data['name']}",
                 "description": "",
                 "image_url": data["path"],
             }
