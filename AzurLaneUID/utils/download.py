@@ -15,6 +15,7 @@ async def download_file(
     name: str,
     size: Optional[Tuple[int, int]] = None,
 ) -> Union[Image.Image, str, None]:
+    path.mkdir(parents=True, exist_ok=True)
     file_path = path / name
     if file_path.exists():
         if size:

@@ -4,39 +4,58 @@
 """
 
 # 导入API常量
-from .api import *
+from .api import (
+    AUGMENT_GALLERY_URL,
+    AZUR_LANE_WIKI_BASE_URL,
+    CACHE_EXPIRE_TIME,
+    EQUIPMENT_GALLERY_URL,
+    REQUEST_TIMEOUT,
+    SHIP_GALLERY_URL,
+    SOME_URL,
+)
 
 # 导入API请求类
 from .request import BaseALApi
 
 # 创建全局API实例 - 统一接口
-api = BaseALApi()
+_api_client = BaseALApi()
+api: BaseALApi = _api_client
 
 
 # 统一的API接口函数
 async def get_ship_data(name: str):
     """获取舰船数据 - 统一接口"""
-    return await api.get_wiki_ship_index(name)
+    return await _api_client.get_wiki_ship_index(name)
 
 
 async def get_equipment_data(name: str):
     """获取装备数据 - 统一接口"""
-    return await api.get_wiki_equipment_index(name)
+    return await _api_client.get_wiki_equipment_index(name)
+
+
+async def get_augment_data(name: str):
+    """获取特殊兵装数据 - 统一接口"""
+    return await _api_client.get_wiki_augment_index(name)
 
 
 async def search_ship(name: str):
     """搜索舰船 - 统一接口"""
-    return await api.search_ship(name)
+    return await _api_client.search_ship(name)
 
 
 async def search_equipment(name: str):
     """搜索装备 - 统一接口"""
-    return await api.search_equipment(name)
+    return await _api_client.search_equipment(name)
+
+
+async def search_augment(name: str):
+    """搜索特殊兵装 - 统一接口"""
+    return await _api_client.search_augment(name)
 
 
 async def close_api():
     """关闭API会话 - 统一接口"""
-    return await api.close()
+    return await _api_client.close()
 
 
 # 导出统一接口
@@ -55,7 +74,9 @@ __all__ = [
     # 统一接口函数
     "get_ship_data",
     "get_equipment_data",
+    "get_augment_data",
     "search_ship",
     "search_equipment",
+    "search_augment",
     "close_api",
 ]

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from typing import Dict, List, Optional, Union
+from urllib.parse import quote
 
 import aiohttp
 
@@ -16,10 +17,17 @@ from .api import (
     WIKI_IMAGE_API,
     WIKI_PAGE_API,
 )
+from ..wiki_data import wiki_data
 
 
 class BaseALApi:
     def __init__(self):
+        self.session: Optional[aiohttp.ClientSession] = None
+        self.headers = {
+            "User-Agent": "AzurLaneUID/0.1 (+https://github.com/Genshin-bots/gsuid_core)",
+            "Accept": "application/json, text/plain, */*",
+        }
+
         # 本地数据文件路径
         self.data_path = Path(__file__).parent.parent.parent / "aluid_equipment"
         self.special_equipments_file = self.data_path / "special_equipments.json"
@@ -45,7 +53,8 @@ class BaseALApi:
                     return await response.json()
                 else:
                     return None
-        except Exception:
+        except Exception as exc:
+            logger.warning(f"[AzUID] API请求失败: {url} | {exc}")
             return None
 
     async def _request_html(self, url: str) -> Optional[str]:
@@ -57,7 +66,8 @@ class BaseALApi:
                     return await response.text()
                 else:
                     return None
-        except Exception:
+        except Exception as exc:
+            logger.warning(f"[AzUID] HTML请求失败: {url} | {exc}")
             return None
 
     async def _search_wiki(self, search_api: str, name: str) -> Optional[List[str]]:
@@ -101,6 +111,10 @@ class BaseALApi:
     async def get_wiki_ship_index(self, name: str) -> Union[Dict, int]:
         """获取舰船信息"""
         try:
+            local_result = wiki_data.to_api_result("ship", name)
+            if local_result:
+                return local_result
+
             # 搜索舰船
             search_results = await self._search_wiki(SHIP_SEARCH_API, name)
             if not search_results:
@@ -147,6 +161,10 @@ class BaseALApi:
     async def get_wiki_equipment_index(self, name: str) -> Union[Dict, int]:
         """获取装备信息"""
         try:
+            local_result = wiki_data.to_api_result("equipment", name)
+            if local_result:
+                return local_result
+
             # 搜索装备
             search_results = await self._search_wiki(EQUIPMENT_SEARCH_API, name)
             if not search_results:
@@ -183,6 +201,46 @@ class BaseALApi:
                         "name": equipment_name,
                         "hash": equipment_name.replace(" ", "_"),
                         "path": image_url or f"/装备/{equipment_name}.png",
+                    }
+                ],
+            }
+
+        except Exception:
+            return -1
+
+    async def get_wiki_augment_index(self, name: str) -> Union[Dict, int]:
+        """获取特殊兵装信息"""
+        try:
+            local_result = wiki_data.to_api_result("augment", name)
+            if local_result:
+                return local_result
+
+            search_results = await self._search_wiki(AUGMENT_SEARCH_API, name)
+            if not search_results:
+                return -1
+
+            augment_name = search_results[0]
+            page_content = await self._get_page_content(augment_name)
+            if not page_content:
+                return -1
+
+            images = page_content.get("images", [])
+            image_url = None
+            if images:
+                for img in images:
+                    if any(keyword in img.lower() for keyword in ["图标", "icon", "兵装"]):
+                        image_url = await self._get_image_url(img)
+                        break
+                if not image_url:
+                    image_url = await self._get_image_url(images[0])
+
+            return {
+                "status": 200,
+                "data": [
+                    {
+                        "name": augment_name,
+                        "hash": augment_name.replace(" ", "_"),
+                        "path": image_url or f"/兵装/{augment_name}.png",
                     }
                 ],
             }

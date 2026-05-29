@@ -153,7 +153,7 @@ async def draw_equipment_info_card(equipment_name: str, ev: Event) -> Union[byte
     """
     try:
         # 尝试通过别名获取正式装备名称
-        from ..utils.name_convert import alias_to_equipment_name
+        from ..utils.alias import alias_to_equipment_name
 
         actual_equipment_name = alias_to_equipment_name(equipment_name)
         if actual_equipment_name:
@@ -168,7 +168,7 @@ async def draw_equipment_info_card(equipment_name: str, ev: Event) -> Union[byte
         # cache_key = f"equipment_info_{hashlib.md5(equipment_name.encode()).hexdigest()}"
 
         # 获取装备数据（从本地JSON）
-        equipment_data = await api.get_wiki_augment_index(equipment_name)
+        equipment_data = await api.get_wiki_equipment_index(equipment_name)
         if isinstance(equipment_data, int) or not equipment_data:
             return get_error_reply("EQUIPMENT_NOT_FOUND")
 

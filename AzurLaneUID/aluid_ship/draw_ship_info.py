@@ -153,7 +153,7 @@ async def draw_ship_info_card(ship_name: str, ev: Event) -> Union[bytes, str]:
     """
     try:
         # 尝试通过别名获取正式舰船名称
-        from ..utils.name_convert import alias_to_ship_name
+        from ..utils.alias import alias_to_ship_name
 
         actual_ship_name = alias_to_ship_name(ship_name)
         if actual_ship_name:

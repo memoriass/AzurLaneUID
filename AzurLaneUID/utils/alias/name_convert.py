@@ -92,12 +92,26 @@ def _find_alias_match(name: str, alias_data: Dict[str, List[str]]) -> str:
     return name
 
 
+def _find_wiki_data_alias(name: str, item_type: str) -> str:
+    """从 aluid_wiki_data 数据包生成的 aliases.json 中查找别名。"""
+    try:
+        from ..wiki_data import wiki_data
+
+        matched = wiki_data.resolve_alias(name, item_type)
+        if matched:
+            return matched
+    except Exception:
+        pass
+    return name
+
+
 # 舰船别名转换（参考BAUID的alias_to_char_name）
 def alias_to_ship_name(ship_name: str) -> str:
     """舰船别名转换为正式名称"""
     ship_name = _clean_name(ship_name)
     ship_name = _process_special_version(ship_name, sp_version)
-    return _find_alias_match(ship_name, ship_alias_data)
+    matched = _find_alias_match(ship_name, ship_alias_data)
+    return _find_wiki_data_alias(matched, "ship")
 
 
 # 装备别名转换
@@ -112,7 +126,8 @@ def alias_to_equipment_name(equipment_name: str) -> str:
                 equipment_name = equipment_name.replace(_tier, "").strip()
                 break
 
-    return _find_alias_match(equipment_name, equipment_alias_data)
+    matched = _find_alias_match(equipment_name, equipment_alias_data)
+    return _find_wiki_data_alias(matched, "equipment")
 
 
 # 特殊兵装别名转换
@@ -128,7 +143,8 @@ def alias_to_augment_name(augment_name: str) -> str:
                 augment_name = augment_name + f"#{tier}"
                 break
 
-    return _find_alias_match(augment_name, augment_alias_data)
+    matched = _find_alias_match(augment_name, augment_alias_data)
+    return _find_wiki_data_alias(matched, "augment")
 
 
 # 地图关卡别名转换
@@ -155,7 +171,7 @@ def alias_to_stage_name(stage_name: str) -> str:
         if stage_name in aliases:
             return key
 
-    return stage_name
+    return _find_wiki_data_alias(stage_name, "stage")
 
 
 # 通用别名转换接口

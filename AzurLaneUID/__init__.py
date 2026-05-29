@@ -38,6 +38,7 @@ def load_modules():
         from . import aluid_equipment  # 装备查询
         from . import aluid_help  # 帮助系统
         from . import aluid_leaderboard  # 井号榜查询
+        from . import aluid_resource  # 资源状态
         from . import aluid_ship  # 舰船查询
         from . import aluid_stage  # 地图关卡查询
 
