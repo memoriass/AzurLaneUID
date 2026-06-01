@@ -1,0 +1,47 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ name }} · AzurLaneUID</title>
+    <link rel="stylesheet" href="./common.css" />
+</head>
+
+<body>
+    <!-- ams-plugin resources/character/profile-detail.html 复刻草案：
+         当前 Web 捕捉器会由 preview_renderer.py 输出同构 HTML，插件侧迁移时可把 record 字段映射进下列区域。 -->
+    <section class="mobile-render ams-render theme-royal">
+        <div class="container">
+            <div class="main-content">
+                <div class="top-area">
+                    <div class="pile-card">
+                        <div class="role-pile is-custom" style="background-image:url('{{ portrait_url }}')"></div>
+                    </div>
+                    <div class="left-column"></div>
+                    <div class="right-column">
+                        <div class="role-info-group right-aligned">
+                            <div class="role-name">{{ name }}</div>
+                            <div class="role-meta-row">
+                                <span class="meta-tag rarity-tag">{{ rarity }}</span>
+                                <span class="meta-tag type-tag">{{ ship_type }}</span>
+                                <span class="meta-tag level-tag">Lv.{{ level }}</span>
+                            </div>
+                        </div>
+                        <div class="card attribute-card">
+                            <div class="attr-grid">{{ attributes }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bottom-area">
+                    {{ equipment_cards }}
+                    {{ skill_cards }}
+                </div>
+                <div class="copyright">Created by <span class="highlight">AzurLaneUID</span> · ams-plugin profile-detail
+                    replica</div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
