@@ -4,7 +4,7 @@
 
 ## 结构
 
-- `ship_map.json`：舰船 ID 到名称映射，当前体量较小，保留单文件。
+- `ship_map/`：舰船 ID 到名称映射分片目录，替代旧 `ship_map.json`。
 - `augment_map.json`：兵装 ID 到名称映射，当前体量较小，保留单文件。
 - `equipment_map/`：装备 ID 到名称映射分片目录，替代旧 `equipment_map.json`。
 - `stage_map/`：关卡 ID 到名称映射分片目录，替代旧 `stage_map.json`。

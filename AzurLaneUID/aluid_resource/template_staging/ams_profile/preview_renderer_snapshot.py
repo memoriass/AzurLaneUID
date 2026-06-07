@@ -2,10 +2,27 @@
 
 import html
 import json
-import re
+import sys
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import quote
+
+_SNAPSHOT_DIR = Path(__file__).parent
+if str(_SNAPSHOT_DIR) not in sys.path:
+    sys.path.append(str(_SNAPSHOT_DIR))
+
+from preview_renderer_snapshot_utils import (  # noqa: E402
+    asset_ref as _asset_ref,
+    escape as _escape,
+    escape_attr as _escape_attr,
+    find_asset_url as _find_asset_url,
+    find_skill_icon_url as _find_skill_icon_url,
+    first_raw as _first_raw,
+    raw_fields as _raw_fields,
+    record_for_preview_json as _record_for_preview_json,
+    record_with_resolved_asset_urls as _record_with_resolved_asset_urls,
+    text as _text,
+    theme_class as _theme_class,
+)
 
 ENTITY_LABELS: dict[str, str] = {
     "ships": "舰船",
@@ -479,146 +496,3 @@ def _completion_score(
     score += min(12, len(skills) * 4)
     score += min(8, len(equipment_slots) * 3)
     return min(score, 100)
-
-
-def _find_asset_url(record: dict[str, Any], kind: str) -> str:
-    assets = record.get("assets")
-    if not isinstance(assets, list):
-        return ""
-    normalized_kind = kind.lower()
-    for asset in assets:
-        if not isinstance(asset, dict):
-            continue
-        asset_kind = _text(asset.get("kind")).lower()
-        if asset_kind == normalized_kind and asset.get("image_url"):
-            return _text(asset.get("image_url"))
-    if kind == "portrait":
-        for fallback in ("ship", "standing", "card", "icon"):
-            url = _find_asset_url(record, fallback)
-            if url:
-                return url
-    return ""
-
-
-def _record_with_resolved_asset_urls(
-    record: dict[str, Any],
-    resolver: Callable[[str], str],
-) -> dict[str, Any]:
-    assets = record.get("assets")
-    if not isinstance(assets, list):
-        return record
-
-    changed = False
-    resolved_assets: list[Any] = []
-    for asset in assets:
-        if not isinstance(asset, dict):
-            resolved_assets.append(asset)
-            continue
-
-        item = dict(asset)
-        raw_ref = _text(item.get("image_url") or item.get("path"))
-        if raw_ref:
-            item["image_url"] = resolver(raw_ref)
-            changed = True
-        resolved_assets.append(item)
-
-    if not changed:
-        return record
-
-    resolved_record = dict(record)
-    resolved_record["assets"] = resolved_assets
-    return resolved_record
-
-
-def _find_skill_icon_url(record: dict[str, Any], index: int, skill_name: str = "") -> str:
-    assets = record.get("assets")
-    if not isinstance(assets, list):
-        return ""
-    for asset in assets:
-        if not isinstance(asset, dict):
-            continue
-        if _text(asset.get("kind")) != "skill_icon":
-            continue
-        if int(asset.get("skill_index") or 0) == index and asset.get("image_url"):
-            return _asset_ref(_text(asset.get("image_url")))
-    if skill_name:
-        normalized = _normalize_asset_name(skill_name)
-        for asset in assets:
-            if not isinstance(asset, dict) or not asset.get("image_url"):
-                continue
-            path = _normalize_asset_name(_text(asset.get("path")))
-            if normalized and normalized in path:
-                return _asset_ref(_text(asset.get("image_url")))
-    return ""
-
-
-def _asset_ref(value: str) -> str:
-    value = _text(value).strip()
-    if not value:
-        return ""
-    if re.match(r"^(?:https?:|data:|file:|/)", value, re.IGNORECASE):
-        return value
-    return "/asset?path=" + quote(value)
-
-
-def _theme_class(nation: str) -> str:
-    if any(token in nation for token in ("皇家", "鸢尾", "维希")):
-        return "theme-royal"
-    if any(token in nation for token in ("白鹰", "北方")):
-        return "theme-eagle"
-    if any(token in nation for token in ("重樱", "撒丁")):
-        return "theme-sakura"
-    if any(token in nation for token in ("铁血", "META")):
-        return "theme-iron"
-    if any(token in nation for token in ("东煌", "龙")):
-        return "theme-dragon"
-    return "theme-royal"
-
-
-def _record_for_preview_json(record: dict[str, Any]) -> dict[str, Any]:
-    preview = dict(record)
-    assets = preview.get("assets")
-    if isinstance(assets, list):
-        preview["assets"] = assets[:24]
-        if len(assets) > 24:
-            preview["assets_truncated"] = len(assets) - 24
-    raw_fields = preview.get("raw_fields")
-    if isinstance(raw_fields, dict) and len(raw_fields) > 80:
-        preview["raw_fields"] = dict(list(raw_fields.items())[:80])
-        preview["raw_fields_truncated"] = len(raw_fields) - 80
-    return preview
-
-
-def _raw_fields(record: dict[str, Any]) -> dict[str, Any]:
-    raw_fields = record.get("raw_fields")
-    return raw_fields if isinstance(raw_fields, dict) else {}
-
-
-def _first_raw(raw_fields: dict[str, Any], *keys: str) -> str:
-    for key in keys:
-        value = _text(raw_fields.get(key))
-        if value:
-            return value
-    return ""
-
-
-def _text(value: Any) -> str:
-    if value is None:
-        return ""
-    if isinstance(value, (list, tuple, set)):
-        return "、".join(_text(item) for item in value if _text(item))
-    if isinstance(value, dict):
-        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-    return str(value).strip()
-
-
-def _normalize_asset_name(value: str) -> str:
-    return re.sub(r"\s+", "_", value.strip().lower())
-
-
-def _escape(value: Any) -> str:
-    return html.escape(_text(value), quote=False)
-
-
-def _escape_attr(value: Any) -> str:
-    return html.escape(_text(value), quote=True)
