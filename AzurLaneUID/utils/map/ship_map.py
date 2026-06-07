@@ -1,8 +1,9 @@
-import json
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 from gsuid_core.logger import logger
+
+from ..json_loader import load_json_dict
 
 # 数据文件路径
 MAP_DATA_PATH = Path(__file__).parent / "data"
@@ -26,17 +27,22 @@ def _load_ship_map() -> Dict[str, Any]:
         }
 
     try:
-        if SHIP_MAP_FILE.exists():
-            with open(SHIP_MAP_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-
-            _ship_name_to_id_map = data.get("name_to_id", {})
-            _ship_id_to_name_map = data.get("id_to_name", {})
-            _ship_info_map = data.get("info", {})
+        data = load_json_dict(SHIP_MAP_FILE)
+        if data:
+            if "name_to_id" in data or "id_to_name" in data:
+                _ship_name_to_id_map = data.get("name_to_id", {})
+                _ship_id_to_name_map = data.get("id_to_name", {})
+                _ship_info_map = data.get("info", {})
+            else:
+                _ship_id_to_name_map = {str(k): str(v) for k, v in data.items()}
+                _ship_name_to_id_map = {
+                    v: k for k, v in _ship_id_to_name_map.items()
+                }
+                _ship_info_map = {}
 
             logger.info(f"成功加载舰船映射数据: {len(_ship_name_to_id_map)} 条")
         else:
-            logger.warning(f"舰船映射文件不存在: {SHIP_MAP_FILE}")
+            logger.warning(f"舰船映射数据不存在: {SHIP_MAP_FILE}")
             _ship_name_to_id_map = {}
             _ship_id_to_name_map = {}
             _ship_info_map = {}

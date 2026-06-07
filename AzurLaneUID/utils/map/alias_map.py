@@ -6,12 +6,23 @@
 from typing import Optional
 
 # 导入现有的别名转换功能
-from ..name_convert import alias_to_augment_name as _alias_to_augment_name
-from ..name_convert import alias_to_equipment_name as _alias_to_equipment_name
-from ..name_convert import alias_to_ship_name as _alias_to_ship_name
-from ..name_convert import search_augment_by_keyword as _search_augment_by_keyword
-from ..name_convert import search_equipment_by_keyword as _search_equipment_by_keyword
-from ..name_convert import search_ship_by_keyword as _search_ship_by_keyword
+from ..alias.name_convert import alias_to_augment_name as _alias_to_augment_name
+from ..alias.name_convert import alias_to_equipment_name as _alias_to_equipment_name
+from ..alias.name_convert import alias_to_ship_name as _alias_to_ship_name
+from ..alias.name_convert import augment_alias_data, equipment_alias_data, ship_alias_data
+
+
+def _search_alias_data(keyword: str, alias_data: dict[str, list[str]]) -> list[str]:
+    query = str(keyword or "").strip().lower()
+    if not query:
+        return []
+
+    results = []
+    for name, aliases in alias_data.items():
+        candidates = [name, *aliases]
+        if any(query in candidate.lower() for candidate in candidates):
+            results.append(name)
+    return results
 
 
 def alias_to_ship_name(alias: str) -> Optional[str]:
@@ -50,7 +61,7 @@ def search_ship_by_keyword(keyword: str) -> list[str]:
     Returns:
         匹配的舰船名称列表
     """
-    return _search_ship_by_keyword(keyword)
+    return _search_alias_data(keyword, ship_alias_data)
 
 
 def search_equipment_by_keyword(keyword: str) -> list[str]:
@@ -63,7 +74,7 @@ def search_equipment_by_keyword(keyword: str) -> list[str]:
     Returns:
         匹配的装备名称列表
     """
-    return _search_equipment_by_keyword(keyword)
+    return _search_alias_data(keyword, equipment_alias_data)
 
 
 def alias_to_augment_name(alias: str) -> Optional[str]:
@@ -89,7 +100,7 @@ def search_augment_by_keyword(keyword: str) -> list[str]:
     Returns:
         匹配的特殊兵装名称列表
     """
-    return _search_augment_by_keyword(keyword)
+    return _search_alias_data(keyword, augment_alias_data)
 
 
 def search_by_keyword(keyword: str, search_type: str = "all") -> dict:
