@@ -1,3 +1,17 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.ruff_cache/
+.pytest_cache/
+*.log
+
+# gsuid-core runtime data and generated plugin state
+data/
+AzurLaneUID/aluid_announcement/cache/
+AzurLaneUID/aluid_announcement/config/announcement_config.json
+AzurLaneUID/aluid_leaderboard/cache/
+
+# Local template preview outputs
+AzurLaneUID/aluid_resource/template_staging/ams_profile/*_preview.html
+AzurLaneUID/aluid_resource/template_staging/ams_profile/*_preview.png
+AzurLaneUID/aluid_resource/template_staging/ams_profile/*_preview_record.json

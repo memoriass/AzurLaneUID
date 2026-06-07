@@ -9,8 +9,8 @@
 - `preview_renderer_snapshot.css`：截图和预览页面使用的主样式。此前从 Python 内联字符串拆出，方便模型单独读取和修改。
 - `common.css`：模板公共样式快照，主要用于对照上游样式。
 - `ship_detail.html`：舰船详情 HTML 结构参考。
-- `perseus_ams_profile_preview.html`：英仙座示例预览输出，用于视觉对照，不是运行入口。
 - `make_perseus_ams_profile_preview.py`：开发脚本，从上游 `aluid_wiki_data` 拉取英仙座记录并生成本地预览文件。
+- `perseus_ams_profile_preview.html` / `.png`：脚本生成的本地视觉预览输出，已加入 `.gitignore`，不提交到仓库。
 - `AMS_PROFILE_TEMPLATE_GUIDE.md`：本文件。
 
 ## 运行入口契约
@@ -55,7 +55,7 @@ render_record_page(
 
 - 修改样式时优先改 `preview_renderer_snapshot.css`，不要重新塞回 Python 字符串。
 - 修改字段兼容时优先改工具函数，避免在多个渲染函数中复制空值处理。
-- 视觉示例文件较长，模型通常无需先读 `perseus_ams_profile_preview.html`；需要看最终 HTML 结构时再读取。
+- 视觉示例文件由脚本按需生成，不提交到仓库，避免后续模型误读生成态大文件。
 - 生成预览脚本依赖上游 `aluid_wiki_data` 开发环境，不属于插件运行时依赖。
 
 ## 模型读取顺序
@@ -64,4 +64,4 @@ render_record_page(
 2. `preview_renderer_snapshot.py` 的入口函数和实体分发函数。
 3. `preview_renderer_snapshot_utils.py`。
 4. `preview_renderer_snapshot.css`。
-5. 有视觉差异时再看 `perseus_ams_profile_preview.html` 和 `ship_detail.html`。
+5. 有视觉差异时先看 `ship_detail.html`，仍需完整预览再运行 `make_perseus_ams_profile_preview.py` 生成本地输出。

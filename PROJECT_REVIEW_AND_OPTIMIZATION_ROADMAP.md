@@ -5,7 +5,8 @@
 审查基准：
 
 - 分支：`main`
-- 基准提交：`b3b5bd3 chore: lint and prune dead code`
+- 基准提交：`0095990 docs: add project optimization roadmap`
+- 本轮优化前归档：`archive/pre-roadmap-optimization-20260608`
 - 审查日期：2026-06-08
 - 当前阶段：dev 阶段，已完成结构清理和基础静态检查，尚未达到完整发布状态。
 
@@ -13,7 +14,7 @@
 
 当前项目已经从“原型堆叠”进入“可继续模块化优化”的状态。大文件拆分、语义化文档、ruff 清理、死代码删除已经完成，后续模型可以按文档分层读取。
 
-但项目还不能直接认定为发布就绪。主要阻塞集中在运行时写包目录、依赖声明不完整、缺少真实 gsuid-core 环境的端到端烟测、云端数据包契约缺少固定测试样例，以及部分功能仍依赖旧 Wiki API 或本地兜底。
+但项目还不能直接认定为发布就绪。依赖声明和主要运行时写包目录问题已经完成第一轮治理，剩余阻塞集中在真实 gsuid-core 环境的端到端烟测、云端数据包契约缺少固定测试样例、发布产物筛选策略，以及部分功能仍依赖旧 Wiki API 或本地兜底。
 
 优先级判断：
 
@@ -31,40 +32,44 @@
 - 大 JSON 已拆为分片目录，并由 `utils/json_loader.py` 兼容旧 `*.json` 路径。
 - 所有原通用 `README.md` 已改为语义化说明文档。
 - 最近一次检查已通过 `ruff check .`、`ruff format --check .`、`python -m compileall -q AzurLaneUID`。
-- 当前没有超过 800 行的代码、数据或文档文件。最大文件主要是模板快照 HTML/CSS。
+- 当前没有超过 800 行的代码、数据或文档文件。生成态预览 HTML/PNG 已从仓库移除，避免模型误读大文件。
 
 ## P0 发布前必须优化
 
 ### 1. 补齐依赖声明
 
-`pyproject.toml` 当前声明了 `aiohttp`、`httpx`、`Pillow`、`pyrenderhtml`，但代码实际还使用：
+状态：已完成第一轮修正。
+
+`pyproject.toml` 已声明当前代码实际直接导入的第三方依赖：
 
 - `aiofiles`：`utils/download.py`、`aluid_help/get_help.py`
 - `msgspec`：`aluid_help/get_help.py`
 - `beautifulsoup4`：`aluid_announcement/sources/wiki_source.py`
 
-建议：
+后续建议：
 
-- 在 `pyproject.toml` 增加 `aiofiles`、`msgspec`、`beautifulsoup4`。
 - 如果计划独立于 gsuid_core 发布，应明确 `gsuid_core` 的安装方式或版本约束。
 - `aluid_wiki_data` 仅用于开发预览脚本，不应进入运行时依赖。
+- 后续发布前可跑一次干净虚拟环境安装，确认 `pyproject.toml` 没有漏项。
 
 ### 2. 运行时文件不能继续写入插件包目录
 
-目前仍存在包内运行时写入或缓存：
+状态：已完成第一轮修正。
+
+运行时路径已经迁移到 `data/AzurLaneUID/`，由 `utils/resource_path.py` 统一管理：
+
+- `announcement/announcement_config.json`：公告运行配置。
+- `announcement/cache/`：公告图片和数据缓存。
+- `leaderboard_cache/`：井号榜图片缓存。
+
+本轮已经移除已跟踪的运行时或历史产物：
 
 - `aluid_announcement/config/announcement_config.json`
-- `aluid_announcement/config.py` 中的公告 cache 目录
-- `aluid_leaderboard/cache/`
-- 已被 git 跟踪的 `aluid_leaderboard/cache/井号打捞表.png`
-- 已被 git 跟踪的 `AzurLaneUID/courgette.log`
-- 根目录 `guide1.png` 等可能是历史展示资源，需要确认是否为发布资产。
+- `aluid_leaderboard/cache/井号打捞表.png`
+- `AzurLaneUID/courgette.log`
+- `guide1.png`
 
-建议：
-
-- 统一迁移到 `data/AzurLaneUID/` 下，由 `utils/resource_path.py` 管理路径。
-- 更新 `.gitignore`，至少忽略 cache、log、临时预览输出。
-- 迁移后清理已跟踪的运行时缓存和日志。
+`.gitignore` 已补充 cache、log、pytest/ruff 缓存和旧包内运行时路径。后续新增运行时文件时，应先接入 `resource_path.py`，再确认不会进入版本库。
 
 ### 3. 增加真实环境烟测
 
@@ -102,13 +107,16 @@
 
 ### 5. 发布产物需要排除开发快照和运行缓存
 
-模板快照目录中有开发预览文件，井号榜有缓存图片，根目录还有历史图片。发布前需要明确哪些是正式资产。
+状态：已部分处理。
+
+运行缓存、日志、根目录历史图片和生成态模板预览 HTML/PNG 已经清理。模板快照目录保留生成脚本、模板源码、CSS 和小型 HTML 结构参考。
 
 建议：
 
 - 正式保留：插件图标、帮助图必要纹理、模板快照源码。
-- 转为 dev-only：`make_perseus_ams_profile_preview.py`、生成的 preview HTML/PNG、上游开发脚本。
-- 删除或忽略：运行时 cache、log、临时截图。
+- dev-only 但保留源码：`make_perseus_ams_profile_preview.py` 和上游开发脚本。
+- 删除或忽略：运行时 cache、log、临时截图、生成的 preview HTML/PNG。
+- 发布打包前应增加一次 `git ls-files` 白名单或黑名单检查，确认 dev-only 脚本是否进入正式包。
 
 ## P1 欠优化模块
 
@@ -196,17 +204,16 @@
 
 - 支持 Wiki、微博、Bilibili 多来源。
 - 卡片渲染独立在 `announcement_card.py`。
+- 配置和 cache 已迁移到 `data/AzurLaneUID/announcement/`。
 
 欠优化：
 
-- 配置和 cache 仍在包目录。
 - 多来源抓取依赖网页/API 结构，稳定性弱。
 - `except Exception` 较多，异常分类不足。
 - 公告标准数据模型没有显式 dataclass 或 TypedDict。
 
 建议：
 
-- 先迁移配置/cache 到 `data/AzurLaneUID/announcement/`。
 - 定义 `AnnouncementRecord` 结构，来源层统一输出。
 - 每个来源保留 1 份 HTML/JSON fixture，避免页面变化时难以回归。
 
@@ -215,16 +222,15 @@
 现状：
 
 - 支持榜单别名、页面解析、图片缓存。
+- cache 已迁移到 `data/AzurLaneUID/leaderboard_cache`。
 
 欠优化：
 
-- cache 在包目录，且已有缓存图片被跟踪。
 - 图片 URL 推断和页面正则较脆弱。
 - 榜单配置仍是硬编码。
 
 建议：
 
-- cache 迁移到 `data/AzurLaneUID/leaderboard_cache`。
 - 榜单配置可以后续进入云端数据包或独立 JSON。
 - 将页面解析和缓存下载拆到单独文件，入口文件只保留命令注册。
 
@@ -313,10 +319,10 @@
 
 任务：
 
-- 补齐 `pyproject.toml` 依赖。
-- 清理已跟踪 cache/log/dev preview 产物。
-- 扩展 `.gitignore`。
-- 迁移公告配置和榜单缓存到 `data/AzurLaneUID`。
+- 已完成：补齐 `pyproject.toml` 依赖。
+- 已完成：清理已跟踪 cache/log/历史图片产物。
+- 已完成：扩展 `.gitignore`。
+- 已完成：迁移公告配置、公告缓存和榜单缓存到 `data/AzurLaneUID`。
 - 跑一次真实 gsuid-core 插件加载 smoke。
 
 ### 第二阶段：数据包契约
@@ -377,8 +383,8 @@
 
 最建议下一轮直接处理：
 
-1. 修 `pyproject.toml` 依赖声明。
-2. 扩展 `.gitignore` 并清理已跟踪运行时 cache/log。
-3. 迁移公告配置和榜单缓存到 `data/AzurLaneUID`。
-4. 建立最小 release fixture，用来测试 `wiki_sync`、`wiki_data`、`wiki_render`。
-5. 在真实 gsuid-core 环境跑一轮命令 smoke，记录结果到发布检查文档。
+1. 建立最小 release fixture，用来测试 `wiki_sync`、`wiki_data`、`wiki_render`。
+2. 在真实 gsuid-core 环境跑一轮命令 smoke，记录结果到发布检查文档。
+3. 将井号榜页面解析、下载和缓存从 `__init__.py` 拆到独立文件。
+4. 定义公告 `AnnouncementRecord`，并为 Wiki、微博、Bilibili 来源补 fixture。
+5. 增加发布打包检查，明确 dev-only 模板预览脚本是否进入正式包。

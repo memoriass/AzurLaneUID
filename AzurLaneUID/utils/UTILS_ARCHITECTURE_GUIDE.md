@@ -9,7 +9,7 @@
 ## 文件职责
 
 - `al_config.py`：插件配置定义。声明 `WikiDataBaseUrl`、`AutoSyncWikiData`、`UseWikiHtmlRender`，运行时配置落在 `data/AzurLaneUID/config.json`。
-- `resource_path.py`：所有运行时资源路径的中心定义。导入时会创建 `data/AzurLaneUID` 下的目录。
+- `resource_path.py`：所有运行时资源路径的中心定义。导入时会创建 `data/AzurLaneUID` 下的目录，包括 Wiki 数据包、资源缓存、公告配置/缓存和井号榜缓存。
 - `wiki_sync.py`：云端 release 同步器。负责解析 URL、下载 manifest/zip、校验版本和 hash、安全解压、安装数据包、刷新缓存。
 - `wiki_data.py`：本地 Wiki 数据包读取层。负责加载索引、别名、detail JSON，并提供 `find_record()`、`resolve_alias()`、`to_api_result()`、`format_status()`。
 - `wiki_render.py`：共享 HTML renderer 适配层。负责查找 renderer 文件、动态加载、把数据包内资源路径转换为可截图的本地 URL。
@@ -51,5 +51,6 @@
 
 - 业务模块不要直接写配置文件，新增配置走 `al_config.py`。
 - 业务模块不要直接拼 `data/AzurLaneUID` 路径，新增运行时目录走 `resource_path.py`。
+- 已接入统一路径的业务模块包括公告配置、公告缓存和井号榜缓存；后续新增 cache 也应按同样方式接入。
 - 新增分片数据时优先复用 `json_loader.py`，不要在业务层自己遍历 `part_*.json`。
 - 共享层可以容纳跨模块能力，但不要把具体命令处理逻辑塞入 `utils/`。

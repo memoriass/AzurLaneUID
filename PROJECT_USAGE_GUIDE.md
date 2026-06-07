@@ -8,6 +8,8 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 
 当前 dev 阶段的主线结构已经向 XutheringWavesUID 的分发模式靠拢：插件本体只保留命令、渲染、缓存和本地兜底逻辑；大体量 Wiki 数据由云端 `aluid_wiki_data` 构建并发布，插件通过同步命令下载到 `data/AzurLaneUID/wiki_data` 后读取。
 
+本轮发布卫生优化后，公告配置、公告缓存和井号榜图片缓存也已经迁移到 `data/AzurLaneUID/`，插件包目录不再承担这些运行时写入。
+
 ## 维护人员优先阅读顺序
 
 1. `AzurLaneUID/PLUGIN_ARCHITECTURE_GUIDE.md`：先理解插件整体加载方式、命令注册和数据流。
@@ -48,8 +50,11 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 - `resource/`：数据包资源、图标、背景和渲染需要的静态资源。
 - `ship/`、`equipment/`、`augment/`：旧查询路径下载后的图片缓存。
 - `stage_maps/`：本地关卡地图图片。
+- `announcement/announcement_config.json`：公告模块运行配置。
+- `announcement/cache/`：公告模块图片和数据缓存。
+- `leaderboard_cache/`：井号榜下载图片缓存。
 
-注意：公告模块内仍保留包内配置文件 `aluid_announcement/config/announcement_config.json`，这是历史结构。后续如果继续整理公告模块，应优先迁移到 `data/AzurLaneUID/`，避免部署后写包目录。
+插件包内的 `aluid_announcement/config/` 只保留配置说明文档，不再保存运行时 JSON。
 
 ## 文档命名规则
 
@@ -66,6 +71,8 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 修改代码后至少运行：
 
 ```powershell
+ruff check .
+ruff format --check .
 python -m compileall -q AzurLaneUID
 git diff --check
 ```

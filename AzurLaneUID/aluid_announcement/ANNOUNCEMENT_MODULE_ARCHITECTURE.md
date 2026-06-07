@@ -16,7 +16,7 @@
 - `__init__.py`：命令注册和顶层流程。负责参数解析、调用卡片渲染、检查来源状态。
 - `announcement_card.py`：公告列表和详情图片渲染。业务入口只消费它的输出，不直接处理排版。
 - `config.py`：公告源默认配置、过滤规则、推送配置和配置文件读写。
-- `config/`：公告配置 JSON 所在目录。
+- `config/ANNOUNCEMENT_CONFIG_GUIDE.md`：公告运行配置结构和读写规则说明。
 - `sources/`：不同公告来源的抓取适配层。
 - `ANNOUNCEMENT_MODULE_ARCHITECTURE.md`：本文件。
 
@@ -37,7 +37,9 @@
 - 微博官方账号。
 - Bilibili 官方账号。
 
-配置集中在 `config.py` 的 `DEFAULT_CONFIG`、`WIKI_CONFIG`、`WEIBO_CONFIG`、`BILIBILI_CONFIG`。用户配置文件位于 `config/announcement_config.json`。该配置仍写在插件包目录内，是历史结构；后续整理时建议迁移到 `data/AzurLaneUID/announcement_config.json`。
+配置集中在 `config.py` 的 `DEFAULT_CONFIG`、`WIKI_CONFIG`、`WEIBO_CONFIG`、`BILIBILI_CONFIG`。用户配置文件由 `utils/resource_path.py` 的 `ANNOUNCEMENT_CONFIG_PATH` 管理，运行时位置是 `data/AzurLaneUID/announcement/announcement_config.json`。
+
+公告图片和抓取缓存由 `ANNOUNCEMENT_CACHE_PATH` 管理，运行时位置是 `data/AzurLaneUID/announcement/cache/`。插件包内的 `config/` 目录只保留说明文档，不再保存运行态 JSON。
 
 ## 关联模块
 
@@ -51,7 +53,7 @@
 - 公告列表为空：先看 `sources/` 某个来源是否失效，再看过滤关键词。
 - 公告详情渲染异常：看 `announcement_card.py` 的详情渲染函数。
 - 某个来源接口变更：只改对应 `sources/*_source.py`，不要改命令入口。
-- 用户希望关闭某来源：改 `announcement_config.json` 或 `DEFAULT_CONFIG.sources.<source>.enabled`。
+- 用户希望关闭某来源：优先通过 `AnnouncementConfig.set_config()` 写入运行时 `announcement_config.json`，开发默认值再改 `DEFAULT_CONFIG.sources.<source>.enabled`。
 
 ## 模型读取顺序
 

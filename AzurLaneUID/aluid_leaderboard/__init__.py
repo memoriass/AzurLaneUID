@@ -16,6 +16,7 @@ from gsuid_core.models import Event
 from gsuid_core.segment import MessageSegment
 
 from .config import ALIAS_MAPPING, RANKING_CONFIG, resolve_alias, get_ranking_list
+from ..utils.resource_path import LEADERBOARD_CACHE_PATH
 
 # 注册井号榜查询服务
 sv_ranking_query = SV("碧蓝井号榜查询")
@@ -39,8 +40,8 @@ MODULE_INFO = {
 
 logger.info(f"井号榜查询模块已加载 - {MODULE_INFO['description']}")
 
-# 缓存目录 - 移动到子模块内
-CACHE_DIR = Path(__file__).parent / "cache"
+# 缓存目录统一写入 data/AzurLaneUID，避免运行时修改插件包。
+CACHE_DIR = LEADERBOARD_CACHE_PATH
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 # 配置已从 config.py 导入

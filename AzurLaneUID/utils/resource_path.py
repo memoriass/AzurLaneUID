@@ -9,6 +9,10 @@ EQUIPMENT_PATH = MAIN_PATH / "equipment"
 AUGMENT_PATH = MAIN_PATH / "augment"
 STAGE_MAPS_PATH = MAIN_PATH / "stage_maps"  # 地图关卡图片资源路径
 WIKI_DATA_PATH = MAIN_PATH / "wiki_data"  # aluid_wiki_data 构建出的本地数据包
+ANNOUNCEMENT_PATH = MAIN_PATH / "announcement"
+ANNOUNCEMENT_CONFIG_PATH = ANNOUNCEMENT_PATH / "announcement_config.json"
+ANNOUNCEMENT_CACHE_PATH = ANNOUNCEMENT_PATH / "cache"
+LEADERBOARD_CACHE_PATH = MAIN_PATH / "leaderboard_cache"
 
 RESOURCE_PATH = MAIN_PATH / "resource"
 MAP_PATH = WIKI_DATA_PATH / "map"  # XWUID-like 映射数据
@@ -33,6 +37,9 @@ def init_dir():
         AUGMENT_PATH,  # 兵装图鉴
         STAGE_MAPS_PATH,  # 地图关卡图片资源
         WIKI_DATA_PATH,  # Wiki 数据包
+        ANNOUNCEMENT_PATH,  # 公告配置与缓存
+        ANNOUNCEMENT_CACHE_PATH,  # 公告图片/数据缓存
+        LEADERBOARD_CACHE_PATH,  # 井号榜图片缓存
         MAP_PATH,  # XWUID-like 映射数据
         MAP_ALIAS_PATH,
         MAP_DETAIL_PATH,

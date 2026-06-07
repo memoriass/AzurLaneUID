@@ -1,10 +1,20 @@
-# 公告配置目录说明
+# 公告配置说明
 
-`aluid_announcement/config/` 保存公告模块的 JSON 配置文件。当前配置文件由 `aluid_announcement/config.py` 自动创建和合并默认值。
+本文档说明公告模块的运行配置结构。插件包内的 `aluid_announcement/config/` 只保存这份说明文档，不再保存运行时 JSON。
+
+## 运行时位置
+
+公告配置路径由 `AzurLaneUID/utils/resource_path.py` 统一定义：
+
+- `ANNOUNCEMENT_CONFIG_PATH`：`data/AzurLaneUID/announcement/announcement_config.json`
+- `ANNOUNCEMENT_CACHE_PATH`：`data/AzurLaneUID/announcement/cache/`
+
+`aluid_announcement/config.py` 在首次读取配置时会自动创建默认 `announcement_config.json`。后续读写都应通过 `AnnouncementConfig` 完成，业务模块不要直接拼包目录路径。
 
 ## 文件职责
 
-- `announcement_config.json`：公告模块运行配置。包含推送开关、检查间隔、来源开关、过滤关键词和推送显示设置。
+- `config.py`：声明默认配置、来源配置、缓存配置和 `AnnouncementConfig` 访问类。
+- `announcement_config.json`：运行时生成的用户配置文件，不提交到仓库。
 - `ANNOUNCEMENT_CONFIG_GUIDE.md`：本文件。
 
 ## 配置结构
@@ -28,8 +38,8 @@
 
 `config.py` 中的 `AnnouncementConfig` 提供统一访问方法：
 
-- `_load_config()`：读取 JSON，并与 `DEFAULT_CONFIG` 合并。
-- `_save_config()`：写回 JSON。
+- `_load_config()`：读取运行时 JSON，并与 `DEFAULT_CONFIG` 合并。
+- `_save_config()`：写回运行时 JSON，写入前会确保父目录存在。
 - `get_config("a.b.c")`：按点路径读取嵌套字段。
 - `set_config("a.b.c", value)`：按点路径写入嵌套字段。
 - `reset_to_default()`：重置默认配置。
@@ -41,14 +51,12 @@
 - `../__init__.py`：命令入口会检查来源状态。
 - `../sources/`：各来源读取对应配置。
 - `../announcement_card.py`：渲染时会受到标题长度、正文长度和图片开关影响。
+- `../../utils/resource_path.py`：公告配置和缓存路径的唯一来源。
 
 ## 后续优化提醒
 
-当前配置文件放在插件包目录，这是历史结构。按照 gsuid-core 运行时数据约束，后续应迁移到 `data/AzurLaneUID/`，迁移时需要：
+当前已经完成运行时路径迁移。后续如果继续优化公告模块，重点应放在：
 
-1. 在共享 `utils/resource_path.py` 中增加公告配置路径。
-2. 修改 `config.py` 的 `CONFIG_DIR`。
-3. 首次启动时可从旧路径迁移一次。
-4. 更新本文件和公告模块架构说明。
-
-当前 dev 阶段如果决定直接破坏兼容，可以直接切换路径并删除旧配置。
+1. 定义显式 `AnnouncementRecord` 数据结构，统一 Wiki、微博、Bilibili 来源输出。
+2. 为每个来源保留一份 HTML/JSON fixture，降低网页结构变化带来的回归成本。
+3. 给来源抓取错误增加分类日志，不要只保留宽泛 `Exception`。

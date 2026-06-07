@@ -4,12 +4,10 @@
 
 import json
 from typing import Any, Dict, List
-from pathlib import Path
 
-# 配置文件路径
-CONFIG_DIR = Path(__file__).parent / "config"
-CONFIG_DIR.mkdir(exist_ok=True)
-CONFIG_FILE = CONFIG_DIR / "announcement_config.json"
+from ..utils.resource_path import ANNOUNCEMENT_CACHE_PATH, ANNOUNCEMENT_CONFIG_PATH
+
+CONFIG_FILE = ANNOUNCEMENT_CONFIG_PATH
 
 # 默认配置
 DEFAULT_CONFIG = {
@@ -69,6 +67,7 @@ class AnnouncementConfig:
     def _save_config(cls, config: Dict[str, Any]) -> None:
         """保存配置"""
         try:
+            CONFIG_FILE.parent.mkdir(parents=True, exist_ok=True)
             with open(CONFIG_FILE, "w", encoding="utf-8") as f:
                 json.dump(config, f, ensure_ascii=False, indent=2)
         except Exception as e:
@@ -199,11 +198,11 @@ BILIBILI_CONFIG = {
 
 # 缓存配置
 CACHE_CONFIG = {
-    "cache_dir": Path(__file__).parent / "cache",
+    "cache_dir": ANNOUNCEMENT_CACHE_PATH,
     "image_cache_days": 7,
     "data_cache_hours": 1,
     "max_cache_size_mb": 100,
 }
 
 # 确保缓存目录存在
-CACHE_CONFIG["cache_dir"].mkdir(exist_ok=True)
+CACHE_CONFIG["cache_dir"].mkdir(parents=True, exist_ok=True)
