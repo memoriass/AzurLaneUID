@@ -1,0 +1,264 @@
+{
+  "special_augments": [
+    {
+      "name": "凯旋的护腕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 130,
+          "max_enhance": 180,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "凯旋",
+        "skill_name": "鸢尾之光+",
+        "skill_description": "主炮连续命中同一个目标时(同一子弹命中复数目标时，均可作为判定对象)，提升自身填装属性20.0%（40.0%）、炮击属性5.0%，最高叠加4层，每秒最多触发一次；属性提升效果生效期间，若命中非判定目标，则生效层数清零；战斗中自身属性提升效果第一次叠加至4层后，本场战斗中触发的【专属弹幕-凯旋】弹药强化，自身受到的伤害减少12.0%"
+      }
+    },
+    {
+      "name": "西姆斯的快乐时间",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 70,
+          "max_enhance": 120,
+          "retrofit": 30
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "西姆斯",
+        "skill_name": "炮术指挥·西姆斯",
+        "skill_description": "提高舰队中所有驱逐舰5.0%（15.0%）炮击属性，同类指挥技能无法同时生效；战斗中每10秒，触发一轮特殊弹幕Lv.1（Lv.10），被特殊弹幕命中的敌人5秒内受到驱逐舰造成的炮击伤害提高15%"
+      }
+    },
+    {
+      "name": "三十三天月白长巾",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 14,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "万夜裂空",
+        "effect_description": "自身防空武器效率提高10%，战斗中额外装备一座特殊防空炮武器"
+      },
+      "skill_enhancement": {
+        "character_name": "摩耶",
+        "skill_name": "万夜·忉利天+",
+        "skill_description": "自身防空属性提高50.0%（100.0%），装填属性提高15.0%（35.0%），调整自身装备的鱼雷武器散布形态，每次使用鱼雷时有50.0%（100.0%）的概率再次发射一轮，并提高自身15%机动，持续6秒"
+      }
+    },
+    {
+      "name": "老女士扮演套装",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "加富尔伯爵",
+        "skill_name": "变迁的记忆·加富尔伯爵",
+        "skill_description": "开场10秒后发射一轮鱼雷弹幕Lv.1（Lv.10）(威力依据雷击属性和技能等级)；第一轮主炮射击5秒后，提升自身炮击5.0%（15.0%）及自身对轻巡造成的伤害10.0%（20.0%），鱼雷属性归0，持续至战斗结束；鱼雷弹幕发射后每15秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据炮击属性和技能等级)并提升自身命中属性8.0%，效果最多叠加3层。"
+      }
+    },
+    {
+      "name": "狩猎者的徽记",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 5
+        },
+        "装填": {
+          "initial": 8,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "精准狩猎",
+        "effect_description": "自身在战斗中击破敌舰时，自身命中属性提升10%，持续12秒，每秒最多触发一次，不可叠加，持续时间内触发刷新时间"
+      },
+      "skill_enhancement": {
+        "character_name": "明尼阿波利斯",
+        "skill_name": "杜尔拉汗+",
+        "skill_description": "在战斗中受到伤害，导致血量低于30%后，自身受到的伤害降低5.0%（10.0%），触发后的16秒内，航速降低2，每3秒恢复自身总耐久度1.0%（4.0%）的耐久并恢复其他先锋舰队成员其总耐久度1.0%的耐久(该技能每场战斗只能发动1次)，若战斗开始后40秒未能触发该技能效果，则恢复自身总耐久度1.0%（5.0%）的耐久"
+      }
+    },
+    {
+      "name": "摇曳悠然",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 8,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "阳炎",
+        "skill_name": "雷击指挥·阳炎",
+        "skill_description": "提高舰队中所有先锋5.0%（15.0%）雷击属性，同类指挥技能无法同时生效；自身所在编队进入战斗时，若自身存活，额外提高自身5.0%（15.0%）雷击属性，提高舰队中所有先锋鱼雷暴击率5.0%（15.0%）"
+      }
+    },
+    {
+      "name": "全开标枪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 7,
+          "max_enhance": 13,
+          "retrofit": 5
+        },
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "标枪",
+        "skill_name": "标枪突袭+",
+        "skill_description": "战斗开始后每5秒发射一颗特殊子弹Lv.1（Lv.10）(威力依据雷击属性和技能等级)，每第4次发射的特殊子弹形态会被强化；自身对被特殊子弹命中的敌方单位造成的伤害提高1.0%（10.0%）；特殊子弹发射时有20%概率发动，8秒内自身机动提升30.0%（60.0%），不可叠加"
+      }
+    },
+    {
+      "name": "孤独女王之旗",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击调高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "提尔比茨",
+        "skill_name": "北方的孤独女王+",
+        "skill_description": "主力舰队中不存在非铁血阵营的战列、战巡角色时，自身造成的伤害提升10.0%（30.0%）"
+      }
+    },
+    {
+      "name": "幻想之环",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 8,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "幻想之环",
+        "effect_description": "自身和先锋舰队中的驱逐舰在战斗中击破敌舰时，触发一轮特殊弹幕(弹幕触发后进入15秒冷却)"
+      },
+      "skill_enhancement": {
+        "character_name": "埃米尔·贝尔汀",
+        "skill_name": "爱丽丝之心+",
+        "skill_description": "战斗开始时，自身和队伍中自由鸢尾、维希教廷阵营的驱逐舰角色炮击、雷击、命中属性提高5%（15.0%），并为自身和队伍中自由鸢尾、维希教廷阵营的驱逐舰角色生成一枚护盾，护盾可抵消其自身最大耐久值1.0%（4.0%）的伤害，先锋舰队中每有一名驱逐角色，护盾可额外抵消其自身最大耐久值1.0%（4.0%）的伤害，护盾持续至战斗结束"
+      }
+    },
+    {
+      "name": "另一个重要的东西",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 8,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "爱丁堡",
+        "skill_name": "穿甲弹精通·爱丁堡",
+        "skill_description": "穿甲弹伤害提高15.0%（25.0%），自身装备穿甲弹主炮命中敌方单位时有1.0%（10.0%）的概率造成持续6秒的特殊破甲效果"
+      }
+    }
+  ]
+}

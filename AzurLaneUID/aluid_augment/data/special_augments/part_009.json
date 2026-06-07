@@ -1,0 +1,264 @@
+{
+  "special_augments": [
+    {
+      "name": "便携式“小的们”",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 150,
+          "retrofit": 20
+        },
+        "装填": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的加护",
+        "effect_description": "自身受到的航空伤害降低15%；进入战斗时，为自身生成一枚可以阻挡6枚子弹的护盾，护盾持续10秒"
+      },
+      "skill_enhancement": {
+        "character_name": "维达号",
+        "skill_name": "只为安眠+",
+        "skill_description": "进入战斗时及进入战斗后每10秒，进行一次特殊攻击Lv.1 （Lv.10）（威力依据技能等级），任意被特殊攻击命中的单位存活时，维达号自身受到的所有伤害降低10.0%（25.0%）"
+      }
+    },
+    {
+      "name": "光风霁月",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "炮击": {
+          "initial": 15,
+          "max_enhance": 35,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "高雄",
+        "skill_name": "重点打击·高雄",
+        "skill_description": "自身炮击属性提高5.0%（15.0%），主炮射击时有15.0%（30.0%）概率造成2倍伤害；战斗开始后每10秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "恰到好处的一根",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "麦考尔",
+        "skill_name": "鱼雷连射·麦考尔",
+        "skill_description": "每次使用鱼雷有30.0%（50.0%）的概率再次发射一轮，并使自身当前鱼雷装填时间减少3秒"
+      }
+    },
+    {
+      "name": "双刀・两舷缭闪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "双刀·两弦缭闪",
+        "effect_description": "战斗中，自身幸运提高9点，受到的伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "飞鸟",
+        "skill_name": "刀刃交锋+",
+        "skill_description": "自身炮击和雷击属性提升5.0%(15.0%)，战斗开始时，若队伍中存在其他闪乱神乐阵营角色自身机动属性提升5.0% (15.0%);战斗中受到伤害导致耐久低于30%时触发，自身回避率提升1.0%(10.0%)，并发动秘传忍法【半藏流百花齐放】 Lv.1(Lv.10)，该次特殊攻击造成伤害的15%回复自身耐久(特殊攻击威力依据技能等级，炮击属性和雷击属性，该效果每场战斗只可触发一次)，【半藏流百花齐放】发动时，若场上只有一名敌方单位，该次特殊攻击必定暴击，(若【半藏流百花齐放】击破敌舰，额外进行三次【双刀追斩】特殊攻击)"
+      }
+    },
+    {
+      "name": "拔刀・凤闪飞燕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 12,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 8,
+          "max_enhance": 18,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "拔刀·凤闪飞燕",
+        "effect_description": "自身幸运提高6点;战斗开始后每20秒，使随机一个敌人的炮击、雷击、航空属性降低5%，持续5秒"
+      },
+      "skill_enhancement": {
+        "character_name": "斑鸠",
+        "skill_name": "烈空凰闪+",
+        "skill_description": "战斗开始后每25秒，自身停止移动3秒，发射一轮特殊弹幕Lv.1 (Lv.10)(弹幕威力依据技能等级)并发动秘传忍法【绝华凤凰闪】 Lv.1(Lv.10)(威力依据技能等级)，停止移动期间自身生成一个可以抵消相当于自身最大耐久值3%的护盾，若护盾被击破或超时消失，释放一轮特殊斩击弹幕Lv.1(Lv.10) (威力依据技能等级)"
+      }
+    },
+    {
+      "name": "六刀・魁之焰",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 27,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 9,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "六刀·魁之焰",
+        "effect_description": "战斗中，自身幸运提高12点，自身鱼雷武器暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "焰",
+        "skill_name": "殉身飞舞+",
+        "skill_description": "进入战斗后5秒，浮上水面并发动秘传忍法【魁】 Lv.1(Lv.10)(威力依据技能等级)，并对被命中的敌方单位造成特殊点燃效果(特殊点燃威力依据雷击属性，持续20秒)，攻击期间自身受到的前3次伤害变为1，攻击结束后重新下潜，水上期间每秒恢复10点氧气，场上有处于本技能造成的特殊点燃状态的角色时，自身暴击伤害提高5.0%(20.0%)"
+      }
+    },
+    {
+      "name": "扇・霜袖雪舞",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "扇·双袖雪舞",
+        "effect_description": "战斗中，自身幸运提高7点，自身命中、装填属性提高15.0%"
+      },
+      "skill_enhancement": {
+        "character_name": "雪泉",
+        "skill_name": "冰雪扇舞+",
+        "skill_description": "战斗开始时，自身航空属性提高5.0%(15.0%)自身空袭时，发动秘传忍法【剧目~冰浴~】Lv.1(Lv.10) (威力依据技能等级)，每次命中敌人时，对敌人附加一层【雪舞】，持续5秒，处于【雪舞】状态中的敌人航速降低30%，再次被【剧目~冰浴~】 命中时，有概率使航速在2秒内变为0 (每层【雪舞】提高20%概率)"
+      }
+    },
+    {
+      "name": "扇・紫冰连华",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "扇·紫冰连华",
+        "effect_description": "战斗中，自身幸运提高4点，自身受到伤害导致耐久低于50%时，炮击属性提高10%，持续至战斗结束，每场战斗最多触发一次"
+      },
+      "skill_enhancement": {
+        "character_name": "雪不归",
+        "skill_name": "紫冰爆破+",
+        "skill_description": "战斗中，自身炮击、命中属性提升5.0% (15.0%)，主炮开火时，有50.0% (100.0%) 概率发动秘传忍法【紫冰连牙】 Lv.1 (Lv.10) (威力依据技能等级)被特殊弹幕命中5次的敌方单位将受到特殊破甲效果，受到的航空伤害提高5%，持续至战斗结束"
+      }
+    },
+    {
+      "name": "手里剑・圆月潜影",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 27,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "防空": {
+          "initial": 9,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "手里剑·圆月潜影",
+        "effect_description": "战斗中，自身幸运降低6点(?)，航空属性提高5%，机动属性提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "紫",
+        "skill_name": "祸魂紫舞+",
+        "skill_description": "战斗中，首轮空袭装填所需时间减少45%，自身存活时，若主力舰队成员在战斗中受到伤害5次，获得【祸魂之力】，自身下次空袭时，消耗【祸魂之力】，发动秘传忍法【谁来..帮帮我。】Lv.1(Lv.10)(威力依据技能等级)，对被命中的角色赋予【中毒】效果，每秒造成105点伤害，持续20秒"
+      }
+    },
+    {
+      "name": "太刀・钢",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "太刀·钢",
+        "effect_description": "战斗中，自身幸运提高9点，自身装备的主炮、副炮武器命中敌人时有10%概率使命中的敌人造成伤害降低5%，持续5秒，触发后进入10秒冷却;"
+      },
+      "skill_enhancement": {
+        "character_name": "夕烧",
+        "skill_name": "远野之魂+",
+        "skill_description": "自身装备的主炮、副炮武器命中敌人时有10.0%(20.0%)概率触发，自身炮击、装填属性提升5%，该效果最多叠加3次，当效果叠加至满层时，释放特殊斩击: 秘传忍法【PoroKamiashi]】Lv.1(Lv.10)(威力依据技能等级)，同时提高自身主炮造成的伤害10%，之后【连环斩击】触发特殊弹幕后也会触发一轮相同的特殊斩击，效果持续至战斗结束"
+      }
+    }
+  ]
+}

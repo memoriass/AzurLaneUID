@@ -1,0 +1,264 @@
+{
+  "special_augments": [
+    {
+      "name": "御狐的赠礼",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "江风",
+        "skill_name": "塔萨法隆格逆袭+",
+        "skill_description": "出击时，队伍中重樱阵营的驱逐对巡洋舰的伤害提高5%（15.0%）；战斗中主炮每进行5次攻击，触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），并在3秒内降低自身受到的伤害15.0%（30.0%）"
+      }
+    },
+    {
+      "name": "往昔的书中世界",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 16,
+          "max_enhance": 26,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 200,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "防空作战技术",
+        "effect_description": "自身防空武器效率提高30%，战斗中自身受到的航空伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "Z46",
+        "skill_name": "穿甲弹精通·Z46",
+        "skill_description": "穿甲弹伤害提高15.0%（25.0%）；自身装备穿甲弹主炮时: ①自身暴击率提高1.0%（10.0%）②自身主炮对所有护甲的伤害比例提高5.0%（15.0%）③自身专属弹幕强化"
+      }
+    },
+    {
+      "name": "睦月的糖果！",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "睦月",
+        "skill_name": "快速装填·睦月",
+        "skill_description": "每隔20秒，有40.0%（70%）的概率发动，提高自身20.0%（40.0%）装填，持续10秒，并恢复先锋舰队随机一名角色5%耐久，战斗中首次成功发动时，3秒后使自身当前轮次鱼雷装填时间减少20秒"
+      }
+    },
+    {
+      "name": "萨拉酱的魔法手杖",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "萨拉托加",
+        "skill_name": "舰炮掩护·萨拉托加",
+        "skill_description": "每20（10）秒发动一次重巡级的掩护炮击Lv.1（Lv.10）（弹幕子弹强化、威力依据技能等级），并额外召唤特殊编队进行一轮攻击Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "好朋友的魔法",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "倔强",
+        "skill_name": "不服输的小魔女+",
+        "skill_description": "战斗中，自身防空、机动提高5.0%（15%），耐久低于80%时，依据当前损失耐久百分比,提升自身炮击、雷击，最高提升30（60）点，持续至战斗结束；每20秒有40.0%（70.0%）概率触发一轮鱼雷弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "魅力四射",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "利托里奥",
+        "skill_name": "Rose Bombardamento+",
+        "skill_description": "主炮开火时，有45.0%（75.0%）概率触发一轮专属弹幕（威力依据技能等级，弹幕样式强化）"
+      }
+    },
+    {
+      "name": "皇家骑士的勇毅",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "威尔士亲王",
+        "skill_name": "皇家同盟+",
+        "skill_description": "出击时，队友中每有一个白鹰阵营或皇家阵营角色，自身炮击、防空、装填、机动属性上升4.5%（12.0%），最高叠加3层，队友中有三个或以上白鹰阵营或皇家阵营角色时，自身首轮主炮装填时间降低85%，提升所有先锋舰队中白鹰阵营和皇家阵营成员炮击、防空4.5%（12.0%），主力舰队中白鹰阵营和皇家阵营成员航空、防空4.5%（12.0%）"
+      }
+    },
+    {
+      "name": "休斯敦的腾飞",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 80,
+          "max_enhance": 200,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "轻量化护甲",
+        "effect_description": "战斗开始时，为自身生成一枚可以阻挡6枚子弹的护盾，护盾被击破后，自身回避率提高5.0%，效果持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "休斯敦",
+        "skill_name": "爪哇海岸的跳跳鬼+",
+        "skill_description": "主炮射击时有20%概率触发，自身机动属性提升60.0%（100.0%），持续15秒，每累计触发失败4次时，发射一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "爆裂钻孔机强化组件",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "防空": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "爆裂钻孔机强化组件",
+        "effect_description": "自身鱼雷进行2次开火后，提升自身雷击属性12%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "莲SSSS",
+        "skill_name": "一齐射击+",
+        "skill_description": "使用了【爆裂钻孔机】的力量，战斗中，主炮每进行6次攻击，触发一次弹幕射击Lv.10（威力根据技能等级并获得额外强化），并生成烟幕，烟幕持续5秒，处于烟幕中的我方单位清除自身受到的普通点燃状态"
+      }
+    },
+    {
+      "name": "征战巨坦强化组件",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 12,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "机动": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "征战巨坦强化组件",
+        "effect_description": "自身主炮进行3次开火后，提升自身炮击属性10%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "奈美子",
+        "skill_name": "巨坦炮击+",
+        "skill_description": "使用了【征战巨坦】的力量，强化了自带副炮；战斗开始后15秒，有50%（100%）概率触发一轮炮击弹幕Lv.1（Lv.10）（威力根据技能等级并获得额外强化）"
+      }
+    }
+  ]
+}

@@ -1,10 +1,11 @@
-import json
+from json import JSONDecodeError
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 from gsuid_core.logger import logger
 
 from ..utils.alias import convert_alias
+from ..utils.json_loader import load_json_list
 from ..utils.wiki_render import render_wiki_record_image
 from .draw_augment_info import draw_augment_info
 
@@ -14,15 +15,9 @@ def load_local_augment_data() -> list[dict[str, Any]]:
     try:
         json_file = Path(__file__).parent / "data" / "special_augments.json"
 
-        if not json_file.exists():
-            return []
-
-        with open(json_file, "r", encoding="utf-8") as f:
-            data = json.load(f)
-
-        augments = data.get("special_augments", [])
+        augments = load_json_list(json_file, key="special_augments")
         return augments if isinstance(augments, list) else []
-    except (OSError, json.JSONDecodeError) as e:
+    except (OSError, JSONDecodeError) as e:
         logger.warning(f"[AzUID] 加载本地兵装数据失败: {e}")
         return []
 

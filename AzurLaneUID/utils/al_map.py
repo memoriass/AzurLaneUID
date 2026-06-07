@@ -1,8 +1,7 @@
 from typing import Dict
 
-from msgspec import json as msgjson
-
 from .alias.name_convert import alias_to_ship_name
+from .json_loader import load_json_dict
 from .map.data_path import (
     augment_map_path,
     equipment_map_path,
@@ -10,29 +9,15 @@ from .map.data_path import (
     stage_map_path,
 )
 
-with open(ship_map_path, "r", encoding="UTF-8") as f:
-    shipId2Name = msgjson.decode(
-        f.read(),
-        type=Dict[str, str],
-    )
 
-with open(equipment_map_path, "r", encoding="UTF-8") as f:
-    equipmentId2Name = msgjson.decode(
-        f.read(),
-        type=Dict[str, str],
-    )
+def _load_id_name_map(path) -> Dict[str, str]:
+    return {str(key): str(value) for key, value in load_json_dict(path).items()}
 
-with open(augment_map_path, "r", encoding="UTF-8") as f:
-    augmentId2Name = msgjson.decode(
-        f.read(),
-        type=Dict[str, str],
-    )
 
-with open(stage_map_path, "r", encoding="UTF-8") as f:
-    stageId2Name = msgjson.decode(
-        f.read(),
-        type=Dict[str, str],
-    )
+shipId2Name = _load_id_name_map(ship_map_path)
+equipmentId2Name = _load_id_name_map(equipment_map_path)
+augmentId2Name = _load_id_name_map(augment_map_path)
+stageId2Name = _load_id_name_map(stage_map_path)
 
 
 def ship_name_to_id(name: str) -> str:

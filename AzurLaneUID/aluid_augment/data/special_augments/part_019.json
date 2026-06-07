@@ -1,0 +1,224 @@
+{
+  "special_augments": [
+    {
+      "name": "双剑",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 5,
+          "max_enhance": 12,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 3,
+          "max_enhance": 7,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型（突破解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "单手锤",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 8,
+          "max_enhance": 18,
+          "retrofit": 5
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 4,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型（突破解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "铁剑",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 6,
+          "max_enhance": 12,
+          "retrofit": 5
+        },
+        "装填": {
+          "initial": 1,
+          "max_enhance": 5,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型（突破解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "手弩",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 3,
+          "max_enhance": 9,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 4,
+          "max_enhance": 12,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "防空掩护",
+        "effect_description": "（突破解锁）己方先锋舰队角色受到的航空伤害降低5.0%，同技能效果不叠加"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "大剑",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 7,
+          "max_enhance": 12,
+          "retrofit": 5
+        },
+        "雷击": {
+          "initial": 4,
+          "max_enhance": 9,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型（突破解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "骑枪",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 6,
+          "max_enhance": 11,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "（突破解锁）自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发1次"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "指挥刀",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 4,
+          "max_enhance": 9,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击（突破解锁）",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "轻弩",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 5,
+          "max_enhance": 12,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "弹药调整-穿甲（突破解锁）",
+        "effect_description": "自身一号武器栏位的武器对重甲敌人造成的伤害提高5%，对轻甲敌人造成的伤害降低5%"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "猎弓",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 7,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "防空": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "制空战术",
+        "effect_description": "（突破解锁）自身舰载机击落5架敌机后，自身航空属性提高20，持续至战斗结束"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "权杖",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 7,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 5,
+          "max_enhance": 10,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空（突破解锁）",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {}
+    }
+  ]
+}

@@ -3,8 +3,9 @@
 重命名 stage_maps 文件夹中的图片文件，使其匹配 map 编号
 """
 
-import json
 from pathlib import Path
+
+from AzurLaneUID.utils.json_loader import load_json_dict
 
 # 获取当前脚本所在目录
 SCRIPT_DIR = Path(__file__).parent
@@ -16,8 +17,7 @@ STAGE_MAP_JSON = SCRIPT_DIR.parent / "utils" / "map" / "data" / "stage_map.json"
 def load_stage_map():
     """加载关卡映射数据"""
     try:
-        with open(STAGE_MAP_JSON, 'r', encoding='utf-8') as f:
-            return json.load(f)
+        return load_json_dict(STAGE_MAP_JSON)
     except Exception as e:
         print(f"❌ 加载关卡映射失败: {e}")
         return {}

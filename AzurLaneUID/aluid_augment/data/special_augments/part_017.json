@@ -1,0 +1,256 @@
+{
+  "special_augments": [
+    {
+      "name": "Dead Scythe",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "Dead Reaping",
+        "effect_description": "自身战斗中首次进行空袭时，提升自身装填15%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "DEAD MASTER",
+        "skill_name": "死律审判+",
+        "skill_description": "战斗中若自身耐久不大于70%，自身航空属性提升1.0%（10.0%）；战斗开始后每10秒，触发一轮特殊弹幕ILv.1（Lv.10）（威力依据技能等级），自身对被特殊弹幕I的镰刀型炮弹命中的敌人造成的伤害提升3.5%（8.0%），持续5秒：战斗开始后每20秒，触发一轮特殊弹幕IILv.1（Lv.10）（威力依据技能等级），被特殊弹幕II命中的敌人10秒内航速降低15%；受到致命伤害时回避本次伤害，不会阵亡，5（15）秒内回避所有伤害，每场战斗只能触发一次"
+      }
+    },
+    {
+      "name": "千鹤唳",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "航空演训",
+        "effect_description": "自身轰炸机、鱼雷机装备栏位获得10%额外效率"
+      },
+      "skill_enhancement": {
+        "character_name": "翔鹤",
+        "skill_name": "五航战+",
+        "skill_description": "战斗开始时，自身航空性能提高12.0%（30.0%），命中属性提升10.0%（20.0%），与鹤同在一个舰队时，自身与鹤造成的伤害提高3.5%（8.0%），受到伤害降低1.0%（10.0%）"
+      }
+    },
+    {
+      "name": "“兔兔”套装",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "威严",
+        "skill_name": "火力全开·威严",
+        "skill_description": "战斗开始时，自身雷击、主炮武器效率、鱼雷武器效率提升5.0%（15.0%）；每隔20秒，触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），有70.0%（100.0%）的概率提高自身20.0%（40.0%）炮击，持续10秒。"
+      }
+    },
+    {
+      "name": "刹那追忆",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "时间压缩优米雅·利斯菲尔德",
+        "effect_description": "触发道具效果时，优米雅·利斯菲尔德所有特殊攻击下次发动所需时间减少2秒"
+      },
+      "skill_enhancement": {
+        "character_name": "优米雅·利斯菲尔德",
+        "skill_name": "迈向明日的一步+",
+        "skill_description": "战斗中每5秒，对一名随机敌人发动特殊攻击【锋锐武技】或【强击武技】Lv.1（Lv.10）（威力依据技能等级）；Atelier Yumia联动角色触发道具效果时，获得25%环境玛那；环境玛那大于50%或自身处于【降临】状态时，自身每次发动特殊攻击时追加发动【攻击合成】：强化特殊攻击样式，获得一点玛那流；发动空中支援后，若自身处于【降临】状态，则消耗所有玛那流发动【极限降临——奏击安魂曲】Lv.1（Lv.10）（威力依据技能等级和消耗的玛那流数量，样式依据消耗的玛那流数量），之后解除【降临】状态"
+      }
+    },
+    {
+      "name": "秘枪三叉戟",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 25,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "扩散伤痕每次",
+        "effect_description": "触发特殊攻击【心回意转】或【极限降临——心灵破坏者】会使自身当前鱼雷装填时间减少2秒."
+      },
+      "skill_enhancement": {
+        "character_name": "艾菈·冯·杜勒",
+        "skill_name": "阿尔巴的眷顾+",
+        "skill_description": "战斗中，自身主炮每开火3次，获得一层【阿尔巴的协助】，提升自身炮击、雷击3.5%（8.0%），最多叠加3层；【阿尔巴的协助】叠加到3层时，触发特殊攻击【心回意转】Lv.1（Lv.10）（威力依据技能等级）并在2秒后清除【阿尔巴的协助】，若此时自身处于【降临】状态，将特殊攻击【心回意转】强化为【极限降临——心灵破坏者】Lv.1（Lv.10）（威力依据技能等级），之后解除【降临】状态。"
+      }
+    },
+    {
+      "name": "女猎人",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 25,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "无限精力",
+        "effect_description": "战斗中，自身每有一层【战斗倍率】，造成的伤害提高1%"
+      },
+      "skill_enhancement": {
+        "character_name": "妮娜·弗里德",
+        "skill_name": "快速射击+",
+        "skill_description": "战斗开始时、自身炮击、装填属性提高1.0%（10.0%）；战斗中每5秒或自身主炮武器装填完毕时，获得10%环境玛那；战斗中自身主炮开火时，触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），若触发特殊弹幕时自身65距离内存在敌方角色，改变特殊弹幕的威力和弹幕样式；战斗开始后每20秒，释放一轮强力斩击弹幕Lv.1（Lv.10）（威力依据技能等级），若此时处于【降临】状态，将强力斩击弹幕强化为【极限降临——零点时刻】Lv.1（Lv.10）（威力依据技能等级），之后解除【降临】状态"
+      }
+    },
+    {
+      "name": "黄泉之螳螂",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 25,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "黄泉之螳螂",
+        "effect_description": "战斗开始时，立即获得3层【飞剑】；战斗中，自身受到的伤害降低5%，自身每击沉一名敌方单位，自身装填属性提高3%（效果最多叠加5层）"
+      },
+      "skill_enhancement": {
+        "character_name": "蕾妮雅",
+        "skill_name": "兽耳人的荣耀+",
+        "skill_description": "战斗中，自身主炮每次开火，获得2%环境玛那，若此时环境玛那不少于10%，消耗10%环境玛那获得1层【飞剑】（【飞剑】最多叠加5层），每层【飞剑】提高自身炮击、雷击、机动属性1.0%（4.0%）；每20秒进行一次判定，若此时自身处于【降临】状态，消耗所有【飞剑】，发动【极限降临——兽王无尽】Lv.1（Lv.10）（威力依据技能等级），随后解除【降临】状态，并在接下来的15秒内，自身对血量低于30%的敌方单位造成的伤害提高Lv.1（Lv.10），效果持续时间内，自身每次击沉敌方单位，立即获得1层【飞剑】"
+      }
+    },
+    {
+      "name": "探索者的证明",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "快速装填手",
+        "effect_description": "自身主炮效率提高15%"
+      },
+      "skill_enhancement": {
+        "character_name": "阿布鲁齐公爵",
+        "skill_name": "荣光的紫焰+",
+        "skill_description": "战斗开始时，自身炮击、防空、机动、命中属性提高5.0%（15.0%），自身对轻型、中型护甲敌人造成的伤害提高5.0%（15.0%）；战斗中每次使用鱼雷时，触发一轮特殊弹幕Lv.1（Lv.10）(弹幕威力依据技能等级)"
+      }
+    },
+    {
+      "name": "双剑",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 14,
+          "max_enhance": 20,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 7,
+          "max_enhance": 12,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型（强化+10解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "单手锤",
+      "rarity": "T2",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 5
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 7,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型（强化+10解锁）",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {}
+    }
+  ]
+}

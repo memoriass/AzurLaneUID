@@ -3,9 +3,10 @@
 按照BAUID结构实现的通用别名转换接口
 """
 
-import json
 from pathlib import Path
 from typing import Dict, List, Optional
+
+from ..json_loader import load_json_dict
 
 # 别名数据文件路径
 SHIP_ALIAS_PATH = Path(__file__).parent / "ship_alias.json"
@@ -13,33 +14,26 @@ EQUIPMENT_ALIAS_PATH = Path(__file__).parent / "equipment_alias.json"
 AUGMENT_ALIAS_PATH = Path(__file__).parent / "augment_alias.json"
 STAGE_ALIAS_PATH = Path(__file__).parent / "stage_alias.json"
 
+def _load_alias_data(path: Path) -> Dict[str, List[str]]:
+    raw_data = load_json_dict(path)
+    alias_data: Dict[str, List[str]] = {}
+    for key, value in raw_data.items():
+        if isinstance(value, list):
+            alias_data[str(key)] = [str(item) for item in value]
+    return alias_data
+
+
 # 加载舰船别名数据
-try:
-    with open(SHIP_ALIAS_PATH, "r", encoding="utf8") as fp:
-        ship_alias_data: Dict[str, List[str]] = json.load(fp)
-except Exception:
-    ship_alias_data = {}
+ship_alias_data: Dict[str, List[str]] = _load_alias_data(SHIP_ALIAS_PATH)
 
 # 加载装备别名数据
-try:
-    with open(EQUIPMENT_ALIAS_PATH, "r", encoding="utf8") as fp:
-        equipment_alias_data: Dict[str, List[str]] = json.load(fp)
-except Exception:
-    equipment_alias_data = {}
+equipment_alias_data: Dict[str, List[str]] = _load_alias_data(EQUIPMENT_ALIAS_PATH)
 
 # 加载特殊兵装别名数据
-try:
-    with open(AUGMENT_ALIAS_PATH, "r", encoding="utf8") as fp:
-        augment_alias_data: Dict[str, List[str]] = json.load(fp)
-except Exception:
-    augment_alias_data = {}
+augment_alias_data: Dict[str, List[str]] = _load_alias_data(AUGMENT_ALIAS_PATH)
 
 # 加载地图关卡别名数据
-try:
-    with open(STAGE_ALIAS_PATH, "r", encoding="utf8") as fp:
-        stage_alias_data: Dict[str, List[str]] = json.load(fp)
-except Exception:
-    stage_alias_data = {}
+stage_alias_data: Dict[str, List[str]] = _load_alias_data(STAGE_ALIAS_PATH)
 
 # 特殊版本映射（参考BAUID的sp_version）
 sp_version = {

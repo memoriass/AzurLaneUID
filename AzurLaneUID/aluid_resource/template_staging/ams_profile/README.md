@@ -6,7 +6,8 @@
 
 - `ship_detail.html`：插件侧可迁移的模板骨架。
 - `common.css`：模板共享样式。
-- `preview_renderer_snapshot.py`：生成此次预览所用的渲染器快照，便于后续对照迁移逻辑。
+- `preview_renderer_snapshot.py`：生成此次预览所用的渲染器快照，负责页面入口、字段收集和 HTML 片段组装。
+- `preview_renderer_snapshot.css`：从 Python 快照中拆出的 ams-profile 样式，避免 renderer 代码超过 800 行。
 - `make_perseus_ams_profile_preview.py`：英仙座预览生成脚本快照。
 - `perseus_ams_profile_preview.html`：已渲染的英仙座自包含 HTML 预览。
 - `perseus_ams_profile_preview.png`：已确认的英仙座模板截图预览。
@@ -16,5 +17,11 @@
 - 源目录：`aluid_wiki_data/templates/plugin` 与 `aluid_wiki_data/src/aluid_wiki_data/preview_renderer.py`
 - 预览数据：wiki 捕捉器抓取的“英仙座”舰船数据
 - 截图宽度：680px
+
+## 拆分边界
+
+- Python 只保留渲染入口、字段归一化、资产引用解析和 HTML 结构拼装。
+- CSS 单独保存在 `preview_renderer_snapshot.css`，由 `preview_css()` 读取。
+- 如果后续继续扩展，应优先再拆出 `collectors.py` 和 `components.py`，不要重新把样式塞回 Python。
 
 后续如果正式接入插件渲染，可以优先从 `ship_detail.html` + `common.css` 迁移，必要时参考 `preview_renderer_snapshot.py` 中的数据字段映射。

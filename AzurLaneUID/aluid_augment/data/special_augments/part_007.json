@@ -1,0 +1,264 @@
+{
+  "special_augments": [
+    {
+      "name": "戴拿飞翼",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "机动": {
+          "initial": 9,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "戴拿飞翼",
+        "effect_description": "进入战斗后15秒，召唤戴拿赛诺参与战斗，持续15秒；宝多六花使用【原始接收器】召唤古立特时；若自身及携带【巨大煌翼炎龙的禅绕画】的飞鸟川千濑存活，暂停自身和宝多六花的武器攻击及技能效果，将召唤形态强化为狂战帝王古立特"
+      },
+      "skill_enhancement": {
+        "character_name": "南梦芽",
+        "skill_name": "那什么光线！+",
+        "skill_description": "战斗开始前90秒，自身机动提高5%（15.0%），受到的伤害降低8%；战斗开始后每18秒，触发一轮【穿甲光炮】光线射击Lv.1（Lv.10）（光线会对命中的重甲敌人造成破甲效果，光线威力根据技能等级并获得额外强化）"
+      }
+    },
+    {
+      "name": "巨大煌翼炎龙的禅绕画",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 40,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "巨大煌翼炎龙的禅绕画",
+        "effect_description": "本场战斗中自身航空属性提高8%；宝多六花使用【原始接收器】召唤古立特时，若自身及携带【戴拿飞翼】的南梦芽存活，将召唤形态强化为狂战帝王古立特"
+      },
+      "skill_enhancement": {
+        "character_name": "飞鸟川千濑",
+        "skill_name": "炎龙展翼+",
+        "skill_description": "战斗中自身第1次、第3次空中支援时，召唤煌翼炎龙进行一次支援轰炸Lv.1（Lv.10）（威力根据技能等级并获得额外强化），随后为先锋领舰生成一枚可以防御15枚子弹的护盾，护盾存续时，所有先锋舰队成员收到的伤害降低8%（护盾持续10秒）"
+      }
+    },
+    {
+      "name": "怪兽种子",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 14,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "怪兽种子",
+        "effect_description": "战斗开始后5秒，发动【实例控制】，控制两架塞壬舰载机进行特殊攻击"
+      },
+      "skill_enhancement": {
+        "character_name": "貉SSSS",
+        "skill_name": "实例控制·焰+",
+        "skill_description": "自身主炮武器开火时，发动【实例控制】，使用控制的塞壬武装额外进行一轮弹幕射击Lv.1（Lv.10）（弹幕样式强化，威力依据技能等级）"
+      }
+    },
+    {
+      "name": "演出棒",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "航空": {
+          "initial": 12,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "桑德拉斯",
+        "effect_description": "战斗中每25秒，召唤桑德拉斯(要塞模式)进行一次支援攻击"
+      },
+      "skill_enhancement": {
+        "character_name": "第二代",
+        "skill_name": "桑德拉斯 爆发射击+",
+        "skill_description": "自身炮击、命中属性提高5.0%（15.0%），战斗中自身主炮武器发射时，有50.0%（100.0%）概率额外发动一轮特殊射击Lv.1（Lv.10）(威力依据技能等级及炮击属性)"
+      }
+    },
+    {
+      "name": "龙的饰品",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 19,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "机动": {
+          "initial": 14,
+          "max_enhance": 22,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "支援怒吼",
+        "effect_description": "战斗中每30秒，由戴拿赛诺发动一次支援攻击"
+      },
+      "skill_enhancement": {
+        "character_name": "公主",
+        "skill_name": "打起精神！+",
+        "skill_description": "战斗开始及随后每20秒，提升自身及领舰角色炮击、命中属性10.0%，持续10秒（自身为领舰时仅能生效1层，若领舰为SSSS联动角色，属性提升幅度提高至12.0%）；自身装备货物时，自身航速降低1，受到的伤害降低15.0%"
+      }
+    },
+    {
+      "name": "原始接收器",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 13,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "原始接收器",
+        "effect_description": "自身炮击、雷击属性提高15%；战斗开始后3秒，召唤古立特(宇宙斗士)参与战斗，持续15秒"
+      },
+      "skill_enhancement": {
+        "character_name": "宝多六花",
+        "skill_name": "古立特光线+",
+        "skill_description": "战斗开始前90秒，自身炮击属性提高5.0%（15.0%）；战斗开始后每20秒，使用古立特光线进行一次攻击Lv.1（Lv.10）(光线威力根据技能等级并获得额外强化，自身装备【征战巨坦T0】、【爆裂钻孔机T0】，或与奈美子/莲一同出击时，光线样式强化)"
+      }
+    },
+    {
+      "name": "监禁程序",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 7,
+          "max_enhance": 12,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "监禁程序",
+        "effect_description": "战斗开始后15秒，召唤亚历克西斯·凯利夫(新秩序)参与战斗，持续30秒"
+      },
+      "skill_enhancement": {
+        "character_name": "新条茜",
+        "skill_name": "能量脉冲+",
+        "skill_description": "自身主炮武器开火时，有50.0%（100.0%）概率触发一轮特殊攻击Lv.1（Lv.10）(爆炸威力根据技能等级并获得额外强化)"
+      }
+    },
+    {
+      "name": "信义的重锤",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "阿尔及利亚",
+        "skill_name": "热风之炽焰+",
+        "skill_description": "自身对于被点燃状态下的敌方角色造成的伤害上升5.0%（15.0%）；进入战斗后每20秒，触发一轮能造成特殊点燃效果的特殊弹幕Lv.1（Lv.10）(威力与样式依据技能等级)，主炮射击时，有40.0%（70.0%）概率触发该弹幕"
+      }
+    },
+    {
+      "name": "絮库夫的星期天",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "絮库夫",
+        "skill_name": "水面作战·絮库夫",
+        "skill_description": "自身氧气不足浮上水面后，水面作战的持续时间增加4.5（12.0）秒；自身舰炮开火时，触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "最硬最强之盾",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 13,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "战斗底力-炮击",
+        "effect_description": "自身在战斗中受到伤害，导致耐久低于50%时，自身炮击提高20，持续20秒，该效果每场战斗仅能触发一次"
+      },
+      "skill_enhancement": {
+        "character_name": "南达科他",
+        "skill_name": "最强之盾+",
+        "skill_description": "开场后10秒触发，随后每20秒再次触发本技能，自身承受全体主力舰队受到的50%伤害，并降低受到该伤害的4.0%（10.0%），持续10秒，随后恢复承受伤害20.0%（50.0%）耐久，并额外提高自身炮击、命中属性4.0%（10.0%），属性提升效果最高叠加3层，持续至战斗结束"
+      }
+    }
+  ]
+}

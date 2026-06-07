@@ -1,0 +1,48 @@
+{
+  "special_augments": [
+    {
+      "name": "短剑",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 1,
+          "max_enhance": 4,
+          "retrofit": 5
+        },
+        "机动": {
+          "initial": 2,
+          "max_enhance": 9,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷（突破解锁）",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {}
+    },
+    {
+      "name": "苦无",
+      "rarity": "T1",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 10,
+          "max_enhance": 21,
+          "retrofit": 5
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 3,
+          "retrofit": 3
+        }
+      },
+      "augment_effect": {
+        "effect_name": "致伤武器-鱼雷（突破解锁）",
+        "effect_description": "自身鱼雷武器命中时，有8%概率使其命中的敌方单位在接下来的10秒内，造成的伤害降低5%，不可叠加"
+      },
+      "skill_enhancement": {}
+    }
+  ]
+}

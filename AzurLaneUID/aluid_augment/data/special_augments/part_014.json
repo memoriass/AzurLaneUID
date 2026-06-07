@@ -1,0 +1,264 @@
+{
+  "special_augments": [
+    {
+      "name": "魔物之心",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的庇佑",
+        "effect_description": "自身受到的航空伤害降低25%，战斗开始前40秒，自身受到的伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "幻想号",
+        "skill_name": "深渊魔影+",
+        "skill_description": "战斗开始时，为自身生成一枚可抵消自身最大耐久1.0%（5.0%）的触手护盾，触手护盾被击破时，触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）并在10秒内提高自身回避率4.0%（10.0%），回避率提高效果结束后，重新生成触手护盾"
+      }
+    },
+    {
+      "name": "流火冠冕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 150,
+          "retrofit": 20
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的加护",
+        "effect_description": "自身受到的航空伤害降低15%；进入战斗时，为自身生成一枚可以阻挡6枚子弹的护盾，护盾持续10秒"
+      },
+      "skill_enhancement": {
+        "character_name": "和睦号",
+        "skill_name": "假寐诱敌+",
+        "skill_description": "战斗中，自身航速减少10%，对和睦号进行攻击的敌方单位受到的伤害上升3.5%（8.0%），机动属性降低4%，效果持续4秒；自身每被攻击10次，回复自身4.0%（10.0%）耐久，并触发一轮特殊弹幕Lv.1（Lv.10），弹幕触发5秒后重新开始计数，（回复效果每场战斗最多触发3次）"
+      }
+    },
+    {
+      "name": "神秘灵灯",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的复苏",
+        "effect_description": "自身受到的航空伤害降低20%，战斗开始第40秒，回复自身8%最大耐久值"
+      },
+      "skill_enhancement": {
+        "character_name": "冈依沙瓦号",
+        "skill_name": "祓除与治愈之风+",
+        "skill_description": "战斗开始时，自身炮击、命中属性提升1.0%（10.0%），自身护甲类型修改为中甲；自身每次主炮发射时，触发一轮特殊弹幕Lv.1（Lv.10）（弹幕样式强化、威力依据技能等级），同时回复自身以及先锋部队中耐久最低角色1.0%（3.0%）耐久，若战斗开始时队伍中存在2个及以上飓风阵营角色，回复效果更改为回复自身以及全体先锋角色1.0%（3.0%）耐久"
+      }
+    },
+    {
+      "name": "璀璨宝环",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的加护",
+        "effect_description": "自身受到的航空伤害降低15%；进入战斗时，为自身生成一枚可以阻挡6枚子弹的护盾，护盾持续10秒"
+      },
+      "skill_enhancement": {
+        "character_name": "海豚号",
+        "skill_name": "深海的回音+",
+        "skill_description": "战斗中，自身造成的伤害提高1.0%（10.0%）；进入战斗后15秒，触发一轮可以点亮敌方潜艇单位的声呐扫描，点亮持续8秒;触发声呐扫描后8秒内，使在场的敌方潜艇命中属性下降15.0%（25.0%），使在场随机一名敌方单位受到伤害提高3.5%（8.0%）并使己方先锋舰队角色受到的雷击伤害降低5.0%（15.0%）"
+      }
+    },
+    {
+      "name": "强力秘药",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "飓风的庇佑",
+        "effect_description": "自身受到的航空伤害降低25%，战斗开始前40秒，自身受到的伤害降低10%"
+      },
+      "skill_enhancement": {
+        "character_name": "朴茨茅斯冒险号",
+        "skill_name": "烈酒与秘药+",
+        "skill_description": "战斗开始时，自身受到伤害降低5.0%（15.0%）；每20秒，若场上存在耐久值低于50%的友方水面舰队角色，选择队伍中血量最低的角色回复4%耐久，并使该友方角色进入【醉熏】状态：自身命中降低15.0%（5.0%），炮击属性提高5.0%（15.0%）、暴击率提高5.0%（15.0%）、暴击伤害提高5.0%（15.0%），持续15秒"
+      }
+    },
+    {
+      "name": "万能工具",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "戴比路克之力",
+        "effect_description": "战斗中每15秒，发动特殊光线攻击，队伍中包含娜娜·阿丝达·戴比路克或梦梦·贝莉雅·戴比路克时，特殊攻击威力提高"
+      },
+      "skill_enhancement": {
+        "character_name": "菈菈·撒塔琳·戴比路克",
+        "skill_name": "发明！战斗！Almighty！+",
+        "skill_description": "战斗中自身炮击、命中属性提高5.0%（15.0%）；战斗开始后每20秒，发射一轮强化型特殊弹幕Lv.1（Lv.10）（特殊弹幕威力依据技能等级），并在8秒内降低此时在场的所有敌方单位防空属性1.5%（5.0%）、命中属性5.0%（15.0%），效果发动3秒后，降低自身防空属性1%，持续1秒"
+      }
+    },
+    {
+      "name": "突进雪友",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 12,
+          "max_enhance": 18,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "戴比路克之力",
+        "effect_description": "战斗中每18秒，发动特殊光线攻击，队伍中包含菈菈·撒塔琳·戴比路克或梦梦·贝莉雅·戴比路克时，特殊攻击威力提高"
+      },
+      "skill_enhancement": {
+        "character_name": "娜娜·阿丝达·戴比路克",
+        "skill_name": "异星动物伙伴+",
+        "skill_description": "战斗开始时，自身雷击、命中属性提高5.0%（15.0%）；战斗中自身主炮每10次开火时，召唤异星动物伙伴发射一轮特殊弹幕Lv.1（Lv.10）（弹幕形态强化，威力依据技能等级），被特殊弹幕命中的敌方单位受到自身的雷击伤害提高10%"
+      }
+    },
+    {
+      "name": "爆裂之花",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 21,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "装填": {
+          "initial": 11,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "戴比路克之力",
+        "effect_description": "战斗中每15秒，发动特殊光线攻击，队伍中包含菈菈·撒塔琳·戴比路克或娜娜·阿丝达·戴比路克时，特殊攻击威力提高"
+      },
+      "skill_enhancement": {
+        "character_name": "梦梦·贝莉雅·戴比路克",
+        "skill_name": "异星植物伙伴+",
+        "skill_description": "战斗开始时，自身炮击、雷击属性提升5.0%（15.0%）；主炮每进行8次攻击，触发一轮特殊弹幕Lv.1（Lv.10）（强化弹幕样式、威力依据技能等级）；战斗开始后及随后每20秒，梦梦召唤出植物伙伴进行战斗，植物伙伴继承部分属性，单独部署并使用专属武器进行攻击（植物伙伴数量增加，继承属性百分比随技能等级提高），植物伙伴最多持续15秒；自身受到伤害导致耐久低于15.0%（35.0%）时，额外触发一轮特殊弹幕Lv.1（Lv.10），每场战斗仅能触发一次"
+      }
+    },
+    {
+      "name": "金色重击",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "生物兵器",
+        "effect_description": "战斗开始后每30秒，触发一次光刃斩击"
+      },
+      "skill_enhancement": {
+        "character_name": "金色暗影",
+        "skill_name": "武装变幻+",
+        "skill_description": "战斗开始时，自身主炮效率提高10.0%（20.0%）；战斗中自身主炮开火时，随机标记一名敌方单位，若其为轻型护甲，发射一轮高爆特殊弹幕Lv.1（Lv.10）（威力依据技能等级），被特殊弹幕子弹命中的敌方单位减速20%（该效果不可叠加），持续6秒；若其为中型护甲或重型护甲，发射一轮穿甲特殊弹幕Lv.1（Lv.10）（威力依据技能等级），被特殊弹幕子弹命中的敌方单位受到炮击伤害提高5%（该效果不可叠加），持续6秒"
+      }
+    },
+    {
+      "name": "紧急维护罐",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "大家，来我这边",
+        "effect_description": "战斗中每20秒，使用紧急维护罐喷射烟雾，烟雾持续5秒，处于烟雾中的我方单位清除自身受到的普通点燃状态"
+      },
+      "skill_enhancement": {
+        "character_name": "西连寺春菜",
+        "skill_name": "深藏于心的感情+",
+        "skill_description": "战斗开始时，选择一名自身以外的耐久百分比最低的角色，回复该角色5%耐久；本场战斗中，该角色受到的伤害降低3.5%（8.0%），在战斗中受到伤害，导致耐久低于20%时，回复该角色1.0%（10.0%）耐久，该效果每场战斗只能触发1次；该角色因本技能以外的效果回复耐久时，使其造成的伤害提高5%，持续至战斗结束，该效果每场战斗只能触发1次"
+      }
+    }
+  ]
+}

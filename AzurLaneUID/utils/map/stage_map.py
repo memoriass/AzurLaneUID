@@ -3,9 +3,10 @@
 提供地图关卡的ID映射和查询功能
 """
 
-import json
 from pathlib import Path
 from typing import Dict, List, Optional
+
+from ..json_loader import load_json_dict
 
 # 数据文件路径
 STAGE_MAP_FILE = Path(__file__).parent / "data" / "stage_map.json"
@@ -23,8 +24,7 @@ def _load_stage_data() -> None:
         return
 
     try:
-        with open(STAGE_MAP_FILE, "r", encoding="utf-8") as f:
-            id_to_name = json.load(f)
+        id_to_name = load_json_dict(STAGE_MAP_FILE)
 
         # 创建双向映射
         _stage_id_to_name = id_to_name

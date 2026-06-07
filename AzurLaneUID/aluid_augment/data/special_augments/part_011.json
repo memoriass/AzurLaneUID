@@ -1,0 +1,264 @@
+{
+  "special_augments": [
+    {
+      "name": "朝夕苦练",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "川内",
+        "skill_name": "水雷战队·川内",
+        "skill_description": "战斗中，自身每累计受伤5次，自身受到的伤害降低4.0%（10.0%），最多叠加两层；每场战斗自身首次受到伤害导致耐久低于35%时，回复自身3.5%（8.0%）最大耐久；在队伍中(存活)时，队伍内所有驱逐、轻巡的雷击和装填属性提高3.0%（15.0%）"
+      }
+    },
+    {
+      "name": "严禁丢弃",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "黛朵",
+        "skill_name": "For The Queen+",
+        "skill_description": "出击时，队伍中每有一个皇家阵营角色，自身炮击、防空、装填属性上升5.0%（15.0%），最高叠加2层，效果叠加至满层时，强化自身专属弹幕样式；与伊丽莎白女王共同出击时，提升伊丽莎白女王炮击、命中、装填、机动2.5%（7.0%），提升自身和伊丽莎白女王主炮暴击率5.0%（20.0%）"
+      }
+    },
+    {
+      "name": "勇气的初蕾",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 10,
+          "max_enhance": 15,
+          "retrofit": 10
+        },
+        "雷击": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "勒马尔",
+        "skill_name": "骑士之剑+",
+        "skill_description": "战斗开始后，自身雷击属性提高10.0%（20.0%），每15秒触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)；当先锋舰队只有自由鸢尾、维希教廷阵营的角色时生效，每隔20秒，有75%的概率发动，我方所有单位造成的伤害上升5.0%（25.0%），持续10秒，同技能效果不叠加"
+      }
+    },
+    {
+      "name": "变成雕像的道具",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "尼古拉斯",
+        "skill_name": "The Nick+",
+        "skill_description": "炮击有5%概率发动，8秒内自身机动提升16.0%（40.0%），受到航空伤害降低16.0%（40.0%），造成的伤害提升16.0%（40.0%），随机使一名敌方单位航速降低5.0%（15.0%）"
+      }
+    },
+    {
+      "name": "白骑兵的缰绳",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 17,
+          "max_enhance": 28,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 8,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "恰巴耶夫",
+        "skill_name": "虚空的白骑兵+",
+        "skill_description": "每15秒，有40.0%（70.0%）概率触发一次强化型特殊弹幕Lv.1（Lv.10）(弹幕威力与样式依据技能等级，进入战斗后3秒额外触发一次)，特殊弹幕可对命中单位造成特殊点燃效果并附加【白骑兵的冰炎】状态，持续6秒，先锋舰队成员对处于该状态的敌方单位造成的伤害提高5.0%（20.0%）"
+      }
+    },
+    {
+      "name": "闪耀彗星",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 150,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "彗星",
+        "skill_name": "雷击指挥·彗星",
+        "skill_description": "提高舰队中所有驱逐舰5.0%（15.0%）雷击属性，同类指挥技能无法同时生效；战斗中自身主炮开火时，额外触发一轮特殊攻击Lv.1（Lv.10）(威力依据雷击属性及技能等级)"
+      }
+    },
+    {
+      "name": "“个性”装备",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "北卡罗来纳",
+        "skill_name": "对空掩护+",
+        "skill_description": "在队伍中（存活）时，主力舰队受到航空伤害降低5.0%（15.0%），队伍中远程防空武器开火时，回复我方全体先锋舰队成员1.0%（5.0%）最大耐久并发射一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），该效果每10秒最多触发一次"
+      }
+    },
+    {
+      "name": "鲁莽与谨慎",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "自身战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "沙恩霍斯特",
+        "skill_name": "狙击手+",
+        "skill_description": "每35（15）秒，对随机敌人额外发动一轮必定暴击的专属通常弹（穿甲弹）弹幕，随后旗舰额外发动一轮相同的通常弹（穿甲弹）弹幕，（通常弹（穿甲弹）弹幕威力依据炮击属性及技能等级，不增加被侦测数值）"
+      }
+    },
+    {
+      "name": "恶毒之刃",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 100,
+          "max_enhance": 200,
+          "retrofit": 20
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "恶毒",
+        "skill_name": "Gassing Breath+",
+        "skill_description": "主炮每命中同一敌人10次时，使其受到来自我方先锋舰队全体成员的伤害提高4.5%（12.0%），持续5秒，并触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）；每次自身在战斗中击破敌舰时，自身炮击、命中、防空属性提高1.5%（6.0%），最多叠加4层"
+      }
+    },
+    {
+      "name": "不听就不怕",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "斯彭斯",
+        "skill_name": "快速装填·斯彭斯",
+        "skill_description": "每隔20秒，有40.0%（70.0%）的概率发动，提高自身20.0%（40.0%）装填，持续10秒；自身受到伤害时，触发一轮特殊弹幕Lv.1（Lv.10）（每15秒最多触发一次，威力依据技能等级）并提高自身雷击、命中属性1.0%（5.0%），属性提高最多叠加3层"
+      }
+    }
+  ]
+}

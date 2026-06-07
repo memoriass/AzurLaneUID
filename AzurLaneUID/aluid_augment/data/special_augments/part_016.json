@@ -1,0 +1,264 @@
+{
+  "special_augments": [
+    {
+      "name": "扫除用道具",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "谢菲尔德",
+        "skill_name": "巴伦支海的逆袭+",
+        "skill_description": "主炮暴击率提高4.5%（12.0%），暴击伤害提高30%；战斗开始时，回复自身耐久4.0%（10.0%），自身炮击、雷击属性提高4.5%（12.0%）；每次使用鱼雷时有50.0%（100.0%）的概率再次发射一轮；战斗开始后每20秒触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "“大鱼”",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "U-101",
+        "skill_name": "大鱼突击！+",
+        "skill_description": "战斗中，自身雷击、命中属性提高5.0%（15.0%）；位于潜艇编队僚舰位时，开始战斗后向前移动，18秒后，开始撤退回特定位置"
+      }
+    },
+    {
+      "name": "一张王牌",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "巴尔的摩-Final-AP",
+        "skill_name": "Ride+",
+        "skill_description": "主炮的弹药种类更换为特殊穿甲弹Lv.1（Lv.10），特殊穿甲弹的对护甲比例随技能等级提高而提高，特殊穿甲弹命中敌人时有1.0%（3.5%）概率附加【弱点暴露】状态：受到的炮击伤害提高8%，持续8秒；战斗开始后15秒及之后每20秒触发，自身在接下来3秒进入隐身状态，期间回避所有伤害，隐身状态结束后发射一轮强力特殊弹幕LV.1（LV.10）（威力依据技能等级），强力特殊弹幕使被命中的敌人附加【弱点暴露】状态"
+      }
+    },
+    {
+      "name": "属于夜晚的余兴",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 8,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-炮击",
+        "effect_description": "战斗中首次进行跨射时，己方主力舰队角色炮击提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "甘古特",
+        "skill_name": "为革命献上祝福+",
+        "skill_description": "主炮开火时，提升编队中北方联合全员炮击、雷击、航空、防空、装填属性8.0%（18.0%），持续12秒；装备【三联装305mm主炮Mode11907】主炮时，自身主炮效率提高60.0%（90.0%），每场战斗的前4轮主炮装填时间减少20.0%（35.0%），主炮对中型和重型护甲的伤害比例提升5.0%（15.0%）"
+      }
+    },
+    {
+      "name": "“Lucky Lou”",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "圣路易斯",
+        "skill_name": "LuckyLou+",
+        "skill_description": "每隔20秒，有50.0%（100%）概率发动，提高自身10.0%（30.0%）炮击、装填、机动属性，持续8秒，并发射一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）；每隔25秒，有30.0%（60.0%）概率发动，为在场的敌方单位附加10秒【雷达指示】状态，先锋舰队角色受到处于【雷达指示】状态单位造成的炮击伤害降低10.0%（20.0%）"
+      }
+    },
+    {
+      "name": "老女士的王家之剑",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "皇家的荣耀",
+        "effect_description": "战斗开始时，自身命中属性提高10%，自身主炮造成的暴击伤害提高15%"
+      },
+      "skill_enhancement": {
+        "character_name": "厌战",
+        "skill_name": "神射手·改+",
+        "skill_description": "战斗中，自身主炮武器栏位武器效率提高1.0%（10.0%）；战斗开始后10秒及之后每35（15）秒，触发神射手·改弹幕Lv.1（Lv.10）（弹幕样式强化、威力依据技能等级），该弹幕必定暴击，选择最远目标，每场战斗第一轮该弹幕伤害提高80.0%（130%），我方皇家主力编队自动跨射瞄准其目标单位概率提高；战斗开始后5秒及之后每35（15）秒，召唤王家之剑Lv.1（Lv.10）进行攻击（威力依据技能等级，优先对精英目标生效）并为命中的敌人附加【精准定位】标记；厌战对附带【精准定位】标记的角色造成的伤害提高12%，战斗中触发神射手·改弹幕时，若场上存在附带【精准定位】标记的角色，额外触发一轮优先锁定附带【精准定位】标记角色的神射手·改弹幕"
+      }
+    },
+    {
+      "name": "坚毅而温柔",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "机动": {
+          "initial": 1,
+          "max_enhance": 10,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "勇敢",
+        "skill_name": "峡湾之星+",
+        "skill_description": "战斗开始时，自身鱼雷武器效率提高10.0%（20.0%）；每场战斗中，前3次自身鱼雷武器开火时，发射一轮强化特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "岩清水仙龙真言锋",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        },
+        "炮击": {
+          "initial": 15,
+          "max_enhance": 35,
+          "retrofit": 10
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "鸟海",
+        "skill_name": "萨沃岛突袭+",
+        "skill_description": "自身炮击提高5.0%（15.0%）；每20秒，有70.0%（100%）的概率发动，我方巡洋舰炮击、雷击提高5.0%（20.0%），持续10秒，自身触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    },
+    {
+      "name": "轻冕针近战仪式舰装LS",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 20,
+          "max_enhance": 30,
+          "retrofit": 10
+        },
+        "装填": {
+          "initial": 6,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "压制引导-航空",
+        "effect_description": "自身战斗中首次进行空袭时，己方主力舰队角色航空提高20，持续10秒，同技能效果不叠加"
+      },
+      "skill_enhancement": {
+        "character_name": "彼得·史特拉塞",
+        "skill_name": "迅击铁翼+",
+        "skill_description": "自身发动空中支援时有50.0%（100%）概率额外发动一轮专属鱼雷机空袭（空袭弹幕威力和样式依据技能等级），并使所有敌人在3秒内航速变为0；队伍中的铁血阵营角色对航速为0的单位造成的伤害提高10%"
+      }
+    },
+    {
+      "name": "Rock Cannon",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 25,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "★ROCK Fire",
+        "effect_description": "自身战斗中首次进行跨射后，提升自身主炮暴击伤害15%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "BLACK★ROCK SHOOTER",
+        "skill_name": "超越世界·限制解除+",
+        "skill_description": "战斗中，自身主炮栏位武器效率提高1.0%（10.0%）；自身主炮武器装填完毕时发动，使自身进入【限制解除】状态：自身炮击、命中、装填属性提升5.0%（15.0%），持续10秒：战斗中主炮开火时提高自身主炮暴击率5.0%（15.0%），持续5秒，同时触发一轮特殊弹幕Lv.1（Lv.10）（威力依据技能等级），偶数次主炮齐射时额外触发一轮追加弹幕Lv.1（Lv.10）（威力依据技能等级）"
+      }
+    }
+  ]
+}

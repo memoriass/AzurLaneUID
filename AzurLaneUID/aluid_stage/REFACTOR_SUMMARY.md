@@ -65,8 +65,8 @@ aluid_stage/
 
 ### 6. 别名和数据集成
 
-- ✅ 完全兼容现有的 `stage_alias.json` 别名数据
-- ✅ 完全兼容现有的 `stage_map.json` 地图数据
+- ✅ 完全兼容现有的关卡别名数据，当前由 `utils/alias/stage_alias/` 分片维护
+- ✅ 完全兼容现有的地图数据，当前由 `utils/map/data/stage_map/` 分片维护
 - ✅ 支持所有原有的别名转换功能
 - ✅ 支持数字格式、中文格式等多种输入方式
 

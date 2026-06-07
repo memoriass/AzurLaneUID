@@ -1,0 +1,264 @@
+{
+  "special_augments": [
+    {
+      "name": "爱瑟尔剑",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 23,
+          "max_enhance": 35,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 9,
+          "max_enhance": 11,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "高雅姿态",
+        "effect_description": "在战斗中受到伤害，导致血量低于30%时，自身回避率提高5%，持续至战斗结束"
+      },
+      "skill_enhancement": {
+        "character_name": "帕特莉夏·阿贝尔海姆",
+        "skill_name": "完美愿望+",
+        "skill_description": "战斗中，自身炮击、命中属性提高5.0%（15.0%）；战斗开始后每9秒，获得10点AP；战斗中【红焰斩】触发2次时，触发特殊攻击：【致命驱动——完美愿望】Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "幽兰爪",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 12,
+          "max_enhance": 32,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "元素之歌",
+        "effect_description": "获得精灵时，战斗中自身受到伤害降低2%，最多叠加4层（减伤效果不因精灵消耗降低）"
+      },
+      "skill_enhancement": {
+        "character_name": "莉拉·德西亚斯",
+        "skill_name": "一骑当千+",
+        "skill_description": "自身装备的鱼雷武器开火时，增加10点AP；战斗中，自身炮击、雷击属性提高5.0%（15.0%）；战斗中【元素链接】触发4次时，清除通过【元素链接】获得的所有元素精灵并触发特殊攻击【致命驱动——一骑当千】Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "百花盛开",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 22,
+          "max_enhance": 30,
+          "retrofit": 0
+        },
+        "命中": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "盛开花海",
+        "effect_description": "战斗开始50秒内，自身受到的伤害降低5%，造成的伤害提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "赛莉·古劳斯",
+        "skill_name": "永恒盛开+",
+        "skill_description": "自身发动空中支援时，增加5点AP；战斗中自身航空属性提高5%，防空属性提高5.0%（15.0%）；战斗中第一次获得5个木精后，清除自身所有木精并触发特殊攻击：【致命驱动——永恒盛开】Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "百合长老",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "耐久": {
+          "initial": 180,
+          "max_enhance": 280,
+          "retrofit": 0
+        },
+        "机动": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 0
+        }
+      },
+      "augment_effect": {
+        "effect_name": "不灭百合",
+        "effect_description": "战斗中受到致命伤害时，有50%概率回避本次伤害，不会阵亡，并在5秒内回避所有伤害，回避效果结束后自身回复200耐久值，该效果每场战斗仅触发1次"
+      },
+      "skill_enhancement": {
+        "character_name": "卡菈·伊迪亚斯",
+        "skill_name": "月之审判+",
+        "skill_description": "主炮每2次开火，增加10点AP；自身对塞壬造成的伤害提高4.0%（10.0%）；战斗中【暗黑灵体】触发3次时，触发特殊攻击：【致命驱动——月之审判】Lv.1（Lv.10）(威力依据技能等级)，并为除自身外的其他Atelier Ryza联动角色赋予【月精】(【月精】存在3秒，期间受到致命伤害时，不会阵亡，消耗【月精】，3秒内回避所有伤害并立即回复3%耐久)"
+      }
+    },
+    {
+      "name": "特制舰装铁血兽Raubtier",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 11,
+          "max_enhance": 22,
+          "retrofit": 10
+        },
+        "耐久": {
+          "initial": 110,
+          "max_enhance": 170,
+          "retrofit": 30
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "Z23",
+        "skill_name": "铁血先锋+",
+        "skill_description": "战斗中，自身主炮栏位武器效率提高1.0%（10.0%），自身受到的伤害降低3.5%（8.0%）；炮击有5%概率发动，8秒内自身炮击提升30.0%（60.0%）"
+      }
+    },
+    {
+      "name": "美味的便当",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 9,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-放射型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "长良",
+        "skill_name": "火力全开·长良",
+        "skill_description": "每隔20秒，有30.0%（60.0%）的概率发动，提高自身20.0%（40.0%）炮击，持续10秒，发动成功时，为我方先锋耐久百分比最低的角色恢复该角色最大耐久值的1.5%，若该角色为重樱阵营舰船，则自己和目标角色额外提升1.0%（10.0%）防空，持续5秒"
+      }
+    },
+    {
+      "name": "优雅与沉稳的勋章",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 13,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 4,
+          "max_enhance": 6,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "防卫射击",
+        "effect_description": "自身副炮武器栏位获得30%额外效率"
+      },
+      "skill_enhancement": {
+        "character_name": "胡德",
+        "skill_name": "皇家舰队的荣耀+",
+        "skill_description": "主炮开火时，有70.0%（100.0%）概率朝自己前方发射一轮专属弹幕+(弹幕子弹强化，威力依据技能等级)，所有主力舰队角色装填提高20.0%（40.0%），持续8秒"
+      }
+    },
+    {
+      "name": "将军的战袍",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "炮击": {
+          "initial": 15,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 10,
+          "max_enhance": 20,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "特殊斩击-区域型",
+        "effect_description": "战斗中先锋领舰会释放特殊斩击，特殊斩击的伤害与形态会受到我方先锋角色特殊斩击的类型与数量影响"
+      },
+      "skill_enhancement": {
+        "character_name": "威奇塔",
+        "skill_name": "主炮连射·威奇塔",
+        "skill_description": "战斗中自身机动提高5.0%（20.0%），主炮攻击时有15.0%（25.0%）的概率额外发射1组炮弹，并额外追加触发一轮特殊弹幕Lv.1（Lv.10）(威力依据技能等级)"
+      }
+    },
+    {
+      "name": "本日的惊喜！",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "雷击": {
+          "initial": 14,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "命中": {
+          "initial": 5,
+          "max_enhance": 15,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "暴击技巧-鱼雷",
+        "effect_description": "自身鱼雷武器的暴击率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "大青花鱼",
+        "skill_name": "意外赠礼+",
+        "skill_description": "潜艇进入战斗后5秒、氧气不足上浮及从战场撤离时，各发射一组技能鱼雷Lv.1（Lv.10）(形态、威力强化，随技能等级提升)，技能鱼雷会对命中的敌人造成点燃(点燃伤害依据雷击属性)"
+      }
+    },
+    {
+      "name": "奇妙的午茶时间",
+      "rarity": "T0",
+      "type": "特殊兵装",
+      "stats": {
+        "航空": {
+          "initial": 17,
+          "max_enhance": 25,
+          "retrofit": 10
+        },
+        "反潜": {
+          "initial": 11,
+          "max_enhance": 17,
+          "retrofit": 5
+        }
+      },
+      "augment_effect": {
+        "effect_name": "恬静的午后",
+        "effect_description": "战斗开始后，自身反潜属性提高10%，自身对潜艇、潜母的命中率提高10%"
+      },
+      "skill_enhancement": {
+        "character_name": "追赶者",
+        "skill_name": "816中队+",
+        "skill_description": "自身每次释放空袭时，触发一次反潜搜索，暴露敌方在场潜艇5.0（10.0）秒，并释放剑鱼816中队进行反潜及鱼雷攻击，5.0（10.0）秒内所有在场的地方潜艇减速40%、受到的伤害提高10%(威力依据技能等级)"
+      }
+    }
+  ]
+}

@@ -3,11 +3,12 @@
 提供装备名称与ID的映射关系
 """
 
-from typing import Dict, Optional, Any
 from pathlib import Path
-import json
+from typing import Any, Dict, Optional
 
 from gsuid_core.logger import logger
+
+from ..json_loader import load_json_dict
 
 # 数据文件路径
 MAP_DATA_PATH = Path(__file__).parent / "data"
@@ -31,17 +32,20 @@ def _load_equipment_map() -> Dict[str, Any]:
         }
     
     try:
-        if EQUIPMENT_MAP_FILE.exists():
-            with open(EQUIPMENT_MAP_FILE, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-            
-            _equipment_name_to_id_map = data.get('name_to_id', {})
-            _equipment_id_to_name_map = data.get('id_to_name', {})
-            _equipment_info_map = data.get('info', {})
+        data = load_json_dict(EQUIPMENT_MAP_FILE)
+        if data:
+            if "name_to_id" in data or "id_to_name" in data:
+                _equipment_name_to_id_map = data.get('name_to_id', {})
+                _equipment_id_to_name_map = data.get('id_to_name', {})
+                _equipment_info_map = data.get('info', {})
+            else:
+                _equipment_id_to_name_map = {str(k): str(v) for k, v in data.items()}
+                _equipment_name_to_id_map = {v: k for k, v in _equipment_id_to_name_map.items()}
+                _equipment_info_map = {}
             
             logger.info(f"成功加载装备映射数据: {len(_equipment_name_to_id_map)} 条")
         else:
-            logger.warning(f"装备映射文件不存在: {EQUIPMENT_MAP_FILE}")
+            logger.warning(f"装备映射数据不存在: {EQUIPMENT_MAP_FILE}")
             _equipment_name_to_id_map = {}
             _equipment_id_to_name_map = {}
             _equipment_info_map = {}
