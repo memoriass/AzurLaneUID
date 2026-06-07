@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import re
 import html
 import json
-import re
 from typing import Any, Callable
 from urllib.parse import quote
 

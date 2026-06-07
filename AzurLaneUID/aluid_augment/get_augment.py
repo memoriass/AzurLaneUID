@@ -1,13 +1,13 @@
 from json import JSONDecodeError
-from pathlib import Path
 from typing import Any, Dict, Optional
+from pathlib import Path
 
 from gsuid_core.logger import logger
 
 from ..utils.alias import convert_alias
+from .draw_augment_info import draw_augment_info
 from ..utils.json_loader import load_json_list
 from ..utils.wiki_render import render_wiki_record_image
-from .draw_augment_info import draw_augment_info
 
 
 def load_local_augment_data() -> list[dict[str, Any]]:
@@ -108,9 +108,7 @@ async def get_augment_img(name: str) -> Optional[bytes]:
     if not augment:
         return None
 
-    stats, augment_effect, skill_enhancement, effect_type, skill_type = (
-        parse_local_augment_data(augment)
-    )
+    stats, augment_effect, skill_enhancement, effect_type, skill_type = parse_local_augment_data(augment)
     augment_name = augment.get("name", name)
     result = await draw_augment_info(
         augment_name,

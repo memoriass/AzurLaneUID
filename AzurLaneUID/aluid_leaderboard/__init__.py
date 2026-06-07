@@ -4,21 +4,26 @@
 支持图片缓存和别名系统
 """
 
-import asyncio
-import re
-from datetime import datetime, timedelta
 from pathlib import Path
+from datetime import datetime, timedelta
 
 import aiohttp
 
+from gsuid_core.sv import SV
 from gsuid_core.bot import Bot
 from gsuid_core.logger import logger
 from gsuid_core.models import Event
 from gsuid_core.segment import MessageSegment
-from gsuid_core.sv import SV
+
+from .config import ALIAS_MAPPING, RANKING_CONFIG, resolve_alias, get_ranking_list
 
 # 注册井号榜查询服务
 sv_ranking_query = SV("碧蓝井号榜查询")
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/91.0.4472.124 Safari/537.36"
+)
 
 # 模块信息
 MODULE_INFO = {
@@ -33,9 +38,6 @@ MODULE_INFO = {
 }
 
 logger.info(f"井号榜查询模块已加载 - {MODULE_INFO['description']}")
-
-# 导入配置
-from .config import ALIAS_MAPPING, RANKING_CONFIG, get_ranking_list, resolve_alias
 
 # 缓存目录 - 移动到子模块内
 CACHE_DIR = Path(__file__).parent / "cache"
@@ -60,17 +62,13 @@ async def get_image_from_wiki_page(page_url: str) -> str | None:
             f"https://patchwiki.biligame.com/images/blhx/{page_name}.jpeg",
         ]
 
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-        }
+        headers = {"User-Agent": USER_AGENT}
 
         # 尝试直接访问可能的图片URL
         async with aiohttp.ClientSession(headers=headers) as session:
             for img_url in possible_image_urls:
                 try:
-                    async with session.head(
-                        img_url, timeout=aiohttp.ClientTimeout(total=5)
-                    ) as response:
+                    async with session.head(img_url, timeout=aiohttp.ClientTimeout(total=5)) as response:
                         if response.status == 200:
                             logger.info(f"找到图片URL: {img_url}")
                             return img_url
@@ -79,13 +77,9 @@ async def get_image_from_wiki_page(page_url: str) -> str | None:
 
             # 如果直接URL不行，尝试解析页面
             try:
-                async with session.get(
-                    page_url, timeout=aiohttp.ClientTimeout(total=10)
-                ) as response:
+                async with session.get(page_url, timeout=aiohttp.ClientTimeout(total=10)) as response:
                     if response.status != 200:
-                        logger.error(
-                            f"无法访问WIKI页面: {page_url}, 状态码: {response.status}"
-                        )
+                        logger.error(f"无法访问WIKI页面: {page_url}, 状态码: {response.status}")
                         return None
 
                     html = await response.text()
@@ -110,10 +104,7 @@ async def get_image_from_wiki_page(page_url: str) -> str | None:
                                 src = "https://patchwiki.biligame.com" + src
 
                             # 过滤掉明显不是榜单图片的URL
-                            if any(
-                                keyword in src.lower()
-                                for keyword in ["thumb", "推荐榜", "一图榜", "打捞表"]
-                            ):
+                            if any(keyword in src.lower() for keyword in ["thumb", "推荐榜", "一图榜", "打捞表"]):
                                 logger.info(f"从页面解析到图片URL: {src}")
                                 return src
 
@@ -169,14 +160,10 @@ async def download_ranking_image(ranking_name: str) -> str | None:
             return None
 
         # 下载图片
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-        }
+        headers = {"User-Agent": USER_AGENT}
 
         async with aiohttp.ClientSession(headers=headers) as session:
-            async with session.get(
-                image_url, timeout=aiohttp.ClientTimeout(total=30)
-            ) as response:
+            async with session.get(image_url, timeout=aiohttp.ClientTimeout(total=30)) as response:
                 if response.status == 200:
                     content = await response.read()
                     # 确保目录存在
@@ -186,9 +173,7 @@ async def download_ranking_image(ranking_name: str) -> str | None:
                     logger.info(f"榜单图片下载成功: {ranking_name}")
                     return str(cache_file)
                 else:
-                    logger.error(
-                        f"下载榜单图片失败: {ranking_name}, 状态码: {response.status}"
-                    )
+                    logger.error(f"下载榜单图片失败: {ranking_name}, 状态码: {response.status}")
                     # 如果有旧缓存，返回旧缓存
                     if cache_file.exists():
                         logger.info(f"使用过期缓存: {ranking_name}")

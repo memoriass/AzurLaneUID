@@ -1,14 +1,14 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
-import asyncio
 import json
+import asyncio
 import urllib.request
 from pathlib import Path
 from urllib.parse import quote
 
 from aluid_wiki_data.config import get_default_config
-from aluid_wiki_data.preview_renderer import render_record_page
 from aluid_wiki_data.preview_server import api_page
+from aluid_wiki_data.preview_renderer import render_record_page
 
 OUT_DIR = Path("aluid_wiki_data/releases/previews")
 HTML_PATH = OUT_DIR / "perseus_ams_profile_preview.html"

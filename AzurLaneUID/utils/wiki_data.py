@@ -1,15 +1,14 @@
 from __future__ import annotations
 
-import json
 import os
+import json
+from typing import Any, Dict, Iterable, Optional
 from difflib import get_close_matches
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional
 
 from gsuid_core.logger import logger
 
 from .resource_path import WIKI_DATA_PATH
-
 
 ENTITY_TO_FILE = {
     "ship": "ships.json",
@@ -163,9 +162,7 @@ class WikiDataStore:
             return self._record_from_index(entity, records[query])
 
         query_key = normalize_key(query)
-        normalized_to_name = {
-            normalize_key(record.get("name") or key): key for key, record in records.items()
-        }
+        normalized_to_name = {normalize_key(record.get("name") or key): key for key, record in records.items()}
         key_match = normalized_to_name.get(query_key)
         if key_match:
             return self._record_from_index(entity, records[key_match])

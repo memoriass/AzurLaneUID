@@ -1,6 +1,6 @@
 # aluid_equipment 装备模块架构说明
 
-`aluid_equipment/` 负责装备查询。结构与舰船模块保持一致，但旧兜底路径会额外使用装备解析器和装备图标绘制逻辑。
+`aluid_equipment/` 负责装备查询。结构与舰船模块保持一致：入口注册命令，查询层先尝试共享 Wiki HTML 渲染，失败后走旧 Wiki API 图片下载兜底。
 
 ## 命令入口
 
@@ -15,8 +15,6 @@
 
 - `__init__.py`：注册装备查询命令。
 - `get_equipment.py`：查询编排层。先转换别名，再尝试共享 Wiki HTML 渲染，最后使用旧 API 和图片下载兜底。
-- `equipment_data_parser.py`：旧装备数据解析器，负责把旧 Wiki/API 字段整理成绘图可消费结构。
-- `draw_equipment_info.py`：旧兜底装备卡片绘制。
 - `EQUIPMENT_MODULE_ARCHITECTURE.md`：本文件。
 
 ## 查询调用链
@@ -44,6 +42,7 @@
 - 装备 ID 或名称错位：看 `utils/map/data/equipment_map/EQUIPMENT_MAP_SHARDS_GUIDE.md`。
 - 装备面板字段缺失：先看云端 detail JSON，再看 renderer 的装备分支。
 - 旧图标下载失败：看 `get_equipment.py` 的 URL 拼接和 `utils/download.py`。
+- 需要恢复本地绘图兜底：应新增小型解析/绘图文件并接入 `get_equipment.py`，不要恢复未接入的大型旧文件。
 
 ## 模型读取顺序
 
@@ -51,7 +50,7 @@
 2. `__init__.py` 和 `get_equipment.py`。
 3. `../utils/alias/name_convert.py`。
 4. `../utils/wiki_data.py` 和 `../utils/wiki_render.py`。
-5. 旧兜底问题再读 `equipment_data_parser.py`、`draw_equipment_info.py` 和 `../utils/api/request.py`。
+5. 旧 API 兜底问题再读 `../utils/api/request.py` 和 `../utils/download.py`。
 
 ## 维护边界
 

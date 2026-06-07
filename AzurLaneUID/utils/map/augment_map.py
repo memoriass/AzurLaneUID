@@ -4,8 +4,8 @@
 """
 
 import json
-from pathlib import Path
 from typing import Dict, List, Optional
+from pathlib import Path
 
 # 数据文件路径
 AUGMENT_MAP_FILE = Path(__file__).parent / "data" / "augment_map.json"
@@ -28,9 +28,7 @@ def _load_augment_data() -> None:
 
         # 创建双向映射
         _augment_id_to_name = id_to_name
-        _augment_name_to_id = {
-            name: augment_id for augment_id, name in id_to_name.items()
-        }
+        _augment_name_to_id = {name: augment_id for augment_id, name in id_to_name.items()}
 
     except Exception as e:
         print(f"❌ 加载特殊兵装映射数据失败: {e}")

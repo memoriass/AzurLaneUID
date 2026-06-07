@@ -14,7 +14,7 @@
 - `wiki_data.py`：本地 Wiki 数据包读取层。负责加载索引、别名、detail JSON，并提供 `find_record()`、`resolve_alias()`、`to_api_result()`、`format_status()`。
 - `wiki_render.py`：共享 HTML renderer 适配层。负责查找 renderer 文件、动态加载、把数据包内资源路径转换为可截图的本地 URL。
 - `json_loader.py`：单 JSON 文件和同名分片目录的统一加载器。拆大文件后，调用方仍可传旧的 `*.json` 路径。
-- `download.py`、`download_resource.py`：旧接口图片或资源下载辅助。
+- `download.py`：旧接口图片下载辅助。
 - `error_reply.py`：统一错误回复辅助。
 - `al_map.py`：旧别名/映射加载辅助，调用 `json_loader.py`。
 - `alias/`：内置别名转换和别名分片数据。

@@ -4,18 +4,16 @@
 """
 
 import asyncio
-from datetime import datetime
-from pathlib import Path
 from typing import Any, Dict, List, Union
+from pathlib import Path
+from datetime import datetime
 
 from PIL import Image, ImageDraw, ImageFont
 
 from gsuid_core.logger import logger
 from gsuid_core.utils.image.convert import convert_img
-from gsuid_core.utils.image.image_tools import draw_text_by_line, easy_paste
 
-from .config import CACHE_CONFIG, AnnouncementConfig
-from .sources import BilibiliSource, WeiboSource, WikiSource
+from .sources import WikiSource, WeiboSource, BilibiliSource
 
 
 # 字体配置
@@ -122,9 +120,7 @@ async def create_announcement_list() -> bytes:
             return await create_empty_announcement_card()
 
         # 按时间排序，取最新的20条
-        sorted_announcements = sorted(
-            all_announcements, key=lambda x: x.get("publish_time", 0), reverse=True
-        )[:20]
+        sorted_announcements = sorted(all_announcements, key=lambda x: x.get("publish_time", 0), reverse=True)[:20]
 
         # 创建卡片
         card_width = 800
@@ -133,12 +129,7 @@ async def create_announcement_list() -> bytes:
         footer_height = 40
         padding = 20
 
-        total_height = (
-            header_height
-            + len(sorted_announcements) * item_height
-            + footer_height
-            + padding * 2
-        )
+        total_height = header_height + len(sorted_announcements) * item_height + footer_height + padding * 2
 
         # 创建背景
         img = Image.new("RGB", (card_width, total_height), COLORS["background"])
@@ -146,9 +137,7 @@ async def create_announcement_list() -> bytes:
 
         # 绘制标题
         y_offset = padding
-        title_bg = Image.new(
-            "RGB", (card_width - padding * 2, header_height), COLORS["primary"]
-        )
+        title_bg = Image.new("RGB", (card_width - padding * 2, header_height), COLORS["primary"])
         title_draw = ImageDraw.Draw(title_bg)
 
         title_text = "🚢 碧蓝航线公告中心"
@@ -162,14 +151,14 @@ async def create_announcement_list() -> bytes:
 
         # 绘制公告列表
         for i, announcement in enumerate(sorted_announcements):
-            item_card = create_announcement_item(
-                announcement, card_width - padding * 2, item_height
-            )
+            item_card = create_announcement_item(announcement, card_width - padding * 2, item_height)
             img.paste(item_card, (padding, y_offset))
             y_offset += item_height + 5
 
         # 绘制页脚
-        footer_text = f"📊 共 {len(sorted_announcements)} 条公告 | 🕐 更新时间: {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+        footer_text = (
+            f"📊 共 {len(sorted_announcements)} 条公告 | 🕐 更新时间: {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+        )
         draw.text(
             (padding + 10, y_offset + 10),
             footer_text,
@@ -205,9 +194,7 @@ async def create_announcement_detail(announcement_id: str) -> Union[bytes, str]:
         padding = 20
 
         # 计算内容高度
-        content_height = calculate_content_height(
-            target_announcement, card_width - padding * 2
-        )
+        content_height = calculate_content_height(target_announcement, card_width - padding * 2)
         total_height = content_height + padding * 2
 
         # 创建背景
@@ -215,9 +202,7 @@ async def create_announcement_detail(announcement_id: str) -> Union[bytes, str]:
 
         # 绘制内容
         y_offset = padding
-        y_offset = draw_announcement_detail(
-            img, target_announcement, padding, y_offset, card_width - padding * 2
-        )
+        y_offset = draw_announcement_detail(img, target_announcement, padding, y_offset, card_width - padding * 2)
 
         return await convert_img(img)
 
@@ -226,9 +211,7 @@ async def create_announcement_detail(announcement_id: str) -> Union[bytes, str]:
         return f"❌ 创建公告详情失败: {str(e)}"
 
 
-def create_announcement_item(
-    announcement: Dict[str, Any], width: int, height: int
-) -> Image.Image:
+def create_announcement_item(announcement: Dict[str, Any], width: int, height: int) -> Image.Image:
     """创建单个公告条目"""
     # 创建卡片背景
     card = Image.new("RGB", (width, height), COLORS["card_bg"])
@@ -246,9 +229,7 @@ def create_announcement_item(
 
     # 绘制数据源标签
     source_color = COLORS.get(source, COLORS["text_secondary"])
-    source_text = {"wiki": "WIKI", "weibo": "微博", "bilibili": "B站"}.get(
-        source, source.upper()
-    )
+    source_text = {"wiki": "WIKI", "weibo": "微博", "bilibili": "B站"}.get(source, source.upper())
     draw.rectangle([10, 10, 60, 30], fill=source_color)
     draw.text((15, 15), source_text, fill="white", font=TIME_FONT)
 
@@ -272,15 +253,9 @@ def create_announcement_item(
     )
 
     # 绘制时间
-    time_str = (
-        datetime.fromtimestamp(publish_time).strftime("%m-%d %H:%M")
-        if publish_time
-        else "未知时间"
-    )
+    time_str = datetime.fromtimestamp(publish_time).strftime("%m-%d %H:%M") if publish_time else "未知时间"
     time_y = height - 25
-    draw.text(
-        (10, time_y), f"🕐 {time_str}", fill=COLORS["text_secondary"], font=TIME_FONT
-    )
+    draw.text((10, time_y), f"🕐 {time_str}", fill=COLORS["text_secondary"], font=TIME_FONT)
 
     # 绘制ID
     id_text = f"ID: {announcement.get('id', 'N/A')}"
@@ -296,11 +271,8 @@ def create_announcement_item(
     return card
 
 
-def draw_announcement_detail(
-    img: Image.Image, announcement: Dict[str, Any], x: int, y: int, width: int
-) -> int:
+def draw_announcement_detail(img: Image.Image, announcement: Dict[str, Any], x: int, y: int, width: int) -> int:
     """绘制公告详情内容"""
-    draw = ImageDraw.Draw(img)
     current_y = y
 
     # 绘制标题区域
@@ -318,26 +290,16 @@ def draw_announcement_detail(
     info_height = 40
     info_bg = Image.new("RGB", (width, info_height), COLORS["card_bg"])
     info_draw = ImageDraw.Draw(info_bg)
-    info_draw.rectangle(
-        [0, 0, width - 1, info_height - 1], outline=COLORS["border"], width=1
-    )
+    info_draw.rectangle([0, 0, width - 1, info_height - 1], outline=COLORS["border"], width=1)
 
     # 信息内容
     source = announcement.get("source", "unknown")
     announcement_type = announcement.get("type", "公告")
     publish_time = announcement.get("publish_time", 0)
-    time_str = (
-        datetime.fromtimestamp(publish_time).strftime("%Y-%m-%d %H:%M")
-        if publish_time
-        else "未知时间"
-    )
+    time_str = datetime.fromtimestamp(publish_time).strftime("%Y-%m-%d %H:%M") if publish_time else "未知时间"
 
-    info_text = (
-        f"📍 来源: {source.upper()} | 🏷️ 类型: {announcement_type} | 🕐 时间: {time_str}"
-    )
-    info_draw.text(
-        (10, 12), info_text, fill=COLORS["text_secondary"], font=CONTENT_FONT
-    )
+    info_text = f"📍 来源: {source.upper()} | 🏷️ 类型: {announcement_type} | 🕐 时间: {time_str}"
+    info_draw.text((10, 12), info_text, fill=COLORS["text_secondary"], font=CONTENT_FONT)
 
     img.paste(info_bg, (x, current_y))
     current_y += info_height + 10
@@ -347,9 +309,7 @@ def draw_announcement_detail(
     if content:
         content_bg = Image.new("RGB", (width, 200), COLORS["card_bg"])
         content_draw = ImageDraw.Draw(content_bg)
-        content_draw.rectangle(
-            [0, 0, width - 1, 199], outline=COLORS["border"], width=1
-        )
+        content_draw.rectangle([0, 0, width - 1, 199], outline=COLORS["border"], width=1)
 
         # 分行绘制内容
         lines = content.split("\n")
@@ -363,9 +323,7 @@ def draw_announcement_detail(
                     font=CONTENT_FONT,
                 )
                 break
-            content_draw.text(
-                (10, line_y), line[:80], fill=COLORS["text_primary"], font=CONTENT_FONT
-            )
+            content_draw.text((10, line_y), line[:80], fill=COLORS["text_primary"], font=CONTENT_FONT)
             line_y += 25
 
         img.paste(content_bg, (x, current_y))

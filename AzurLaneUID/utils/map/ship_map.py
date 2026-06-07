@@ -1,5 +1,5 @@
-from pathlib import Path
 from typing import Any, Dict, Optional
+from pathlib import Path
 
 from gsuid_core.logger import logger
 
@@ -35,9 +35,7 @@ def _load_ship_map() -> Dict[str, Any]:
                 _ship_info_map = data.get("info", {})
             else:
                 _ship_id_to_name_map = {str(k): str(v) for k, v in data.items()}
-                _ship_name_to_id_map = {
-                    v: k for k, v in _ship_id_to_name_map.items()
-                }
+                _ship_name_to_id_map = {v: k for k, v in _ship_id_to_name_map.items()}
                 _ship_info_map = {}
 
             logger.info(f"成功加载舰船映射数据: {len(_ship_name_to_id_map)} 条")

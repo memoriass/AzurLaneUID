@@ -1,10 +1,10 @@
 import asyncio
 
+from gsuid_core.sv import SV
 from gsuid_core.bot import Bot
 from gsuid_core.logger import logger
 from gsuid_core.models import Event
 from gsuid_core.server import on_core_start
-from gsuid_core.sv import SV
 
 from ..utils.al_config import al_config
 from ..utils.wiki_data import wiki_data

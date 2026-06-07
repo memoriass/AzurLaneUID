@@ -1,13 +1,13 @@
 from __future__ import annotations
 
+import os
+import json
+import shutil
 import asyncio
 import hashlib
-import json
-import os
-import shutil
 import zipfile
-from pathlib import Path
 from typing import Any
+from pathlib import Path
 from urllib.parse import urljoin
 
 import httpx
@@ -15,8 +15,8 @@ import httpx
 from gsuid_core.logger import logger
 
 from .al_config import al_config
-from .resource_path import WIKI_DATA_PATH
 from .wiki_data import wiki_data
+from .resource_path import WIKI_DATA_PATH
 
 REQUIRED_FILES = ("manifest.json", "ships.json", "equipments.json", "augments.json", "stages.json", "aliases.json")
 ENV_BASE_URL = "AZURLANEUID_WIKI_DATA_BASE_URL"
@@ -107,10 +107,7 @@ def format_sync_result(result: dict[str, Any]) -> str:
         lines.append(f"大小：{int(result.get('bytes') or 0) // 1024} KB")
     counts = release.get("counts")
     if isinstance(counts, dict) and counts:
-        lines.append(
-            "数据量："
-            + " / ".join(f"{key}={value}" for key, value in counts.items())
-        )
+        lines.append("数据量：" + " / ".join(f"{key}={value}" for key, value in counts.items()))
     return "\n".join(lines)
 
 

@@ -3,8 +3,8 @@
 按照BAUID结构实现的通用别名转换接口
 """
 
+from typing import Dict, List
 from pathlib import Path
-from typing import Dict, List, Optional
 
 from ..json_loader import load_json_dict
 
@@ -13,6 +13,7 @@ SHIP_ALIAS_PATH = Path(__file__).parent / "ship_alias.json"
 EQUIPMENT_ALIAS_PATH = Path(__file__).parent / "equipment_alias.json"
 AUGMENT_ALIAS_PATH = Path(__file__).parent / "augment_alias.json"
 STAGE_ALIAS_PATH = Path(__file__).parent / "stage_alias.json"
+
 
 def _load_alias_data(path: Path) -> Dict[str, List[str]]:
     raw_data = load_json_dict(path)
@@ -59,9 +60,7 @@ def _clean_name(name: str) -> str:
     return name.replace("（", "").replace("(", "").replace(")", "").replace("）", "")
 
 
-def _process_special_version(
-    name: str, version_map: Dict[str, List[str]], suffix_format: str = "_{}"
-) -> str:
+def _process_special_version(name: str, version_map: Dict[str, List[str]], suffix_format: str = "_{}") -> str:
     """处理特殊版本"""
     for version in version_map:
         for _version in version_map[version]:

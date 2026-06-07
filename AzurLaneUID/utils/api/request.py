@@ -1,6 +1,5 @@
-import json
+from typing import Dict, List, Union, Optional
 from pathlib import Path
-from typing import Dict, List, Optional, Union
 from urllib.parse import quote
 
 import aiohttp
@@ -8,14 +7,13 @@ import aiohttp
 from gsuid_core.logger import logger
 
 from .api import (
-    AUGMENT_SEARCH_API,
-    AZUR_LANE_WIKI_BASE_URL,
-    EQUIPMENT_SEARCH_API,
+    WIKI_PAGE_API,
+    WIKI_IMAGE_API,
     REQUEST_TIMEOUT,
     SHIP_SEARCH_API,
-    SOME_URL,
-    WIKI_IMAGE_API,
-    WIKI_PAGE_API,
+    AUGMENT_SEARCH_API,
+    EQUIPMENT_SEARCH_API,
+    AZUR_LANE_WIKI_BASE_URL,
 )
 from ..wiki_data import wiki_data
 
@@ -76,9 +74,7 @@ class BaseALApi:
             url = search_api.format(quote(name))
             data = await self._request(url)
             if data and len(data) > 1:
-                return data[
-                    1
-                ]  # OpenSearch API返回格式: [query, [titles], [descriptions], [urls]]
+                return data[1]  # OpenSearch API返回格式: [query, [titles], [descriptions], [urls]]
             return None
         except Exception:
             return None
@@ -134,9 +130,7 @@ class BaseALApi:
             if images:
                 # 尝试找到舰船立绘
                 for img in images:
-                    if any(
-                        keyword in img.lower() for keyword in ["立绘", "头像", "icon"]
-                    ):
+                    if any(keyword in img.lower() for keyword in ["立绘", "头像", "icon"]):
                         image_url = await self._get_image_url(img)
                         break
 
@@ -184,9 +178,7 @@ class BaseALApi:
             if images:
                 # 尝试找到装备图标
                 for img in images:
-                    if any(
-                        keyword in img.lower() for keyword in ["图标", "icon", "装备"]
-                    ):
+                    if any(keyword in img.lower() for keyword in ["图标", "icon", "装备"]):
                         image_url = await self._get_image_url(img)
                         break
 

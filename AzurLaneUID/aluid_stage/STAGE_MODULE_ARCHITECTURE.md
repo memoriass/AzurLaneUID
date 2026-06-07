@@ -1,6 +1,6 @@
 # aluid_stage 关卡模块架构说明
 
-`aluid_stage/` 负责关卡和地图查询。它当前有一个正式命令入口 `__init__.py`，以及一个历史辅助查询文件 `get_stage.py`。维护时应以 `__init__.py` 的实现为准。
+`aluid_stage/` 负责关卡和地图查询。当前只保留一个正式命令入口 `__init__.py`，历史的 `get_stage.py` 和 `stage_command.py` 已移除，避免重复命令注册和旧逻辑误导。
 
 ## 命令入口
 
@@ -14,10 +14,7 @@
 ## 文件职责
 
 - `__init__.py`：正式命令入口，包含 `find_stage_image()`、`send_stage_info()`、`quick_stage_query()` 和 `_send_stage()`。
-- `get_stage.py`：历史辅助查询文件，保留 `get_stage_img()`、`get_chapter_img()`、`init_image_system()` 等函数。当前不是主要命令入口。
 - `rename_stage_images.py`：关卡图片重命名辅助脚本，用于将本地图片整理成可被查询命中的名称。
-- `stage_command.py`：历史命令结构残留，后续整理时应确认是否仍被加载；当前维护优先级低于 `__init__.py`。
-- `REFACTOR_SUMMARY.md`：此前拆分和优化摘要。
 - `STAGE_MODULE_ARCHITECTURE.md`：本文件。
 
 ## 查询调用链
@@ -53,10 +50,10 @@
 2. `__init__.py`，确认正式命令入口。
 3. `../utils/alias/name_convert.py`。
 4. `../utils/map/MAP_ARCHITECTURE_GUIDE.md`、`../utils/map/stage_map.py`、`../utils/map/stage_info_rules.py`。
-5. 本地图片问题再读 `rename_stage_images.py` 和历史 `get_stage.py`。
+5. 本地图片命名问题再读 `rename_stage_images.py`。
 
 ## 维护边界
 
-- 当前正式入口是 `__init__.py`，不要优先修改历史 `stage_command.py`。
+- 当前正式入口是 `__init__.py`，不要重新引入平行命令入口。
 - 新关卡数据优先进入云端数据包或映射分片，图片只作为兜底资源。
 - 关卡本地规则是兜底估算，不应覆盖真实 Wiki 数据。

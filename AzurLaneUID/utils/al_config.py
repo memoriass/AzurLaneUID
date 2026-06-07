@@ -1,8 +1,8 @@
 from typing import Dict
 
 from gsuid_core.data_store import get_res_path
+from gsuid_core.utils.plugins_config.models import GSC, GsStrConfig, GsBoolConfig
 from gsuid_core.utils.plugins_config.gs_config import StringConfig
-from gsuid_core.utils.plugins_config.models import GSC, GsBoolConfig, GsStrConfig
 
 CONFIG_DEFAULT: Dict[str, GSC] = {
     "WikiDataBaseUrl": GsStrConfig(

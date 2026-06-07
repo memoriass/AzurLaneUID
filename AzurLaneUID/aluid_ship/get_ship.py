@@ -4,11 +4,11 @@ from PIL import Image
 
 from gsuid_core.utils.image.convert import convert_img
 
-from ..utils.alias import convert_alias
 from ..utils.api import SOME_URL, get_ship_data
+from ..utils.alias import convert_alias
 from ..utils.download import download_file
-from ..utils.resource_path import SHIP_PATH
 from ..utils.wiki_render import render_wiki_record_image
+from ..utils.resource_path import SHIP_PATH
 
 
 async def get_ship_img(name: str) -> Optional[bytes]:

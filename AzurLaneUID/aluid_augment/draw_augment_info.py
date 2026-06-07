@@ -1,13 +1,12 @@
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Union
+from typing import Dict, Optional
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 from gsuid_core.utils.fonts.fonts import core_font
 from gsuid_core.utils.image.convert import convert_img
 from gsuid_core.utils.image.image_tools import crop_center_img
 
-from ..utils.resource_path import AUGMENT_ICON_PATH, BG_RESOURCE_PATH
+from ..utils.resource_path import BG_RESOURCE_PATH, AUGMENT_ICON_PATH
 
 # 颜色定义
 WHITE = (255, 255, 255)
@@ -51,9 +50,7 @@ class AugmentStatsRenderer:
         """获取背景图片并应用虚化效果"""
         # 尝试从bg文件夹获取背景图片
         if self.bg_path.exists():
-            bg_files = list(self.bg_path.glob("*.png")) + list(
-                self.bg_path.glob("*.jpg")
-            )
+            bg_files = list(self.bg_path.glob("*.png")) + list(self.bg_path.glob("*.jpg"))
             if bg_files:
                 bg_img = Image.open(bg_files[0]).convert("RGBA")
                 bg_img = crop_center_img(bg_img, CARD_WIDTH, CARD_HEIGHT)
@@ -230,9 +227,7 @@ class AugmentStatsRenderer:
 
         # 绘制标题（居中显示）
         title_font = core_font(22)
-        draw.text(
-            (x + width // 2, y + 20), title, fill=WHITE, font=title_font, anchor="mt"
-        )
+        draw.text((x + width // 2, y + 20), title, fill=WHITE, font=title_font, anchor="mt")
 
         # 绘制内容（支持自动换行，位置下移）
         content_font = core_font(16)
@@ -246,9 +241,7 @@ class AugmentStatsRenderer:
             content_font,
         )
 
-    def _draw_wrapped_text(
-        self, draw, text: str, x: int, y: int, max_width: int, max_height: int, font
-    ) -> None:
+    def _draw_wrapped_text(self, draw, text: str, x: int, y: int, max_width: int, max_height: int, font) -> None:
         """绘制自动换行的文本，支持中文和精确宽度计算"""
         if not text:
             return

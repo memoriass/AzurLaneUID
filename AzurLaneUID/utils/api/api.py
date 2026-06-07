@@ -20,15 +20,10 @@ WIKI_SEARCH_API = WIKI_API_URL + "?action=opensearch&format=json&search={}&limit
 WIKI_PAGE_API = WIKI_API_URL + "?action=parse&format=json&page={}&prop=text|images"
 
 # 图片信息API
-WIKI_IMAGE_API = (
-    WIKI_API_URL + "?action=query&format=json&prop=imageinfo&iiprop=url&titles={}"
-)
+WIKI_IMAGE_API = WIKI_API_URL + "?action=query&format=json&prop=imageinfo&iiprop=url&titles={}"
 
 # 分类页面API
-WIKI_CATEGORY_API = (
-    WIKI_API_URL
-    + "?action=query&format=json&list=categorymembers&cmtitle=Category:{}&cmlimit=500"
-)
+WIKI_CATEGORY_API = WIKI_API_URL + "?action=query&format=json&list=categorymembers&cmtitle=Category:{}&cmlimit=500"
 
 # 舰船相关API
 SHIP_SEARCH_API = WIKI_SEARCH_API

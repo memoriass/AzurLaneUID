@@ -1,6 +1,6 @@
 # aluid_ship 舰船模块架构说明
 
-`aluid_ship/` 负责舰船查询命令。该模块是业务查询模块的标准样板之一：入口注册命令，查询层做别名转换，优先使用本地 Wiki 数据包共享模板渲染，失败后走旧图鉴图片兜底。
+`aluid_ship/` 负责舰船查询命令。该模块是业务查询模块的标准样板之一：入口注册命令，查询层做别名转换，优先使用本地 Wiki 数据包共享模板渲染，失败后走旧 Wiki API 图片下载兜底。
 
 ## 命令入口
 
@@ -15,8 +15,6 @@
 
 - `__init__.py`：注册舰船查询命令。
 - `get_ship.py`：查询编排层。负责别名转换、共享 Wiki HTML 渲染、旧 API 查询、旧图片下载和图片转换。
-- `ship_data_parser.py`：旧数据结构解析器，服务于非共享数据包路径。
-- `draw_ship_info.py`：本地绘制兜底，负责把解析后的舰船字段绘制成图片。
 - `SHIP_MODULE_ARCHITECTURE.md`：本文件。
 
 ## 查询调用链
@@ -44,6 +42,7 @@
 - 名称命中了但图片错误：看数据包 detail JSON 的 `assets` 字段和 `utils/wiki_render._resolve_asset_url()`。
 - 共享渲染失败后仍有旧图：看 `utils/api/request.py` 的 `get_wiki_ship_index()`。
 - 旧图下载失败：看 `utils/download.py`、远程 URL、`SHIP_PATH` 权限。
+- 需要恢复本地绘图兜底：应新增小文件并接入 `get_ship.py`，不要恢复未接入的大型旧解析/绘图文件。
 
 ## 模型读取顺序
 
@@ -51,7 +50,7 @@
 2. `__init__.py`，确认命令入口。
 3. `get_ship.py`，确认查询编排。
 4. `../utils/wiki_render.py` 和 `../utils/wiki_data.py`。
-5. 需要处理旧兜底时再读 `ship_data_parser.py`、`draw_ship_info.py`、`../utils/api/request.py`。
+5. 需要处理旧 API 兜底时再读 `../utils/api/request.py` 和 `../utils/download.py`。
 
 ## 维护边界
 

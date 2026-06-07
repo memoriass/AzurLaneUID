@@ -1,27 +1,27 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
+import sys
 import html
 import json
-import sys
-from pathlib import Path
 from typing import Any, Callable
+from pathlib import Path
 
 _SNAPSHOT_DIR = Path(__file__).parent
 if str(_SNAPSHOT_DIR) not in sys.path:
     sys.path.append(str(_SNAPSHOT_DIR))
 
 from preview_renderer_snapshot_utils import (  # noqa: E402
-    asset_ref as _asset_ref,
+    text as _text,
     escape as _escape,
-    escape_attr as _escape_attr,
-    find_asset_url as _find_asset_url,
-    find_skill_icon_url as _find_skill_icon_url,
+    asset_ref as _asset_ref,
     first_raw as _first_raw,
     raw_fields as _raw_fields,
+    escape_attr as _escape_attr,
+    theme_class as _theme_class,
+    find_asset_url as _find_asset_url,
+    find_skill_icon_url as _find_skill_icon_url,
     record_for_preview_json as _record_for_preview_json,
     record_with_resolved_asset_urls as _record_with_resolved_asset_urls,
-    text as _text,
-    theme_class as _theme_class,
 )
 
 ENTITY_LABELS: dict[str, str] = {
@@ -192,9 +192,7 @@ def render_ams_profile_panel(
         or entity_label
     )
     nation = _text(record.get("nation") or raw_fields.get("阵营") or raw_fields.get("所属") or "AzurLane")
-    armor = _text(record.get("armor") or raw_fields.get("装甲") or raw_fields.get("护甲") or "-")
     level = _text(raw_fields.get("等级") or raw_fields.get("满级") or "120")
-    limit_break = _text(raw_fields.get("突破") or raw_fields.get("改造") or "满破")
 
     portrait_url = _asset_ref(
         image_url
@@ -238,7 +236,9 @@ def render_ams_profile_panel(
         {equipment_cards}
         {skill_cards}
       </div>
-      <div class="copyright">Created by <span class="highlight">AzurLaneUID</span> · ams-plugin profile-detail replica</div>
+      <div class="copyright">
+        Created by <span class="highlight">AzurLaneUID</span> · ams-plugin profile-detail replica
+      </div>
     </div>
   </div>
 </section>
@@ -298,8 +298,10 @@ def _render_meta_cards(rows: list[tuple[str, str]]) -> str:
             f"<div class='echo-cost'>{_escape(value)}</div>"
             "</div>"
             "<div class='echo-props'>"
-            f"<div class='prop-row main'><span class='p-icon'></span><div class='p-name'>字段</div><div class='p-val grade-s'>{_escape(label)}</div></div>"
-            f"<div class='prop-row sub'><span class='p-dot'></span><div class='p-name'>值</div><div class='p-val'>{_escape(value)}</div></div>"
+            "<div class='prop-row main'><span class='p-icon'></span>"
+            f"<div class='p-name'>字段</div><div class='p-val grade-s'>{_escape(label)}</div></div>"
+            "<div class='prop-row sub'><span class='p-dot'></span>"
+            f"<div class='p-name'>值</div><div class='p-val'>{_escape(value)}</div></div>"
             "</div></div>"
         )
     return "".join(cards)
@@ -327,9 +329,12 @@ def _render_equipment_cards(slots: list[dict[str, str]], fallback_type: str) -> 
             f"<div class='echo-cost'>{_escape(label)}</div>"
             "</div>"
             "<div class='echo-props'>"
-            f"<div class='prop-row main'><span class='p-icon'></span><div class='p-name'>装备类型</div><div class='p-val grade-s'>{_escape(typ)}</div></div>"
-            f"<div class='prop-row sub'><span class='p-dot'></span><div class='p-name'>满破武器数</div><div class='p-val'>{_escape(count)}</div></div>"
-            f"<div class='prop-row sub'><span class='p-dot'></span><div class='p-name'>满破效率</div><div class='p-val'>{_escape(efficiency)}</div></div>"
+            "<div class='prop-row main'><span class='p-icon'></span>"
+            f"<div class='p-name'>装备类型</div><div class='p-val grade-s'>{_escape(typ)}</div></div>"
+            "<div class='prop-row sub'><span class='p-dot'></span>"
+            f"<div class='p-name'>满破武器数</div><div class='p-val'>{_escape(count)}</div></div>"
+            "<div class='prop-row sub'><span class='p-dot'></span>"
+            f"<div class='p-name'>满破效率</div><div class='p-val'>{_escape(efficiency)}</div></div>"
             "</div></div>"
         )
     return "".join(cards)
@@ -352,7 +357,8 @@ def _render_skill_cards(skills: list[dict[str, str]]) -> str:
             f"<span class='skill-lv-badge'>Lv.{index}</span>{icon_node}"
             "</div>"
             "<div class='skill-body'>"
-            f"<div class='skill-title-row'><div class='skill-name'>{_escape(name)}</div><div class='skill-kind'>Skill</div></div>"
+            "<div class='skill-title-row'>"
+            f"<div class='skill-name'>{_escape(name)}</div><div class='skill-kind'>Skill</div></div>"
             f"<div class='skill-desc'>{_escape(desc)}</div>"
             "</div>"
             "</div>"
@@ -374,7 +380,9 @@ def _render_data_table(rows: list[tuple[str, str]]) -> str:
     )
     return (
         "<div class='damage-container'>"
-        "<div class='dmg-table-header'><div class='th-name'>资料字段</div><div class='th-val'>当前值</div><div class='th-val'>来源</div></div>"
+        "<div class='dmg-table-header'>"
+        "<div class='th-name'>资料字段</div><div class='th-val'>当前值</div>"
+        "<div class='th-val'>来源</div></div>"
         f"<div class='dmg-table-body'>{body}</div>"
         "</div>"
     )

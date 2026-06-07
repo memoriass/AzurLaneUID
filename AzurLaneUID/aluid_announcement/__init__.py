@@ -3,13 +3,13 @@
 支持多种数据源：WIKI、微博、B站官方账号
 """
 
+from gsuid_core.sv import SV
 from gsuid_core.bot import Bot
 from gsuid_core.logger import logger
 from gsuid_core.models import Event
-from gsuid_core.sv import SV
 
-from .announcement_card import create_announcement_detail, create_announcement_list
-from .sources import BilibiliSource, WeiboSource, WikiSource
+from .sources import WikiSource, WeiboSource, BilibiliSource
+from .announcement_card import create_announcement_list, create_announcement_detail
 
 # 服务注册
 sv_announcement = SV("碧蓝航线公告")
@@ -66,9 +66,7 @@ async def check_sources_status(bot: Bot, ev: Event):
         try:
             async with wiki_source:
                 wiki_announcements = await wiki_source.get_announcements()
-            status_msg += (
-                f"🌐 WIKI源: ✅ 正常 (获取到 {len(wiki_announcements)} 条公告)\n"
-            )
+            status_msg += f"🌐 WIKI源: ✅ 正常 (获取到 {len(wiki_announcements)} 条公告)\n"
         except Exception as e:
             status_msg += f"🌐 WIKI源: ❌ 异常 ({str(e)})\n"
 
@@ -76,9 +74,7 @@ async def check_sources_status(bot: Bot, ev: Event):
         try:
             async with weibo_source:
                 weibo_announcements = await weibo_source.get_announcements()
-            status_msg += (
-                f"🐦 微博源: ✅ 正常 (获取到 {len(weibo_announcements)} 条公告)\n"
-            )
+            status_msg += f"🐦 微博源: ✅ 正常 (获取到 {len(weibo_announcements)} 条公告)\n"
         except Exception as e:
             status_msg += f"🐦 微博源: ❌ 异常 ({str(e)})\n"
 
@@ -86,9 +82,7 @@ async def check_sources_status(bot: Bot, ev: Event):
         try:
             async with bilibili_source:
                 bilibili_announcements = await bilibili_source.get_announcements()
-            status_msg += (
-                f"📺 B站源: ✅ 正常 (获取到 {len(bilibili_announcements)} 条公告)\n"
-            )
+            status_msg += f"📺 B站源: ✅ 正常 (获取到 {len(bilibili_announcements)} 条公告)\n"
         except Exception as e:
             status_msg += f"📺 B站源: ❌ 异常 ({str(e)})\n"
 

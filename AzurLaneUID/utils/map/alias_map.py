@@ -6,10 +6,14 @@
 from typing import Optional
 
 # 导入现有的别名转换功能
-from ..alias.name_convert import alias_to_augment_name as _alias_to_augment_name
-from ..alias.name_convert import alias_to_equipment_name as _alias_to_equipment_name
-from ..alias.name_convert import alias_to_ship_name as _alias_to_ship_name
-from ..alias.name_convert import augment_alias_data, equipment_alias_data, ship_alias_data
+from ..alias.name_convert import (
+    ship_alias_data,
+    alias_to_ship_name as _alias_to_ship_name,
+    augment_alias_data,
+    equipment_alias_data,
+    alias_to_augment_name as _alias_to_augment_name,
+    alias_to_equipment_name as _alias_to_equipment_name,
+)
 
 
 def _search_alias_data(keyword: str, alias_data: dict[str, list[str]]) -> list[str]:

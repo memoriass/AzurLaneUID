@@ -5,14 +5,14 @@
 
 from pathlib import Path
 
+from gsuid_core.sv import SV
 from gsuid_core.bot import Bot
 from gsuid_core.models import Event
-from gsuid_core.sv import SV
 from gsuid_core.utils.image.convert import convert_img
 
 from ..utils.alias import convert_alias
-from ..utils.resource_path import STAGE_MAPS_PATH
 from ..utils.wiki_render import render_wiki_record_image
+from ..utils.resource_path import STAGE_MAPS_PATH
 
 # 创建服务
 al_stage_sv = SV("碧蓝航线地图查询")

@@ -1,13 +1,13 @@
 from typing import Dict
 
-from .alias.name_convert import alias_to_ship_name
 from .json_loader import load_json_dict
 from .map.data_path import (
-    augment_map_path,
-    equipment_map_path,
     ship_map_path,
     stage_map_path,
+    augment_map_path,
+    equipment_map_path,
 )
+from .alias.name_convert import alias_to_ship_name
 
 
 def _load_id_name_map(path) -> Dict[str, str]:

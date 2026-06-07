@@ -3,8 +3,6 @@ B站公告数据源
 从碧蓝航线官方B站账号获取公告
 """
 
-import re
-import time
 from typing import Any, Dict, List
 
 from gsuid_core.logger import logger
@@ -116,8 +114,6 @@ class BilibiliSource(BaseAnnouncementSource):
         """解析动态条目"""
         # 获取基本信息
         id_str = item.get("id_str", "")
-        type_name = item.get("type", "")
-
         # 解析不同类型的动态
         modules = item.get("modules", {})
         module_dynamic = modules.get("module_dynamic", {})
@@ -202,9 +198,7 @@ class BilibiliSource(BaseAnnouncementSource):
             return "维护"
         elif any(keyword in text_lower for keyword in ["活动", "限时", "开启", "上线"]):
             return "活动"
-        elif any(
-            keyword in text_lower for keyword in ["新增", "实装", "登场", "pv", "预告"]
-        ):
+        elif any(keyword in text_lower for keyword in ["新增", "实装", "登场", "pv", "预告"]):
             return "新增"
         elif any(keyword in text_lower for keyword in ["换装", "皮肤", "立绘"]):
             return "换装"

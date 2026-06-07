@@ -2,7 +2,7 @@
 name = "AzurLaneUID"
 version = "0.1.0"
 description = "碧蓝航线UID插件，提供舰船、装备查询等功能"
-readme = "README.md"
+readme = "PROJECT_USAGE_GUIDE.md"
 requires-python = ">=3.10, <4.0"
 dependencies = [
     "aiohttp>=3.8.0",
@@ -12,8 +12,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/your-username/AzurLaneUID"
-Repository = "https://github.com/your-username/AzurLaneUID"
+Homepage = "https://github.com/memoriass/AzurLaneUID"
+Repository = "https://github.com/memoriass/AzurLaneUID"
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]

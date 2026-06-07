@@ -18,7 +18,6 @@
 - `draw_augment_info.py`：本地兵装卡片绘制。
 - `data/`：内置兵装兜底数据目录。
 - `data/special_augments/`：从旧大 JSON 拆出的特殊兵装分片。
-- `simple_test.py`：开发期简单测试入口，不参与 gsuid-core 命令加载。
 - `AUGMENT_MODULE_ARCHITECTURE.md`：本文件。
 
 ## 查询调用链

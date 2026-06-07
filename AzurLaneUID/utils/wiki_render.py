@@ -1,16 +1,16 @@
 from __future__ import annotations
 
-import importlib.util
 import sys
-from pathlib import Path
+import importlib.util
 from types import ModuleType
 from typing import Any
+from pathlib import Path
 
 from gsuid_core.logger import logger
 
 from .al_config import al_config
-from .resource_path import WIKI_DATA_PATH
 from .wiki_data import wiki_data
+from .resource_path import WIKI_DATA_PATH
 
 _renderer_module: ModuleType | None = None
 _renderer_path: Path | None = None
