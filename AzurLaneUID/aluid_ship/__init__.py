@@ -8,7 +8,7 @@ sv_al_ship = SV("AL舰船")
 
 
 @sv_al_ship.on_prefix(("舰船"))
-async def send_al_ship_pic(bot: Bot, ev: Event):
+async def send_al_ship_pic(bot: Bot, ev: Event) -> None:
     msg = await get_ship_img(ev.text.strip())
     if msg is not None:
         await bot.send(msg)

@@ -8,11 +8,16 @@ from ..utils.alias import convert_alias
 from ..utils.api import SOME_URL, get_ship_data
 from ..utils.download import download_file
 from ..utils.resource_path import SHIP_PATH
+from ..utils.wiki_render import render_wiki_record_image
 
 
 async def get_ship_img(name: str) -> Optional[bytes]:
     # 使用通用别名转换接口
     name = convert_alias(name, "ship")
+
+    rendered = await render_wiki_record_image("ships", name)
+    if rendered:
+        return rendered
 
     data = await get_ship_data(name)
     if isinstance(data, int):

@@ -12,7 +12,7 @@ sv_al_help = SV("AL帮助")
 
 
 @sv_al_help.on_fullmatch(("帮助", "碧蓝航线帮助"))
-async def send_help_img(bot: Bot, ev: Event):
+async def send_help_img(bot: Bot, ev: Event) -> None:
     logger.info("开始执行[al帮助]")
     im = await get_help()
     await bot.send(im)

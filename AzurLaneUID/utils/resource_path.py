@@ -11,7 +11,12 @@ STAGE_MAPS_PATH = MAIN_PATH / "stage_maps"  # 地图关卡图片资源路径
 WIKI_DATA_PATH = MAIN_PATH / "wiki_data"  # aluid_wiki_data 构建出的本地数据包
 
 RESOURCE_PATH = MAIN_PATH / "resource"
+MAP_PATH = WIKI_DATA_PATH / "map"  # XWUID-like 映射数据
+MAP_ALIAS_PATH = MAP_PATH / "alias"
+MAP_DETAIL_PATH = MAP_PATH / "detail_json"
+LOCALIZATION_PATH = MAP_PATH / "i18n"
 SHIP_CARD_PATH = RESOURCE_PATH / "ship_card"  # 舰船卡片缓存/资源
+SHIP_COLLECTION_PATH = RESOURCE_PATH / "ship_collection"  # 舰船图鉴集合资源
 SHIP_ICON_PATH = RESOURCE_PATH / "ship_icon"  # 舰船头像
 EQUIPMENT_ICON_PATH = RESOURCE_PATH / "equipment_icon"  # 装备图标
 AUGMENT_ICON_PATH = RESOURCE_PATH / "augment_icon"  # 兵装图标
@@ -28,8 +33,13 @@ def init_dir():
         AUGMENT_PATH,  # 兵装图鉴
         STAGE_MAPS_PATH,  # 地图关卡图片资源
         WIKI_DATA_PATH,  # Wiki 数据包
+        MAP_PATH,  # XWUID-like 映射数据
+        MAP_ALIAS_PATH,
+        MAP_DETAIL_PATH,
+        LOCALIZATION_PATH,
         RESOURCE_PATH,
         SHIP_CARD_PATH,  # 舰船卡片资源
+        SHIP_COLLECTION_PATH,  # 舰船图鉴集合资源
         SHIP_ICON_PATH,  # 舰船头像
         EQUIPMENT_ICON_PATH,  # 装备图像
         AUGMENT_ICON_PATH,  # 兵装图标

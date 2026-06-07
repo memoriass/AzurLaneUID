@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from difflib import get_close_matches
 from pathlib import Path
 from typing import Any, Dict, Iterable, Optional
@@ -32,6 +33,8 @@ ENTITY_TO_ALIAS_SECTION = {
     "stages": "stages",
 }
 
+ENV_DATA_DIR = "AZURLANEUID_WIKI_DATA_DIR"
+
 
 def normalize_key(value: str) -> str:
     """归一化用户输入，兼容大小写、全半角空格和多余空白。"""
@@ -44,18 +47,16 @@ def _read_json(path: Path, default: Any) -> Any:
     try:
         with path.open("r", encoding="utf-8") as fp:
             return json.load(fp)
-    except Exception as exc:
+    except (OSError, json.JSONDecodeError) as exc:
         logger.warning(f"[AzUID] 读取数据包失败: {path} | {exc}")
         return default
 
 
-def _iter_dev_dist_candidates() -> Iterable[Path]:
-    """兼容开发环境中仓库根目录的 aluid_wiki_data/dist。"""
-    current = Path(__file__).resolve()
-    for parent in current.parents:
-        candidate = parent / "aluid_wiki_data" / "dist"
-        if candidate.exists():
-            yield candidate
+def _iter_data_candidates() -> Iterable[Path]:
+    """Allow dev runs to point at a release-shaped data root explicitly."""
+    env_dir = os.getenv(ENV_DATA_DIR, "").strip()
+    if env_dir:
+        yield Path(env_dir)
 
 
 class WikiDataStore:
@@ -72,6 +73,7 @@ class WikiDataStore:
         self.manifest: Dict[str, Any] = {}
         self.aliases: Dict[str, Dict[str, str]] = {}
         self.records: Dict[str, Dict[str, Dict[str, Any]]] = {}
+        self._detail_cache: Dict[str, Dict[str, Any]] = {}
         self._snapshot: Dict[str, float] = {}
 
     def reload(self, force: bool = False) -> bool:
@@ -81,6 +83,7 @@ class WikiDataStore:
             self.manifest = {}
             self.aliases = {}
             self.records = {}
+            self._detail_cache = {}
             self._snapshot = {}
             return False
 
@@ -94,6 +97,7 @@ class WikiDataStore:
         aliases = _read_json(data_dir / "aliases.json", {})
         self.aliases = aliases if isinstance(aliases, dict) else {}
         self.records = {}
+        self._detail_cache = {}
         for entity, filename in ENTITY_TO_FILE.items():
             if entity.endswith("s"):
                 continue
@@ -108,7 +112,12 @@ class WikiDataStore:
     def list_records(self, item_type: str) -> list[Dict[str, Any]]:
         self.reload()
         entity = self._entity_key(item_type)
-        return list(self.records.get(entity, {}).values())
+        result = []
+        for index_record in self.records.get(entity, {}).values():
+            record = self._record_from_index(entity, index_record)
+            if record:
+                result.append(record)
+        return result
 
     def resolve_alias(self, name: str, item_type: str) -> Optional[str]:
         self.reload()
@@ -117,11 +126,9 @@ class WikiDataStore:
             return None
 
         section = ENTITY_TO_ALIAS_SECTION.get(item_type, item_type)
-        alias_map = self.aliases.get(section, {})
-        if isinstance(alias_map, dict):
-            direct = alias_map.get(query_key) or alias_map.get(str(name).strip())
-            if isinstance(direct, str) and direct:
-                return direct
+        direct = self._lookup_alias(section, query_key, str(name).strip())
+        if direct:
+            return direct
 
         record = self.find_record(item_type, name, use_alias=False)
         if record:
@@ -153,7 +160,7 @@ class WikiDataStore:
                     return matched
 
         if query in records:
-            return dict(records[query])
+            return self._record_from_index(entity, records[query])
 
         query_key = normalize_key(query)
         normalized_to_name = {
@@ -161,19 +168,19 @@ class WikiDataStore:
         }
         key_match = normalized_to_name.get(query_key)
         if key_match:
-            return dict(records[key_match])
+            return self._record_from_index(entity, records[key_match])
 
         for record_key, record in records.items():
             aliases = record.get("aliases", [])
             if isinstance(aliases, list) and query_key in {normalize_key(alias) for alias in aliases}:
-                return dict(record)
+                return self._record_from_index(entity, record)
             record_name_key = normalize_key(record.get("name") or record_key)
             if query_key in record_name_key or record_name_key in query_key:
-                return dict(record)
+                return self._record_from_index(entity, record)
 
         close = get_close_matches(query_key, list(normalized_to_name), n=1, cutoff=0.72)
         if close:
-            return dict(records[normalized_to_name[close[0]]])
+            return self._record_from_index(entity, records[normalized_to_name[close[0]]])
         return None
 
     def to_api_result(self, item_type: str, name: str) -> Optional[Dict[str, Any]]:
@@ -202,7 +209,7 @@ class WikiDataStore:
                 "📦 AzurLaneUID Wiki 数据包状态\n\n"
                 "状态：未安装数据包\n"
                 f"期望目录：{self.data_dir}\n\n"
-                "请先使用 aluid_wiki_data 构建数据包，并将 dist 中的 JSON 同步到上述目录。"
+                "请先使用 [al同步数据 云端地址] 同步数据包，或设置 WikiDataBaseUrl 后开启自动同步。"
             )
 
         counts = {
@@ -225,13 +232,82 @@ class WikiDataStore:
         return "\n".join(lines)
 
     def _find_data_dir(self) -> Optional[Path]:
-        candidates = [self.data_dir, *_iter_dev_dist_candidates()]
+        candidates = [self.data_dir, *_iter_data_candidates()]
         for candidate in candidates:
             if (candidate / "manifest.json").exists() or any(
                 (candidate / filename).exists() for filename in set(ENTITY_TO_FILE.values())
             ):
                 return candidate
         return None
+
+    def _lookup_alias(self, section: str, query_key: str, raw_name: str) -> str | None:
+        nested_aliases = self.aliases.get(section, {})
+        if isinstance(nested_aliases, dict):
+            direct = nested_aliases.get(query_key) or nested_aliases.get(raw_name)
+            if isinstance(direct, str) and direct:
+                return direct
+
+        # 兼容规划中的扁平结构：
+        # {"enterprise": {"entity": "ships", "name": "企业"}}
+        flat = self.aliases.get(query_key) or self.aliases.get(raw_name)
+        if isinstance(flat, str) and flat:
+            return flat
+        if isinstance(flat, dict):
+            entity = flat.get("entity")
+            target_name = flat.get("name")
+            if (
+                isinstance(entity, str)
+                and isinstance(target_name, str)
+                and ENTITY_TO_ALIAS_SECTION.get(entity, entity) == section
+                and target_name
+            ):
+                return target_name
+        return None
+
+    def _record_from_index(
+        self,
+        entity: str,
+        index_record: Dict[str, Any],
+    ) -> Optional[Dict[str, Any]]:
+        if not self.loaded_dir or not isinstance(index_record, dict):
+            return None
+
+        detail_path = self._detail_record_path(index_record)
+        if detail_path is None:
+            return None
+        if not detail_path.is_file():
+            logger.warning(f"[AzUID] Wiki detail missing: {entity} | {detail_path}")
+            return None
+
+        cache_key = detail_path.as_posix()
+        cached = self._detail_cache.get(cache_key)
+        if cached is not None:
+            return dict(cached)
+
+        detail = _read_json(detail_path, {})
+        if not isinstance(detail, dict):
+            logger.warning(f"[AzUID] Wiki detail is not an object: {entity} | {detail_path}")
+            return None
+
+        record = dict(index_record)
+        record.update(detail)
+        record.setdefault("detail_path", index_record.get("detail_path"))
+        record.setdefault("entity", index_record.get("entity") or ENTITY_TO_ALIAS_SECTION.get(entity, entity))
+        self._detail_cache[cache_key] = record
+        return dict(record)
+
+    def _detail_record_path(self, index_record: Dict[str, Any]) -> Optional[Path]:
+        raw_path = str(index_record.get("detail_path") or "").strip().replace("\\", "/")
+        if not raw_path:
+            logger.warning(f"[AzUID] Wiki index missing detail_path: {index_record.get('name') or '-'}")
+            return None
+
+        data_root = self.loaded_dir.resolve() if self.loaded_dir else self.data_dir.resolve()
+        detail_path = (data_root / raw_path).resolve()
+        if detail_path != data_root and data_root not in detail_path.parents:
+            logger.warning(f"[AzUID] Wiki detail path escapes data dir: {raw_path}")
+            return None
+        return detail_path
 
     @staticmethod
     def _build_snapshot(data_dir: Path) -> Dict[str, float]:
@@ -240,6 +316,10 @@ class WikiDataStore:
             path = data_dir / filename
             if path.exists():
                 snapshot[filename] = path.stat().st_mtime
+        for dirname in ("ships", "equipments", "augments", "stages", "resource"):
+            path = data_dir / dirname
+            if path.exists():
+                snapshot[f"{dirname}/"] = path.stat().st_mtime
         return snapshot
 
     @staticmethod

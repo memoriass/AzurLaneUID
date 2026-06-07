@@ -1,15 +1,17 @@
 import json
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
+
+from gsuid_core.logger import logger
 
 from ..utils.alias import convert_alias
+from ..utils.wiki_render import render_wiki_record_image
 from .draw_augment_info import draw_augment_info
 
 
-def load_local_augment_data() -> list:
+def load_local_augment_data() -> list[dict[str, Any]]:
     """加载本地特殊兵装JSON数据"""
     try:
-        # 本地JSON文件路径 - 修改为使用data文件夹内的JSON文件
         json_file = Path(__file__).parent / "data" / "special_augments.json"
 
         if not json_file.exists():
@@ -18,9 +20,10 @@ def load_local_augment_data() -> list:
         with open(json_file, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        return data.get("special_augments", [])
-    except Exception as e:
-        print(f"加载本地JSON数据失败: {e}")
+        augments = data.get("special_augments", [])
+        return augments if isinstance(augments, list) else []
+    except (OSError, json.JSONDecodeError) as e:
+        logger.warning(f"[AzUID] 加载本地兵装数据失败: {e}")
         return []
 
 
@@ -96,6 +99,10 @@ async def get_augment_img(name: str) -> Optional[bytes]:
     # 使用通用别名转换接口
     name = convert_alias(name, "augment")
 
+    rendered = await render_wiki_record_image("augments", name)
+    if rendered:
+        return rendered
+
     # 加载本地JSON数据
     augments = load_local_augment_data()
     if not augments:
@@ -106,31 +113,19 @@ async def get_augment_img(name: str) -> Optional[bytes]:
     if not augment:
         return None
 
-    try:
-        # 解析兵装数据
-        stats, augment_effect, skill_enhancement, effect_type, skill_type = (
-            parse_local_augment_data(augment)
-        )
-
-        # 获取兵装名称
-        augment_name = augment.get("name", name)
-
-        # 渲染兵装信息图片
-        result = await draw_augment_info(
-            augment_name,
-            stats,
-            augment_effect,
-            skill_enhancement,
-            effect_type,
-            skill_type,
-        )
-        if result:
-            return result
-
-    except Exception as e:
-        print(f"渲染兵装信息失败: {e}")
-        import traceback
-
-        traceback.print_exc()
+    stats, augment_effect, skill_enhancement, effect_type, skill_type = (
+        parse_local_augment_data(augment)
+    )
+    augment_name = augment.get("name", name)
+    result = await draw_augment_info(
+        augment_name,
+        stats,
+        augment_effect,
+        skill_enhancement,
+        effect_type,
+        skill_type,
+    )
+    if result:
+        return result
 
     return None
