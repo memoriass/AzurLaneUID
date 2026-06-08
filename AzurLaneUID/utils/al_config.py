@@ -20,6 +20,11 @@ CONFIG_DEFAULT: Dict[str, GSC] = {
         "开启后舰船、装备、兵装、关卡查询优先使用云端数据包内的共享 renderer。",
         True,
     ),
+    "UidProfileBaseUrl": GsStrConfig(
+        "UID 公开档案接口",
+        "捕捉器云端公开 UID 档案 JSON 地址；可填包含 {uid} 的完整 URL，或填以 <uid>.json 结尾的根目录。",
+        "",
+    ),
 }
 
 CONFIG_PATH = get_res_path("AzurLaneUID") / "config.json"

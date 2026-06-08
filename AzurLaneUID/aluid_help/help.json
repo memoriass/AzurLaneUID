@@ -40,6 +40,38 @@
       }
     ]
   },
+  "UID查询": {
+    "desc": "公开 UID 档案查询，不涉及绑定和个人数据",
+    "data": [
+      {
+        "name": "UID查询",
+        "desc": "按 UID 查询公开档案",
+        "eg": "UID 123456789",
+        "highlight": 1,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "档案查询",
+        "desc": "按 UID 查询公开档案",
+        "eg": "档案 123456789",
+        "highlight": 0,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "刷新UID",
+        "desc": "跳过缓存并刷新指定 UID 的公开档案",
+        "eg": "刷新UID 123456789",
+        "highlight": 0,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      }
+    ]
+  },
   "资源维护": {
     "desc": "本地数据包维护功能",
     "data": [

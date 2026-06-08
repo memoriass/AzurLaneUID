@@ -17,10 +17,9 @@ SHIP_DATA_ERROR = "舰船数据获取失败"
 EQUIPMENT_NOT_FOUND = "未找到该装备，请检查装备名称"
 EQUIPMENT_DATA_ERROR = "装备数据获取失败"
 
-# 用户相关错误
-USER_NOT_BOUND = "您还未绑定UID，请先使用 'al绑定 [UID]' 进行绑定"
+# UID 查询相关错误
 INVALID_UID = "UID格式不正确，请检查后重试"
-BIND_FAILED = "绑定失败，请稍后重试"
+UID_PROFILE_NOT_FOUND = "未找到该UID的公开档案数据"
 
 # 参数错误
 MISSING_PARAMETER = "缺少必要参数，请查看帮助信息"

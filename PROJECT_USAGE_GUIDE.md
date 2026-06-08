@@ -15,7 +15,8 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 1. `AzurLaneUID/PLUGIN_ARCHITECTURE_GUIDE.md`：先理解插件整体加载方式、命令注册和数据流。
 2. `AzurLaneUID/utils/UTILS_ARCHITECTURE_GUIDE.md`：再理解配置、路径、数据同步、数据读取、渲染和旧 API 兜底。
 3. `AzurLaneUID/aluid_resource/RESOURCE_SYNC_ARCHITECTURE.md`：如果问题与云端数据包、自动同步、release 格式有关，优先读这里。
-4. 对应业务模块文档：舰船、装备、兵装、关卡、公告、帮助、井号榜各自都有 `*_MODULE_ARCHITECTURE.md`。
+4. `AzurLaneUID/aluid_uid/UID_QUERY_MODULE_ARCHITECTURE.md`：如果问题与公开 UID 档案查询有关，优先读这里。
+5. 对应业务模块文档：舰船、装备、兵装、关卡、公告、帮助、井号榜各自都有 `*_MODULE_ARCHITECTURE.md`。
 5. 对应数据分片文档：别名和映射数据都拆在 `utils/alias/`、`utils/map/data/` 下，先读目录架构文档，再读具体分片说明。
 
 ## 常用命令入口
@@ -25,6 +26,8 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 - `al装备 <名称>`：查询装备信息。
 - `al兵装 <名称>`：查询特殊兵装信息。
 - `al地图 <关卡>` 或 `al关卡 <关卡>`：查询关卡信息。
+- `alUID <UID>` 或 `al档案 <UID>`：按公开 UID 查询档案，不涉及绑定。
+- `al刷新UID <UID>`：跳过缓存并刷新指定 UID 的公开档案。
 - `al数据状态`、`alwiki状态`：查看本地 Wiki 数据包状态。
 - `al同步数据 <URL>`：从捕捉器云端同步 `manifest.json` 和 `wiki_data.zip`。
 - `al同步数据 <URL> force`：强制重新安装数据包。
@@ -34,6 +37,7 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 插件配置由 `AzurLaneUID/utils/al_config.py` 声明，运行时写入 `data/AzurLaneUID/config.json`。
 
 - `WikiDataBaseUrl`：捕捉器云端 release 地址。可以填 `/api/releases/latest`、完整 `manifest.json`，也可以直接填 `wiki_data.zip`。
+- `UidProfileBaseUrl`：捕捉器公开 UID 档案 JSON 地址。可以填包含 `{uid}` 的 URL，也可以填目录根地址。
 - `AutoSyncWikiData`：启动时是否自动同步 Wiki 数据包。
 - `UseWikiHtmlRender`：查询舰船、装备、兵装、关卡时是否优先使用云端数据包中的共享 HTML renderer。
 
@@ -53,8 +57,12 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 - `announcement/announcement_config.json`：公告模块运行配置。
 - `announcement/cache/`：公告模块图片和数据缓存。
 - `leaderboard_cache/`：井号榜下载图片缓存。
+- `uid_profiles/cache/`：公开 UID 档案查询缓存。
+- `uid_profiles/sources/`：本地公开 UID 档案输入，文件名为 `<UID>.json`。
 
 插件包内的 `aluid_announcement/config/` 只保留配置说明文档，不再保存运行时 JSON。
+
+注意：UID 模块只做公开查询，不维护绑定关系，也不处理隐私/权限/个人账号数据。
 
 ## 文档命名规则
 

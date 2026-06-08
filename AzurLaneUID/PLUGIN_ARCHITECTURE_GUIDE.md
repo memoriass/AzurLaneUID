@@ -22,6 +22,7 @@
 - `aluid_augment/`：特殊兵装查询命令、本地兵装数据兜底、兵装信息绘制。
 - `aluid_stage/`：关卡/地图查询命令、本地关卡地图图片兜底、关卡图片重命名辅助。
 - `aluid_resource/`：Wiki 数据包状态、同步、重载、启动自动同步，以及共享模板快照。
+- `aluid_uid/`：公开 UID 档案查询。UID 只作为查询参数，不做绑定、解绑、隐私或个人数据归属。
 - `aluid_announcement/`：公告、新闻查询与多来源抓取。
 - `aluid_help/`：帮助图生成和 gsuid-core 帮助注册。
 - `aluid_leaderboard/`：井号榜图片查询、缓存和别名配置。
@@ -47,6 +48,14 @@
 5. `utils.wiki_data.wiki_data.reload(force=True)` 重建索引缓存。
 6. `utils.wiki_render.clear_renderer_cache()` 清理旧 renderer，下一次查询重新加载新模板。
 
+公开 UID 档案查询链路如下：
+
+1. 用户执行 `alUID <UID>` 或 `al档案 <UID>`。
+2. `aluid_uid/__init__.py` 解析 4-12 位数字 UID。
+3. `aluid_uid/profile.py` 优先读本地缓存，刷新时读取捕捉器公开档案接口或本地源文件。
+4. `aluid_uid/store.py` 过滤敏感字段后缓存到 `data/AzurLaneUID/uid_profiles/cache`。
+5. 入口返回文本档案摘要。
+
 ## 数据包与插件边界
 
 `aluid_wiki_data` 是上游捕捉器和分发项目，插件只消费它发布出的 release。插件侧期待的数据包包含：
@@ -71,6 +80,7 @@
 - 名称无法匹配：先读 `utils/alias/ALIAS_ARCHITECTURE_GUIDE.md` 和对应分片指南，再读 `utils/alias/name_convert.py`。
 - ID 或关卡映射错误：先读 `utils/map/MAP_ARCHITECTURE_GUIDE.md` 和 `utils/map/data/MAP_DATA_SHARDS_ARCHITECTURE.md`。
 - 图片模板异常：先读 `aluid_resource/template_staging/ams_profile/AMS_PROFILE_TEMPLATE_GUIDE.md`，再读 `utils/wiki_render.py`。
+- UID 档案查不到：先读 `aluid_uid/UID_QUERY_MODULE_ARCHITECTURE.md`，再看 `utils/al_config.py` 的 `UidProfileBaseUrl` 和 `data/AzurLaneUID/uid_profiles/sources`。
 
 ## 维护边界
 
@@ -78,4 +88,5 @@
 - 不要把运行时下载数据写进插件包目录，应写入 `data/AzurLaneUID` 下的路径常量。
 - 不要在业务模块中复制 Wiki 数据包解析逻辑，统一放在 `utils/wiki_data.py`。
 - 不要把云端采集逻辑放入插件。插件只做同步、校验、安装、读取和渲染。
+- 不要给 UID 查询增加绑定、解绑或隐私设置。当前 UID 是公开查询参数，不是个人账号能力。
 - 新增大 JSON 时优先使用分片目录，并同步新增 `*_SHARDS_GUIDE.md`。
