@@ -27,7 +27,7 @@
 工程基础已经具备：
 
 - 插件采用 gsuid-core 嵌套插件入口，顶层 `AzurLaneUID/__init__.py` 负责插件注册。
-- 查询模块已按 `aluid_ship`、`aluid_equipment`、`aluid_augment`、`aluid_stage`、`aluid_resource`、`aluid_uid`、`aluid_announcement`、`aluid_help`、`aluid_leaderboard` 拆分。
+- 查询模块已按 `aluid_ship`、`aluid_equipment`、`aluid_augment`、`aluid_stage`、`aluid_resource`、`aluid_announcement`、`aluid_help`、`aluid_leaderboard` 拆分。
 - 数据分发方向已对齐 XWUID-like 机制：插件侧通过 `utils/wiki_sync.py` 同步云端 `aluid_wiki_data` release，`utils/wiki_data.py` 读取本地数据包，`utils/wiki_render.py` 调用共享 renderer。
 - 大 JSON 已拆为分片目录，并由 `utils/json_loader.py` 兼容旧 `*.json` 路径。
 - 所有原通用 `README.md` 已改为语义化说明文档。
@@ -270,25 +270,23 @@
 
 ## P2 能力不足
 
-### UID 查询边界已明确
+### UID 能力不纳入当前范围
 
-状态：已按纯查询边界落地。
+状态：已按最新产品边界移除。
 
-UID 当前只作为公开档案查询参数，不涉及绑定、解绑、个人账号数据、隐私设置或权限控制。模块已独立放在 `aluid_uid/`，避免混入 Wiki 图鉴查询模块。
+当前插件不做 UID 绑定、UID 档案、个人数据查询或公开 UID 查询参数。`AzurLaneUID` 保留为插件名称，功能边界收敛为图鉴查询、榜单/井号榜、公告推送和云端 Wiki 数据包同步。
 
-当前能力：
+当前能力边界：
 
-- `alUID <UID>`、`al档案 <UID>`：查询公开 UID 档案。
-- `al刷新UID <UID>`：跳过缓存刷新公开档案。
-- `UidProfileBaseUrl`：捕捉器公开档案接口配置。
-- `data/AzurLaneUID/uid_profiles/cache/`：公开档案缓存。
-- `data/AzurLaneUID/uid_profiles/sources/<UID>.json`：本地公开档案输入。
+- 舰船、装备、特殊兵装、关卡图鉴查询。
+- Wiki 数据包同步、状态、重载。
+- 公告/新闻查询与后续推送能力。
+- 井号榜/榜单图片查询。
 
 后续建议：
 
-- 与捕捉器固定公开 UID 档案 JSON 契约。
-- 为 `aluid_uid/profile.py` 增加 fixture 测试。
-- 不要新增绑定/解绑/隐私权限逻辑，除非产品边界重新变更为个人账号能力。
+- 不要再新增 UID 绑定、UID 档案、隐私权限或个人数据查询，除非产品边界重新变更。
+- 如果“azuid 数据捕捉器”后续只服务图鉴数据清洗，应继续通过 `aluid_wiki_data` release 契约进入插件。
 
 ### 发布流水线不足
 
@@ -357,16 +355,16 @@ UID 当前只作为公开档案查询参数，不涉及绑定、解绑、个人�
 - 关卡详情从云端数据包获得，不依赖估算规则。
 - 帮助文档和实际命令同步。
 
-### 第四阶段：公开 UID 查询稳定化
+### 第四阶段：图鉴与公告能力稳定化
 
-目标：让 AzurLaneUID 的 UID 查询稳定可用，明确消费捕捉器公开数据，不引入个人绑定体系。
+目标：让 AzurLaneUID 作为图鉴、榜单和公告插件稳定发布，不引入 UID 个人数据体系。
 
 任务：
 
-- 已完成：新增 `aluid_uid/UID_QUERY_MODULE_ARCHITECTURE.md`。
-- 已完成：明确公开 UID 档案来源、缓存位置和刷新策略。
-- 已完成：实现 `UID <UID>`、`档案 <UID>`、`刷新UID <UID>`。
-- 待完成：与捕捉器固定公开档案 API 或数据包 schema。
+- 固化图鉴数据包 schema、renderer 入口和资源路径规范。
+- 继续补齐舰船、装备、兵装、关卡的失败原因和 fixture。
+- 明确公告推送配置、来源稳定性和 fixture。
+- 井号榜页面解析与缓存下载继续拆分。
 
 ## 后续模型读取建议
 

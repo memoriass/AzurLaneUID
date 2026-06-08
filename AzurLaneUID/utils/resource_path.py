@@ -13,9 +13,6 @@ ANNOUNCEMENT_PATH = MAIN_PATH / "announcement"
 ANNOUNCEMENT_CONFIG_PATH = ANNOUNCEMENT_PATH / "announcement_config.json"
 ANNOUNCEMENT_CACHE_PATH = ANNOUNCEMENT_PATH / "cache"
 LEADERBOARD_CACHE_PATH = MAIN_PATH / "leaderboard_cache"
-UID_PROFILE_PATH = MAIN_PATH / "uid_profiles"
-UID_PROFILE_CACHE_PATH = UID_PROFILE_PATH / "cache"
-UID_PROFILE_SOURCE_PATH = UID_PROFILE_PATH / "sources"
 
 RESOURCE_PATH = MAIN_PATH / "resource"
 MAP_PATH = WIKI_DATA_PATH / "map"  # XWUID-like 映射数据
@@ -43,9 +40,6 @@ def init_dir():
         ANNOUNCEMENT_PATH,  # 公告配置与缓存
         ANNOUNCEMENT_CACHE_PATH,  # 公告图片/数据缓存
         LEADERBOARD_CACHE_PATH,  # 井号榜图片缓存
-        UID_PROFILE_PATH,  # UID 公开档案查询数据
-        UID_PROFILE_CACHE_PATH,  # UID 公开档案缓存
-        UID_PROFILE_SOURCE_PATH,  # 捕捉器本地档案输入
         MAP_PATH,  # XWUID-like 映射数据
         MAP_ALIAS_PATH,
         MAP_DETAIL_PATH,
