@@ -1,0 +1,14 @@
+{
+  "schema_version": "2.0",
+  "version": "fixture-20260608",
+  "generated_at": "2026-06-08T00:00:00Z",
+  "counts": {
+    "ships": 1,
+    "equipments": 1,
+    "augments": 1,
+    "stages": 1
+  },
+  "renderer": {
+    "entry": "renderer/preview_renderer.py"
+  }
+}

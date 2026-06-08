@@ -15,8 +15,10 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 1. `AzurLaneUID/PLUGIN_ARCHITECTURE_GUIDE.md`：先理解插件整体加载方式、命令注册和数据流。
 2. `AzurLaneUID/utils/UTILS_ARCHITECTURE_GUIDE.md`：再理解配置、路径、数据同步、数据读取、渲染和旧 API 兜底。
 3. `AzurLaneUID/aluid_resource/RESOURCE_SYNC_ARCHITECTURE.md`：如果问题与云端数据包、自动同步、release 格式有关，优先读这里。
-4. 对应业务模块文档：舰船、装备、兵装、关卡、公告、帮助、井号榜各自都有 `*_MODULE_ARCHITECTURE.md`。
-5. 对应数据分片文档：别名和映射数据都拆在 `utils/alias/`、`utils/map/data/` 下，先读目录架构文档，再读具体分片说明。
+4. `tests/TEST_CONTRACT_ARCHITECTURE.md`：如果问题与云端数据包契约、fixture 或离线测试有关，读这里。
+5. `tools/RELEASE_CHECK_ARCHITECTURE.md`：如果问题与发布文件筛选、运行缓存或依赖声明有关，读这里。
+6. 对应业务模块文档：舰船、装备、兵装、关卡、公告、帮助、井号榜各自都有 `*_MODULE_ARCHITECTURE.md`。
+7. 对应数据分片文档：别名和映射数据都拆在 `utils/alias/`、`utils/map/data/` 下，先读目录架构文档，再读具体分片说明。
 
 ## 常用命令入口
 
@@ -76,6 +78,8 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 ruff check .
 ruff format --check .
 python -m compileall -q AzurLaneUID
+python -m unittest discover -s tests
+python tools/check_release_files.py
 git diff --check
 ```
 

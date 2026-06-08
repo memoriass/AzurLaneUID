@@ -1,0 +1,8 @@
+{
+  "幸运舰锚": {
+    "entity": "augments",
+    "name": "幸运舰锚",
+    "detail_path": "augments/lucky_anchor.json",
+    "aliases": ["企业兵装"]
+  }
+}

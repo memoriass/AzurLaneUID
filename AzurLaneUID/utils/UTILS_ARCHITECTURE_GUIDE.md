@@ -20,6 +20,7 @@
 - `alias/`：内置别名转换和别名分片数据。
 - `map/`：ID/名称映射、关卡本地规则和映射分片数据。
 - `api/`：旧 Wiki API 请求层，作为共享数据包不可用时的兜底路径。
+- `../../tests/`：离线契约测试目录，用最小 release fixture 验证 `wiki_sync.py`、`wiki_data.py`、`wiki_render.py` 的消费契约。
 
 ## 主要关联模块
 
@@ -44,8 +45,9 @@
 1. `UTILS_ARCHITECTURE_GUIDE.md`。
 2. `resource_path.py` 和 `al_config.py`，确认路径与开关。
 3. `wiki_sync.py`、`wiki_data.py`、`wiki_render.py`，确认云端包的安装、读取和渲染。
-4. `alias/ALIAS_ARCHITECTURE_GUIDE.md` 或 `map/MAP_ARCHITECTURE_GUIDE.md`，确认内置兜底数据。
-5. `api/API_LAYER_ARCHITECTURE.md`，确认旧 API 兜底行为。
+4. `../../tests/TEST_CONTRACT_ARCHITECTURE.md`，确认云端 release fixture 和测试覆盖。
+5. `alias/ALIAS_ARCHITECTURE_GUIDE.md` 或 `map/MAP_ARCHITECTURE_GUIDE.md`，确认内置兜底数据。
+6. `api/API_LAYER_ARCHITECTURE.md`，确认旧 API 兜底行为。
 
 ## 维护边界
 

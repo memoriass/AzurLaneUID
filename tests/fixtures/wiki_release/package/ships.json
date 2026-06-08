@@ -1,0 +1,13 @@
+{
+  "企业": {
+    "entity": "ships",
+    "name": "企业",
+    "detail_path": "ships/enterprise.json",
+    "aliases": ["ent", "enterprise"],
+    "assets": [
+      {
+        "path": "assets/ships/enterprise_asset.txt"
+      }
+    ]
+  }
+}

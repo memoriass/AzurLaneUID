@@ -14,6 +14,29 @@ dependencies = [
     "pyrenderhtml>=0.0.5",
 ]
 
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["AzurLaneUID*"]
+
+[tool.setuptools.package-data]
+AzurLaneUID = [
+    "aluid_help/help.json",
+    "aluid_help/icon_path/*.png",
+    "aluid_help/texture2d/*.jpg",
+    "aluid_help/texture2d/*.png",
+    "aluid_resource/template_staging/ams_profile/common.css",
+    "aluid_resource/template_staging/ams_profile/preview_renderer_snapshot.css",
+    "aluid_resource/template_staging/ams_profile/preview_renderer_snapshot.py",
+    "aluid_resource/template_staging/ams_profile/preview_renderer_snapshot_utils.py",
+    "aluid_resource/template_staging/ams_profile/ship_detail.html",
+    "utils/alias/*.json",
+    "utils/alias/augment_alias/*.json",
+    "utils/alias/equipment_alias/*.json",
+    "utils/alias/stage_alias/*.json",
+]
+
 [project.urls]
 Homepage = "https://github.com/memoriass/AzurLaneUID"
 Repository = "https://github.com/memoriass/AzurLaneUID"

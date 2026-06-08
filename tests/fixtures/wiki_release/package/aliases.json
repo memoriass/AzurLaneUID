@@ -1,0 +1,19 @@
+{
+  "ships": {
+    "ent": "企业",
+    "enterprise": "企业"
+  },
+  "equipments": {
+    "金火控": "高性能火控雷达"
+  },
+  "augments": {
+    "企业兵装": "幸运舰锚"
+  },
+  "stages": {
+    "第一章第一关": "1-1"
+  },
+  "enterprise-flat": {
+    "entity": "ships",
+    "name": "企业"
+  }
+}

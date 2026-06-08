@@ -1,0 +1,8 @@
+{
+  "高性能火控雷达": {
+    "entity": "equipments",
+    "name": "高性能火控雷达",
+    "detail_path": "equipments/high_performance_fire_control_radar.json",
+    "aliases": ["金火控"]
+  }
+}

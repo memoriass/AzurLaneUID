@@ -14,7 +14,7 @@
 
 当前项目已经从“原型堆叠”进入“可继续模块化优化”的状态。大文件拆分、语义化文档、ruff 清理、死代码删除已经完成，后续模型可以按文档分层读取。
 
-但项目还不能直接认定为发布就绪。依赖声明和主要运行时写包目录问题已经完成第一轮治理，剩余阻塞集中在真实 gsuid-core 环境的端到端烟测、云端数据包契约缺少固定测试样例、发布产物筛选策略，以及部分功能仍依赖旧 Wiki API 或本地兜底。
+但项目还不能直接认定为发布就绪。P0-1、P0-2、P0-4、P0-5 已经落地为可重复检查；剩余 P0 阻塞主要是真实 gsuid-core 环境的端到端烟测。P1 仍集中在业务失败原因结构化、公告来源契约和部分功能依赖旧 Wiki API 或本地兜底。
 
 优先级判断：
 
@@ -31,30 +31,34 @@
 - 数据分发方向已对齐 XWUID-like 机制：插件侧通过 `utils/wiki_sync.py` 同步云端 `aluid_wiki_data` release，`utils/wiki_data.py` 读取本地数据包，`utils/wiki_render.py` 调用共享 renderer。
 - 大 JSON 已拆为分片目录，并由 `utils/json_loader.py` 兼容旧 `*.json` 路径。
 - 所有原通用 `README.md` 已改为语义化说明文档。
-- 最近一次检查已通过 `ruff check .`、`ruff format --check .`、`python -m compileall -q AzurLaneUID`。
+- 最近一次检查已通过 `ruff check .`、`ruff format --check .`、`python -m compileall -q AzurLaneUID`、`python -m unittest discover -s tests`、`python tools/check_release_files.py`。
 - 当前没有超过 800 行的代码、数据或文档文件。生成态预览 HTML/PNG 已从仓库移除，避免模型误读大文件。
 
 ## P0 发布前必须优化
 
 ### 1. 补齐依赖声明
 
-状态：已完成第一轮修正。
+状态：已落地，并由 `tools/check_release_files.py` 固化检查。
 
 `pyproject.toml` 已声明当前代码实际直接导入的第三方依赖：
 
+- `aiohttp`：旧 Wiki API、公告来源、井号榜页面访问。
 - `aiofiles`：`utils/download.py`、`aluid_help/get_help.py`
+- `httpx`：`utils/wiki_sync.py`
 - `msgspec`：`aluid_help/get_help.py`
 - `beautifulsoup4`：`aluid_announcement/sources/wiki_source.py`
+- `Pillow`：帮助图、图鉴图片和公告卡片绘制。
+- `pyrenderhtml`：HTML 渲染链路相关依赖。
 
-后续建议：
+已落地措施：
 
-- 如果计划独立于 gsuid_core 发布，应明确 `gsuid_core` 的安装方式或版本约束。
 - `aluid_wiki_data` 仅用于开发预览脚本，不应进入运行时依赖。
-- 后续发布前可跑一次干净虚拟环境安装，确认 `pyproject.toml` 没有漏项。
+- 发布检查脚本会扫描运行时代码的直接第三方 import，发现未声明依赖会失败。
+- 如果计划独立于 gsuid_core 发布，应明确 `gsuid_core` 的安装方式或版本约束。
 
 ### 2. 运行时文件不能继续写入插件包目录
 
-状态：已完成第一轮修正。
+状态：已落地，并由 `.gitignore` 与 `tools/check_release_files.py` 双层约束。
 
 运行时路径已经迁移到 `data/AzurLaneUID/`，由 `utils/resource_path.py` 统一管理：
 
@@ -69,7 +73,7 @@
 - `AzurLaneUID/courgette.log`
 - `guide1.png`
 
-`.gitignore` 已补充 cache、log、pytest/ruff 缓存和旧包内运行时路径。后续新增运行时文件时，应先接入 `resource_path.py`，再确认不会进入版本库。
+`.gitignore` 已补充 cache、log、pytest/ruff 缓存和旧包内运行时路径。`tools/check_release_files.py` 会阻止这些路径被提交。后续新增运行时文件时，应先接入 `resource_path.py`，再同步更新发布检查脚本。
 
 ### 3. 增加真实环境烟测
 
@@ -86,18 +90,23 @@
 
 ### 4. 固化云端数据包契约测试
 
-插件侧支持 schema major 1 和 2，但缺少固定 fixture 验证。
+状态：已落地。
 
-建议提供一份小型 release fixture：
+插件侧支持 schema major 1 和 2，当前已增加固定 fixture 和标准库 `unittest` 契约测试：
+
+- 测试入口：`tests/test_wiki_release_contract.py`
+- fixture 说明：`tests/TEST_CONTRACT_ARCHITECTURE.md`
+- fixture 数据：`tests/fixtures/wiki_release/package/`
+
+fixture 已提供：
 
 - `manifest.json`
-- `wiki_data.zip`
 - `ships.json`、`equipments.json`、`augments.json`、`stages.json`
 - `aliases.json`
 - 每类至少 1 条 detail JSON
 - 至少 1 个 renderer 和 1 个本地资源路径
 
-测试应覆盖：
+测试已覆盖：
 
 - manifest URL、zip URL、目录 URL 三类输入。
 - sha256 校验。
@@ -105,18 +114,21 @@
 - detail path 越界拦截。
 - renderer 缺失时回退到本地模板快照。
 
+测试运行时会把 fixture 临时打成 `wiki_data.zip`，不提交生成 zip，避免二进制产物进入仓库。
+
 ### 5. 发布产物需要排除开发快照和运行缓存
 
-状态：已部分处理。
+状态：已落地，并由 `pyproject.toml` package-data 与 `tools/check_release_files.py` 约束。
 
 运行缓存、日志、根目录历史图片和生成态模板预览 HTML/PNG 已经清理。模板快照目录保留生成脚本、模板源码、CSS 和小型 HTML 结构参考。
 
-建议：
+已落地措施：
 
 - 正式保留：插件图标、帮助图必要纹理、模板快照源码。
 - dev-only 但保留源码：`make_perseus_ams_profile_preview.py` 和上游开发脚本。
 - 删除或忽略：运行时 cache、log、临时截图、生成的 preview HTML/PNG。
-- 发布打包前应增加一次 `git ls-files` 白名单或黑名单检查，确认 dev-only 脚本是否进入正式包。
+- `pyproject.toml` 显式声明需要进入包内的帮助图资源、别名 JSON 分片和模板快照文件。
+- `tools/check_release_files.py` 会通过 `git ls-files` 黑名单检查运行缓存和生成态文件，并确认 dev-only 预览脚本没有进入 `package-data`。
 
 ## P1 欠优化模块
 
@@ -188,13 +200,13 @@
 
 欠优化：
 
-- 缺少 release fixture 测试。
+- 已有最小 release fixture 测试，但还缺少真实 gsuid-core 环境的同步 smoke。
 - 同步失败只返回用户消息，缺少细分错误码。
 - 自动同步是后台任务，用户侧不容易观察进度。
 
 建议：
 
-- 为 `wiki_sync.py` 增加离线单元测试。
+- 在真实 gsuid-core 环境跑 `al同步数据 <URL>` smoke，并记录 release 版本、schema 和安装目录。
 - 同步结果增加稳定字段：`code`、`updated`、`version`、`schema`、`reason`。
 - 启动自动同步建议记录本地 release 版本和远端版本。
 
@@ -290,12 +302,12 @@
 
 ### 发布流水线不足
 
-当前没有看到 CI、自动 ruff、自动 compileall、数据包 fixture 测试、发布打包检查。
+当前已有本地 ruff、compileall、数据包 fixture 测试和发布文件检查命令，但还没有 CI 串起来自动跑。
 
 建议：
 
-- 增加 GitHub Actions 或本地发布脚本。
-- 最小检查：ruff、compileall、分片加载、包构建、fixture 同步。
+- 增加 GitHub Actions 或本地发布脚本，串联当前已有命令。
+- 最小检查：ruff、compileall、unittest fixture、发布文件检查、包构建。
 - 每次 release 记录插件版本、支持的数据包 schema、上游数据版本。
 
 ### 可观测性不足
@@ -309,13 +321,11 @@
 
 ### 测试覆盖不足
 
-当前只有人工 smoke，缺少可重复测试。
+当前已有 `wiki_sync`、`wiki_data`、`wiki_render` 的最小 release 契约测试，但业务命令和旧兜底路径仍缺少可重复测试。
 
 建议优先补这些低成本测试：
 
 - `json_loader` 分片合并。
-- `wiki_data` alias 和 detail path 安全。
-- `wiki_sync` release URL 解析。
 - `name_convert` 常用别名。
 - `get_ship/get_equipment/get_augment/get_stage` 的无数据包分支。
 
@@ -331,6 +341,7 @@
 - 已完成：清理已跟踪 cache/log/历史图片产物。
 - 已完成：扩展 `.gitignore`。
 - 已完成：迁移公告配置、公告缓存和榜单缓存到 `data/AzurLaneUID`。
+- 已完成：增加发布文件检查，覆盖依赖声明、运行缓存和生成态产物。
 - 跑一次真实 gsuid-core 插件加载 smoke。
 
 ### 第二阶段：数据包契约
@@ -339,9 +350,9 @@
 
 任务：
 
-- 建立最小 release fixture。
-- 为 `wiki_sync.py`、`wiki_data.py`、`wiki_render.py` 写离线测试。
-- 固化 schema version、renderer 入口、assets 路径规范。
+- 已完成：建立最小 release fixture。
+- 已完成：为 `wiki_sync.py`、`wiki_data.py`、`wiki_render.py` 写离线测试。
+- 已完成：固化 schema version、renderer 入口、assets 路径规范。
 - 在文档中明确上游变更时插件侧需要跟进的字段。
 
 ### 第三阶段：业务模块稳定性
@@ -374,8 +385,9 @@
 2. `PROJECT_REVIEW_AND_OPTIMIZATION_ROADMAP.md`
 3. `AzurLaneUID/PLUGIN_ARCHITECTURE_GUIDE.md`
 4. `AzurLaneUID/utils/UTILS_ARCHITECTURE_GUIDE.md`
-5. 当前要优化模块的 `*_MODULE_ARCHITECTURE.md`
-6. 相关源码文件
+5. `tests/TEST_CONTRACT_ARCHITECTURE.md` 和 `tools/RELEASE_CHECK_ARCHITECTURE.md`
+6. 当前要优化模块的 `*_MODULE_ARCHITECTURE.md`
+7. 相关源码文件
 
 不要一开始全量读取所有 JSON 分片。只有排查具体实体数据时，再进入对应 `*_SHARDS_GUIDE.md` 和 `part_XXX.json`。
 
@@ -396,3 +408,8 @@
 3. 将井号榜页面解析、下载和缓存从 `__init__.py` 拆到独立文件。
 4. 定义公告 `AnnouncementRecord`，并为 Wiki、微博、Bilibili 来源补 fixture。
 5. 增加发布打包检查，明确 dev-only 模板预览脚本是否进入正式包。
+
+当前完成状态：
+
+- 已完成：1、3、5。
+- 仍建议优先：2、4。

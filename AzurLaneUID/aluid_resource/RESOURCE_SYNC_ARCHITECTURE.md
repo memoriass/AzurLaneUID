@@ -49,6 +49,7 @@
 - 同步后查询仍是旧数据：看 `wiki_data.loaded_dir`、`release.json`、`wiki_render.clear_renderer_cache()` 是否执行。
 - 数据包安装失败：看 `REQUIRED_FILES`、schema 支持集合、zip 内目录结构。
 - renderer 加载失败：看数据包内 `renderer/preview_renderer.py`，以及 `template_staging/ams_profile/AMS_PROFILE_TEMPLATE_GUIDE.md`。
+- 契约测试失败：看根目录 `tests/TEST_CONTRACT_ARCHITECTURE.md` 和 `tests/test_wiki_release_contract.py`，确认 fixture 是否仍符合上游 release 结构。
 
 ## 模型读取顺序
 
@@ -59,6 +60,7 @@
 3. `../utils/wiki_sync.py`，确认下载、校验、安装。
 4. `../utils/wiki_data.py`，确认读取目录和索引结构。
 5. `../utils/wiki_render.py`，确认 renderer 与资源路径解析。
+6. `../../tests/TEST_CONTRACT_ARCHITECTURE.md`，确认离线契约测试覆盖范围。
 
 ## 边界说明
 

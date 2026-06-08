@@ -1,0 +1,8 @@
+{
+  "1-1": {
+    "entity": "stages",
+    "name": "1-1",
+    "detail_path": "stages/1-1.json",
+    "aliases": ["第一章第一关"]
+  }
+}

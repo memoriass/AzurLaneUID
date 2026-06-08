@@ -1,0 +1,11 @@
+{
+  "name": "企业",
+  "rarity": "SSR",
+  "nation": "白鹰",
+  "wiki_url": "https://wiki.biligame.com/blhx/企业",
+  "assets": [
+    {
+      "path": "assets/ships/enterprise_asset.txt"
+    }
+  ]
+}
