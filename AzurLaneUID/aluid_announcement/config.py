@@ -3,7 +3,14 @@
 """
 
 import json
+from copy import deepcopy
 from typing import Any, Dict, List
+
+from pydantic import JsonValue
+
+from gsuid_core.logger import logger
+from gsuid_core.utils.plugins_config.models import GSC, GsStrConfig, GsBoolConfig, GsListStrConfig
+from gsuid_core.utils.plugins_config.gs_config import StringConfig
 
 from ..utils.resource_path import ANNOUNCEMENT_CACHE_PATH, ANNOUNCEMENT_CONFIG_PATH
 
@@ -44,6 +51,15 @@ DEFAULT_CONFIG = {
 }
 
 
+def _value_at(config: dict[str, JsonValue], path: str) -> JsonValue:
+    value: JsonValue = config
+    for key in path.split("."):
+        if not isinstance(value, dict) or key not in value:
+            return None
+        value = value[key]
+    return value
+
+
 class AnnouncementConfig:
     """公告配置管理器"""
 
@@ -54,14 +70,13 @@ class AnnouncementConfig:
             try:
                 with open(CONFIG_FILE, "r", encoding="utf-8") as f:
                     config = json.load(f)
-                # 合并默认配置，确保所有字段都存在
-                return cls._merge_config(DEFAULT_CONFIG, config)
-            except Exception as e:
-                print(f"加载配置文件失败: {e}")
+                if isinstance(config, dict):
+                    return cls._merge_config(DEFAULT_CONFIG, config)
+                logger.warning("[AzUID] 旧公告配置必须是 JSON 对象，使用默认设置")
+            except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+                logger.warning(f"[AzUID] 无法读取旧公告配置：{type(exc).__name__}")
 
-        # 如果文件不存在或加载失败，使用默认配置
-        cls._save_config(DEFAULT_CONFIG)
-        return DEFAULT_CONFIG.copy()
+        return deepcopy(DEFAULT_CONFIG)
 
     @classmethod
     def _save_config(cls, config: Dict[str, Any]) -> None:
@@ -76,34 +91,40 @@ class AnnouncementConfig:
     @classmethod
     def _merge_config(cls, default: Dict[str, Any], user: Dict[str, Any]) -> Dict[str, Any]:
         """合并配置，确保所有默认字段都存在"""
-        result = default.copy()
+        result = deepcopy(default)
         for key, value in user.items():
-            if key in result and isinstance(result[key], dict) and isinstance(value, dict):
-                result[key] = cls._merge_config(result[key], value)
+            if key in result and isinstance(result[key], dict):
+                if isinstance(value, dict):
+                    result[key] = cls._merge_config(result[key], value)
             else:
                 result[key] = value
         return result
 
     @classmethod
-    def get_config(cls, key: str = None) -> Any:
+    def get_config(cls, key: str | None = None) -> Any:
         """获取配置"""
+        if key in ANNOUNCEMENT_FIELDS:
+            return deepcopy(announcement_settings[key].data)
         config = cls._load_config()
+        for path in ANNOUNCEMENT_FIELDS:
+            fields = path.split(".")
+            parent = config
+            for field in fields[:-1]:
+                parent = parent[field]
+            parent[fields[-1]] = deepcopy(announcement_settings[path].data)
         if key is None:
             return config
 
-        keys = key.split(".")
-        value = config
-        for k in keys:
-            if isinstance(value, dict) and k in value:
-                value = value[k]
-            else:
-                return None
-        return value
+        return _value_at(config, key)
 
     @classmethod
     def set_config(cls, key: str, value: Any) -> None:
         """设置配置"""
-        config = cls._load_config()
+        if key in ANNOUNCEMENT_FIELDS:
+            if not announcement_settings.set_config(key, value):
+                raise ValueError(f"公告设置值类型错误：{key}")
+            return
+        config = cls.get_config()
         keys = key.split(".")
 
         # 导航到目标位置
@@ -115,6 +136,11 @@ class AnnouncementConfig:
 
         # 设置值
         current[keys[-1]] = value
+        for path in ANNOUNCEMENT_FIELDS:
+            if path.startswith(key + "."):
+                setting = _value_at(config, path)
+                if setting is not None and not announcement_settings.set_config(path, setting):
+                    raise ValueError(f"公告设置值类型错误：{path}")
         cls._save_config(config)
 
     @classmethod
@@ -165,7 +191,52 @@ class AnnouncementConfig:
     @classmethod
     def reset_to_default(cls) -> None:
         """重置为默认配置"""
+        for path, field in ANNOUNCEMENT_FIELDS.items():
+            announcement_settings.set_config(path, deepcopy(field.data))
         cls._save_config(DEFAULT_CONFIG)
+
+
+ANNOUNCEMENT_FIELDS: dict[str, GSC] = {
+    "sources.wiki.enabled": GsBoolConfig("读取 Wiki 公告", "查询公告时读取碧蓝航线 Wiki。", True),
+    "sources.weibo.enabled": GsBoolConfig("读取微博公告", "查询公告时读取指定微博账号。", True),
+    "sources.bilibili.enabled": GsBoolConfig("读取 B 站公告", "查询公告时读取指定 B 站账号。", True),
+    "sources.wiki.url": GsStrConfig(
+        "Wiki 公告页", "填写新闻公告页的完整地址。", DEFAULT_CONFIG["sources"]["wiki"]["url"], regex=r"^https?://\S+$"
+    ),
+    "sources.weibo.uid": GsStrConfig(
+        "微博公告账号 UID", "填写微博账号的数字 UID。", DEFAULT_CONFIG["sources"]["weibo"]["uid"], regex=r"^[0-9]+$"
+    ),
+    "sources.bilibili.uid": GsStrConfig(
+        "B 站公告账号 UID", "填写 B 站账号的数字 UID。", DEFAULT_CONFIG["sources"]["bilibili"]["uid"], regex=r"^[0-9]+$"
+    ),
+    "filter.keywords": GsListStrConfig(
+        "公告保留词", "标题或正文命中任一词时保留。清空后保留所有候选公告。", DEFAULT_CONFIG["filter"]["keywords"]
+    ),
+    "filter.exclude_keywords": GsListStrConfig(
+        "公告排除词", "标题或正文命中任一词时排除。清空后关闭排除过滤。", DEFAULT_CONFIG["filter"]["exclude_keywords"]
+    ),
+}
+
+
+def _initial_fields() -> dict[str, GSC]:
+    fields = deepcopy(ANNOUNCEMENT_FIELDS)
+    if SETTINGS_PATH.exists() or not CONFIG_FILE.is_file():
+        return fields
+    legacy = AnnouncementConfig._load_config()
+    for path, field in fields.items():
+        value = _value_at(legacy, path)
+        if isinstance(field, GsListStrConfig) and isinstance(value, list) and all(isinstance(v, str) for v in value):
+            field.data = [v for v in value if isinstance(v, str)]
+        elif isinstance(field, GsBoolConfig) and isinstance(value, bool):
+            field.data = value
+        elif isinstance(field, GsStrConfig) and isinstance(value, str):
+            field.data = value
+    return fields
+
+
+SETTINGS_PATH = ANNOUNCEMENT_CONFIG_PATH.with_name("settings.json")
+SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+announcement_settings = StringConfig("AzurLaneUID 公告", SETTINGS_PATH, _initial_fields())
 
 
 # 数据源配置

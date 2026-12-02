@@ -7,9 +7,11 @@ import re
 import time
 from typing import Any, Dict, List
 
+from pydantic import JsonValue, TypeAdapter
+
 from gsuid_core.logger import logger
 
-from ..config import WEIBO_CONFIG
+from ..config import WEIBO_CONFIG, announcement_settings
 from .base_source import BaseAnnouncementSource
 
 
@@ -19,7 +21,7 @@ class WeiboSource(BaseAnnouncementSource):
     def __init__(self):
         super().__init__("weibo")
         self.api_base = WEIBO_CONFIG["api_base"]
-        self.user_id = WEIBO_CONFIG["user_id"]
+        self.user_id = announcement_settings["sources.weibo.uid"].data
 
     async def get_announcements(self) -> List[Dict[str, Any]]:
         """从微博获取公告列表"""
@@ -36,20 +38,29 @@ class WeiboSource(BaseAnnouncementSource):
             data = await self.fetch_json(api_url, params=params)
             if not data or data.get("ok") != 1:
                 logger.error("获取微博数据失败")
+                self.errors.append("微博接口未返回成功结果")
                 return []
 
             # 解析微博列表
             announcements = []
-            cards = data.get("data", {}).get("cards", [])
+            payload: JsonValue = TypeAdapter(JsonValue).validate_python(data["data"]) if "data" in data else None
+            if not isinstance(payload, dict) or "cards" not in payload or not isinstance(payload["cards"], list):
+                self.errors.append("微博响应缺少 cards 列表")
+                return []
+            cards = payload["cards"]
 
             for card in cards:
+                if not isinstance(card, dict):
+                    self.errors.append("微博卡片格式错误")
+                    continue
                 try:
                     # 跳过非微博卡片
                     if card.get("card_type") != 9:
                         continue
 
-                    mblog = card.get("mblog")
-                    if not mblog:
+                    mblog = card["mblog"] if "mblog" in card else None
+                    if not isinstance(mblog, dict):
+                        self.errors.append("微博正文格式错误")
                         continue
 
                     announcement = self._parse_weibo_post(mblog)
@@ -58,6 +69,7 @@ class WeiboSource(BaseAnnouncementSource):
 
                 except Exception as e:
                     logger.error(f"解析微博失败: {e}")
+                    self.errors.append("部分微博解析失败")
                     continue
 
             logger.info(f"从微博获取到 {len(announcements)} 条公告")
@@ -65,6 +77,7 @@ class WeiboSource(BaseAnnouncementSource):
 
         except Exception as e:
             logger.exception(f"获取微博公告失败: {e}")
+            self.errors.append("微博公告读取失败")
             return []
 
     def _parse_weibo_post(self, mblog: Dict[str, Any]) -> Dict[str, Any]:

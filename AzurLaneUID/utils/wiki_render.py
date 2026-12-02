@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import sys
+import base64
+import asyncio
+import mimetypes
 import importlib.util
 from types import ModuleType
 from typing import Any
@@ -15,29 +18,34 @@ from .resource_path import WIKI_DATA_PATH
 _renderer_module: ModuleType | None = None
 _renderer_path: Path | None = None
 _RENDER_WIDTH = {
-    "ships": 680,
+    "ships": 1200,
     "equipments": 1160,
     "augments": 920,
-    "stages": 680,
+    "stages": 980,
 }
 
 
 async def render_wiki_record_image(entity: str, name: str) -> bytes | None:
-    if not bool(al_config.get_config("UseWikiHtmlRender", True).data):
-        return None
-
     entity = _canonical_entity(entity)
     record = wiki_data.find_record(entity, name)
     if not record:
         return None
-    record = _record_with_local_asset_urls(record)
-
-    renderer = _load_renderer()
-    if renderer is None or not hasattr(renderer, "render_record_page"):
+    if not bool(al_config.get_config("UseWikiHtmlRender", True).data):
         return None
-
     try:
-        html = renderer.render_record_page(
+        if entity == "ships":
+            record = dict(record)
+            record["resolved_equipment_recommendations"] = await asyncio.to_thread(
+                wiki_data.ship_recommendations, record
+            )
+        record = await asyncio.to_thread(_record_with_local_asset_urls, record)
+
+        renderer = _load_renderer(entity)
+        if renderer is None or not hasattr(renderer, "render_record_page"):
+            return None
+
+        html = await asyncio.to_thread(
+            renderer.render_record_page,
             record,
             _canonical_entity(entity),
             template="ams_profile",
@@ -67,17 +75,21 @@ def clear_renderer_cache() -> None:
     _renderer_path = None
 
 
-def _load_renderer() -> ModuleType | None:
+def _load_renderer(entity: str = "ships") -> ModuleType | None:
     global _renderer_module, _renderer_path
 
-    path = _renderer_candidates()
+    path = _renderer_candidates(entity)
     if path is None:
         return None
     if _renderer_module is not None and _renderer_path == path:
         return _renderer_module
 
+    # 发布包的 rendering 子包需要独立的包上下文。
     module_name = "azurlaneuid_wiki_preview_renderer"
-    spec = importlib.util.spec_from_file_location(module_name, path)
+    for key in tuple(sys.modules):
+        if key.startswith(module_name + "."):
+            del sys.modules[key]
+    spec = importlib.util.spec_from_file_location(module_name, path, submodule_search_locations=[str(path.parent)])
     if spec is None or spec.loader is None:
         return None
     module = importlib.util.module_from_spec(spec)
@@ -92,7 +104,7 @@ def _load_renderer() -> ModuleType | None:
     return module
 
 
-def _renderer_candidates() -> Path | None:
+def _renderer_candidates(entity: str = "ships") -> Path | None:
     candidates = []
     data_dir = wiki_data.loaded_dir
     if data_dir is not None:
@@ -101,13 +113,16 @@ def _renderer_candidates() -> Path | None:
         [
             WIKI_DATA_PATH / "renderer" / "preview_renderer.py",
             Path(__file__).parents[1] / "aluid_resource" / "ams_profile" / "preview_renderer.py",
+        ]
+    )
+    if entity == "ships":
+        candidates.append(
             Path(__file__).parents[1]
             / "aluid_resource"
             / "template_staging"
             / "ams_profile"
-            / "preview_renderer_snapshot.py",
-        ]
-    )
+            / "preview_renderer_snapshot.py"
+        )
     for path in candidates:
         if path.is_file():
             return path
@@ -135,8 +150,14 @@ def _resolve_asset_url(raw_path: str) -> str:
 
     for path in candidates:
         if path.is_file():
-            return path.resolve().as_uri()
-    return value
+            payload = path.read_bytes()
+            mime_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+            # 正式目录沿用旧 JPG 文件名时，透明立绘内容仍可能是 PNG。
+            if payload.startswith(b"\x89PNG\r\n\x1a\n"):
+                mime_type = "image/png"
+            encoded = base64.b64encode(payload).decode("ascii")
+            return f"data:{mime_type};base64,{encoded}"
+    return ""
 
 
 def _record_with_local_asset_urls(record: dict[str, Any]) -> dict[str, Any]:
@@ -154,7 +175,7 @@ def _record_with_local_asset_urls(record: dict[str, Any]) -> dict[str, Any]:
         item = dict(asset)
         path = str(item.get("path") or "").strip()
         local_url = _resolve_asset_url(path)
-        if local_url.startswith("file:"):
+        if local_url.startswith("data:"):
             item["image_url"] = local_url
             changed = True
         local_assets.append(item)

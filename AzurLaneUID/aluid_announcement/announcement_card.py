@@ -4,16 +4,25 @@
 """
 
 import asyncio
-from typing import Any, Dict, List, Union
+from typing import Any, Dict, Union
 from pathlib import Path
 from datetime import datetime
+from dataclasses import dataclass
 
 from PIL import Image, ImageDraw, ImageFont
+from pydantic import JsonValue, TypeAdapter
 
 from gsuid_core.logger import logger
 from gsuid_core.utils.image.convert import convert_img
 
 from .sources import WikiSource, WeiboSource, BilibiliSource
+from .sources.base_source import BaseAnnouncementSource
+
+
+@dataclass
+class AnnouncementBatch:
+    announcements: list[dict[str, JsonValue]]
+    warnings: list[str]
 
 
 # 字体配置
@@ -114,22 +123,28 @@ async def create_announcement_list() -> bytes:
     """创建公告列表卡片"""
     try:
         # 获取所有公告
-        all_announcements = await get_all_announcements()
+        batch = await get_all_announcements()
+        all_announcements = batch.announcements
 
         if not all_announcements:
             return await create_empty_announcement_card()
 
         # 按时间排序，取最新的20条
-        sorted_announcements = sorted(all_announcements, key=lambda x: x.get("publish_time", 0), reverse=True)[:20]
+        timestamp = TypeAdapter(int)
+        sorted_announcements = sorted(
+            all_announcements,
+            key=lambda item: timestamp.validate_python(item["publish_time"]) if "publish_time" in item else 0,
+            reverse=True,
+        )[:20]
 
         # 创建卡片
         card_width = 800
         header_height = 80
         item_height = 120
-        footer_height = 40
+        footer_height = 70 if batch.warnings else 40
         padding = 20
 
-        total_height = header_height + len(sorted_announcements) * item_height + footer_height + padding * 2
+        total_height = header_height + 10 + len(sorted_announcements) * (item_height + 5) + footer_height + padding * 2
 
         # 创建背景
         img = Image.new("RGB", (card_width, total_height), COLORS["background"])
@@ -165,6 +180,14 @@ async def create_announcement_list() -> bytes:
             fill=COLORS["text_secondary"],
             font=TIME_FONT,
         )
+        if batch.warnings:
+            failed = "、".join(warning.split("：", 1)[0] for warning in batch.warnings)
+            draw.text(
+                (padding + 10, y_offset + 35),
+                f"部分来源读取失败：{failed}，列表不完整",
+                fill=COLORS["danger"],
+                font=TIME_FONT,
+            )
 
         return await convert_img(img)
 
@@ -177,7 +200,8 @@ async def create_announcement_detail(announcement_id: str) -> Union[bytes, str]:
     """创建公告详情卡片"""
     try:
         # 获取所有公告
-        all_announcements = await get_all_announcements()
+        batch = await get_all_announcements()
+        all_announcements = batch.announcements
 
         # 查找指定公告
         target_announcement = None
@@ -187,6 +211,8 @@ async def create_announcement_detail(announcement_id: str) -> Union[bytes, str]:
                 break
 
         if not target_announcement:
+            if batch.warnings:
+                return "部分公告源读取失败，无法确认该 ID 是否存在，请稍后重试。"
             return "❌ 未找到指定的公告"
 
         # 创建详情卡片
@@ -368,31 +394,37 @@ async def create_error_card(error_msg: str) -> bytes:
     return await convert_img(img)
 
 
-async def get_all_announcements() -> List[Dict[str, Any]]:
+async def get_all_announcements() -> AnnouncementBatch:
     """获取所有数据源的公告"""
-    all_announcements = []
+    all_announcements: list[dict[str, JsonValue]] = []
 
     # 创建数据源实例
     sources = [WikiSource(), WeiboSource(), BilibiliSource()]
 
     # 并发获取所有数据源的公告
-    tasks = []
-    for source in sources:
-        if source.is_enabled():
+    active = [source for source in sources if source.is_enabled()]
 
-            async def get_source_announcements(src):
-                async with src:
-                    return await src.get_announcements()
+    async def get_source_announcements(src: BaseAnnouncementSource) -> list[dict[str, JsonValue]]:
+        async with src:
+            return TypeAdapter(list[dict[str, JsonValue]]).validate_python(await src.get_announcements())
 
-            tasks.append(get_source_announcements(source))
+    tasks = [get_source_announcements(source) for source in active]
 
     if tasks:
         results = await asyncio.gather(*tasks, return_exceptions=True)
 
-        for result in results:
+        for source, result in zip(active, results):
             if isinstance(result, list):
                 all_announcements.extend(result)
             elif isinstance(result, Exception):
                 logger.error(f"获取公告失败: {result}")
+                source.errors.append("公告来源读取失败")
 
-    return all_announcements
+    warnings = [
+        f"{source.source_name}：{'；'.join(dict.fromkeys(source.errors))}" for source in active if source.errors
+    ]
+    if not active:
+        raise RuntimeError("未启用任何公告源")
+    if not all_announcements and warnings:
+        raise RuntimeError("公告来源读取失败，不能判断是否有新公告")
+    return AnnouncementBatch(all_announcements, warnings)

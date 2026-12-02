@@ -1,6 +1,6 @@
 [project]
 name = "AzurLaneUID"
-version = "0.1.0"
+version = "0.1.1"
 description = "碧蓝航线UID插件，提供舰船、装备查询等功能"
 readme = "PROJECT_USAGE_GUIDE.md"
 requires-python = ">=3.10, <4.0"
@@ -11,6 +11,8 @@ dependencies = [
     "httpx>=0.24.0",
     "msgspec>=0.18.0",
     "Pillow>=9.0.0",
+    "pydantic>=2.0",
+    "typing-extensions>=4.1",
     "pyrenderhtml>=0.0.5",
 ]
 

@@ -20,11 +20,12 @@ class BaseAnnouncementSource(ABC):
 
     def __init__(self, source_name: str):
         self.source_name = source_name
-        self.config = AnnouncementConfig.get_source_config(source_name)
         self.session: Optional[aiohttp.ClientSession] = None
+        self.errors: list[str] = []
 
     async def __aenter__(self):
         """异步上下文管理器入口"""
+        self.errors.clear()
         self.session = aiohttp.ClientSession(
             timeout=aiohttp.ClientTimeout(total=30),
             headers={
@@ -165,9 +166,11 @@ class BaseAnnouncementSource(ABC):
                     return await response.text()
                 else:
                     logger.warning(f"HTTP {response.status} for {url}")
+                    self.errors.append(f"HTTP {response.status}")
                     return None
         except Exception as e:
             logger.error(f"获取URL失败 {url}: {e}")
+            self.errors.append("网络请求失败")
             return None
 
     async def fetch_json(self, url: str, **kwargs) -> Optional[Dict[str, Any]]:
@@ -181,7 +184,9 @@ class BaseAnnouncementSource(ABC):
                     return await response.json()
                 else:
                     logger.warning(f"HTTP {response.status} for {url}")
+                    self.errors.append(f"HTTP {response.status}")
                     return None
         except Exception as e:
             logger.error(f"获取JSON失败 {url}: {e}")
+            self.errors.append("网络请求或 JSON 解析失败")
             return None

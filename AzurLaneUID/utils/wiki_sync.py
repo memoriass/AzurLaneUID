@@ -4,10 +4,10 @@ import os
 import json
 import shutil
 import asyncio
-import hashlib
-import zipfile
-from typing import Any
+import tempfile
+from typing import TypedDict
 from pathlib import Path
+from dataclasses import dataclass
 from urllib.parse import urljoin
 
 import httpx
@@ -17,28 +17,90 @@ from gsuid_core.logger import logger
 from .al_config import al_config
 from .wiki_data import wiki_data
 from .resource_path import WIKI_DATA_PATH
+from .wiki_file_transfer import (
+    FileEntry,
+    DownloadPlan,
+    WikiSyncError,
+    stage_files,
+    verify_local_files,
+    plan_file_downloads,
+    preserve_unmanaged_files,
+)
+from .wiki_release_contract import (
+    REQUIRED_FILES,
+    SUPPORTED_DATA_SCHEMA,
+    JSONObject,
+    _same_release,
+    _schema_major,
+    _release_version,
+    _file_manifest_url,
+    _validate_file_manifest,
+    _validate_release_manifest,
+    _normalize_release_manifest,
+)
+from .wiki_recommendation_shards import (
+    SHARDS_INDEX,
+    SHARDS_PREFIX,
+    SHARDS_TARGETS,
+    SHARDS_ENTRYPOINT,
+    RECOMMENDATIONS_FILE,
+    read_recommendation_shards,
+)
 
-REQUIRED_FILES = ("manifest.json", "ships.json", "equipments.json", "augments.json", "stages.json", "aliases.json")
 ENV_BASE_URL = "AZURLANEUID_WIKI_DATA_BASE_URL"
-SUPPORTED_DATA_SCHEMA = {1, 2}
-SUPPORTED_PACKAGE_SCHEMA = {1, 2}
 _sync_lock = asyncio.Lock()
 
 
-class WikiSyncError(RuntimeError):
-    """Wiki data package sync failed in a known, user-facing way."""
+class SyncResult(TypedDict, total=False):
+    ok: bool
+    message: str
+    updated: bool
+    release: JSONObject
+    transport: str
+    files: int
+    reused: int
+    downloaded: int
+    preview: DownloadPlan
 
 
-async def sync_wiki_data_package(*, base_url: str = "", force: bool = False) -> dict[str, Any]:
+@dataclass
+class _InstalledPackage:
+    backup_root: Path
+    had_previous: bool
+
+    def commit(self) -> None:
+        shutil.rmtree(self.backup_root)
+
+    def rollback(self) -> None:
+        if WIKI_DATA_PATH.exists():
+            shutil.rmtree(WIKI_DATA_PATH)
+        if self.had_previous:
+            os.replace(self.backup_root / "wiki_data", WIKI_DATA_PATH)
+        self.backup_root.rmdir()
+
+
+async def sync_wiki_data_package(*, base_url: str = "", force: bool = False, dry_run: bool = False) -> SyncResult:
     async with _sync_lock:
         try:
-            return await _sync_wiki_data_package(base_url=base_url, force=force)
-        except (httpx.HTTPError, OSError, ValueError, zipfile.BadZipFile, WikiSyncError) as exc:
+            return await _sync_wiki_data_package(base_url=base_url, force=force, dry_run=dry_run)
+        except httpx.HTTPStatusError as exc:
+            message = f"Wiki 数据包同步失败：服务器返回 HTTP {exc.response.status_code}"
+            logger.warning(f"[AzUID] {message}")
+            return {"ok": False, "message": message}
+        except httpx.RequestError as exc:
+            message = f"Wiki 数据包同步失败：网络请求失败（{type(exc).__name__}）"
+            logger.warning(f"[AzUID] {message}")
+            return {"ok": False, "message": message}
+        except httpx.InvalidURL:
+            message = "Wiki 数据包同步失败：云端地址无效"
+            logger.warning(f"[AzUID] {message}")
+            return {"ok": False, "message": message}
+        except Exception as exc:
             logger.warning(f"[AzUID] Wiki 数据包同步失败: {exc}")
             return {"ok": False, "message": f"Wiki 数据包同步失败：{exc}"}
 
 
-async def _sync_wiki_data_package(*, base_url: str = "", force: bool = False) -> dict[str, Any]:
+async def _sync_wiki_data_package(*, base_url: str = "", force: bool = False, dry_run: bool = False) -> SyncResult:
     urls = _resolve_release_urls(base_url)
     if urls is None:
         return {
@@ -46,41 +108,88 @@ async def _sync_wiki_data_package(*, base_url: str = "", force: bool = False) ->
             "message": "未配置 Wiki 数据包云端地址，请设置 WikiDataBaseUrl 或传入 URL。",
         }
 
-    manifest = await _fetch_json(urls["manifest"])
-    release = _normalize_release_manifest(manifest)
-    _validate_release_manifest(release)
-    local_release = _read_json(WIKI_DATA_PATH / "release.json", {})
-
-    if not force and _same_release(local_release, release):
-        wiki_data.reload(force=True)
-        return {
-            "ok": True,
-            "updated": False,
-            "message": f"Wiki 数据包已是最新版本：{_release_version(release) or '-'}",
-            "release": release,
-        }
-
-    zip_url = _resolve_zip_url(release, urls)
-    package_bytes = await _fetch_bytes(zip_url)
-    actual_sha = hashlib.sha256(package_bytes).hexdigest()
-    expected_sha = _release_hash(release)
-    if expected_sha and actual_sha != expected_sha:
-        raise WikiSyncError(f"数据包 sha256 校验失败：expected={expected_sha}, actual={actual_sha}")
-
-    _install_package(package_bytes, release)
-
     from .wiki_render import clear_renderer_cache
 
-    clear_renderer_cache()
-    wiki_data.reload(force=True)
+    install: _InstalledPackage | None = None
+    try:
+        async with httpx.AsyncClient(timeout=120.0, follow_redirects=True) as client:
+            release = _normalize_release_manifest(await _fetch_json(client, urls["manifest"]))
+            _validate_release_manifest(release)
+            version = _release_version(release)
+            manifest_url = _file_manifest_url(release, urls["manifest"], version)
+            listing = await _fetch_json(client, manifest_url)
+            files, template = _validate_file_manifest(listing, release, manifest_url)
+            release.pop("recommendation_profile", None)
+            entrypoints = release.get("entrypoints")
+            if isinstance(entrypoints, dict) and SHARDS_ENTRYPOINT in entrypoints:
+                names = {entry["name"] for entry in files}
+                required = {SHARDS_INDEX, SHARDS_TARGETS, RECOMMENDATIONS_FILE}
+                if entrypoints[SHARDS_ENTRYPOINT] != SHARDS_INDEX or not required <= names:
+                    raise WikiSyncError("配装分片入口与发布清单不一致")
+                files = [entry for entry in files if entry["name"] != RECOMMENDATIONS_FILE]
+                release["recommendation_profile"] = "sharded-v1"
+            if dry_run:
+                plan = await asyncio.to_thread(plan_file_downloads, WIKI_DATA_PATH, files, force=force)
+                return {
+                    "ok": True,
+                    "updated": False,
+                    "message": "已检查远端清单和本地文件；未下载资源、未修改数据。",
+                    "release": release,
+                    "preview": plan,
+                }
+            local_release = _read_json(WIKI_DATA_PATH / "release.json")
+
+            if (
+                not force
+                and _same_release(local_release, release)
+                and local_release.get("recommendation_profile") == release.get("recommendation_profile")
+            ):
+                valid = await asyncio.to_thread(verify_local_files, WIKI_DATA_PATH, files)
+                if valid:
+                    await asyncio.to_thread(_validate_package, WIKI_DATA_PATH)
+                    clear_renderer_cache()
+                    if not wiki_data.reload(force=True):
+                        raise WikiSyncError("本地 Wiki 数据重载失败")
+                    return {
+                        "ok": True,
+                        "updated": False,
+                        "message": f"Wiki 数据包已是最新版本：{version}",
+                        "release": release,
+                    }
+
+            install, counts = await _install_incremental_package(
+                client, release, local_release, files, manifest_url, template, force=force
+            )
+
+        clear_renderer_cache()
+        if not wiki_data.reload(force=True):
+            raise WikiSyncError("新 Wiki 数据重载失败")
+    except BaseException:
+        if install is not None:
+            try:
+                install.rollback()
+            except OSError as rollback_exc:
+                raise WikiSyncError(f"数据回滚失败，备份保留在 {install.backup_root}：{rollback_exc}") from rollback_exc
+            try:
+                clear_renderer_cache()
+                if not wiki_data.reload(force=True):
+                    logger.error("[AzUID] Wiki 数据包回滚后重载失败")
+            except Exception as rollback_exc:
+                logger.error(f"[AzUID] Wiki 数据包回滚后重载失败: {rollback_exc}")
+        raise
+    try:
+        install.commit()
+    except OSError as exc:
+        logger.warning(f"[AzUID] Wiki 数据已更新，备份保留在 {install.backup_root}：{exc}")
     return {
         "ok": True,
         "updated": True,
-        "message": f"Wiki 数据包已更新：{_release_version(release) or '-'}",
+        "message": f"Wiki 数据已按文件同步：{version}",
         "release": release,
-        "bytes": len(package_bytes),
-        "sha256": actual_sha,
-        "zip_url": zip_url,
+        "transport": "files",
+        "files": counts["files"],
+        "downloaded": counts["downloaded"],
+        "reused": counts["reused"],
     }
 
 
@@ -91,7 +200,20 @@ def configured_base_url() -> str:
     return str(al_config.get_config("WikiDataBaseUrl", "").data or "").strip()
 
 
-def format_sync_result(result: dict[str, Any]) -> str:
+def format_sync_result(result: SyncResult) -> str:
+    if "preview" in result:
+        plan = result["preview"]
+        release = result["release"] if "release" in result else {}
+        return "\n".join(
+            [
+                "📦 AzurLaneUID Wiki 下载预览",
+                f"版本：{_release_version(release)}",
+                f"待下载：{plan['downloaded']} 个文件 / {plan['download_bytes'] / 1024 / 1024:.2f} MiB",
+                f"可复用：{plan['reused']} 个文件 / {plan['reused_bytes'] / 1024 / 1024:.2f} MiB",
+                result["message"] if "message" in result else "",
+                "正式同步时会重新校验；预览只估算传输量，不验证未下载文件的内容或安装条件。",
+            ]
+        )
     if not result.get("ok"):
         return str(result.get("message") or "Wiki 数据包同步失败")
     release = result.get("release")
@@ -104,7 +226,7 @@ def format_sync_result(result: dict[str, Any]) -> str:
         f"生成时间：{release.get('generated_at') or '-'}",
     ]
     if result.get("updated"):
-        lines.append(f"大小：{int(result.get('bytes') or 0) // 1024} KB")
+        lines.append(f"同步文件：下载 {int(result.get('downloaded') or 0)} / 复用 {int(result.get('reused') or 0)}")
     counts = release.get("counts")
     if isinstance(counts, dict) and counts:
         lines.append("数据量：" + " / ".join(f"{key}={value}" for key, value in counts.items()))
@@ -116,150 +238,119 @@ def _resolve_release_urls(base_url: str) -> dict[str, str] | None:
     if not base:
         return None
     if base.endswith("/manifest.json"):
-        return {"manifest": base, "zip": base[: -len("manifest.json")] + "wiki_data.zip"}
+        return {"manifest": base}
     if base.endswith("/wiki_data.zip"):
-        return {"manifest": base[: -len("wiki_data.zip")] + "manifest.json", "zip": base}
+        return {"manifest": base[: -len("wiki_data.zip")] + "manifest.json"}
     base = base.rstrip("/") + "/"
-    return {"manifest": urljoin(base, "manifest.json"), "zip": urljoin(base, "wiki_data.zip")}
+    return {"manifest": urljoin(base, "manifest.json")}
 
 
-async def _fetch_json(url: str) -> dict[str, Any]:
-    async with httpx.AsyncClient(timeout=30.0, follow_redirects=True) as client:
-        response = await client.get(url)
-        response.raise_for_status()
-        data = response.json()
-    return data if isinstance(data, dict) else {}
+async def _fetch_json(client: httpx.AsyncClient, url: str) -> JSONObject:
+    response = await client.get(url)
+    response.raise_for_status()
+    data = response.json()
+    if not isinstance(data, dict):
+        raise WikiSyncError("远端清单必须是 JSON object")
+    return data
 
 
-async def _fetch_bytes(url: str) -> bytes:
-    async with httpx.AsyncClient(timeout=120.0, follow_redirects=True) as client:
-        response = await client.get(url)
-        response.raise_for_status()
-        return response.content
+async def _install_incremental_package(
+    client: httpx.AsyncClient,
+    release: JSONObject,
+    local_release: JSONObject,
+    files: list[FileEntry],
+    manifest_url: str,
+    template: str,
+    *,
+    force: bool,
+) -> tuple[_InstalledPackage, dict[str, int]]:
+    parent = WIKI_DATA_PATH.parent
+    parent.mkdir(parents=True, exist_ok=True)
+    workspace = Path(tempfile.mkdtemp(prefix=".wiki_data_files_", dir=parent))
+    staging = workspace / "wiki_data"
+    staging.mkdir()
+    old_names: set[str] = set()
+    old_files = local_release["files"] if "files" in local_release else []
+    if isinstance(old_files, list):
+        for item in old_files:
+            if isinstance(item, dict) and "name" in item and isinstance(item["name"], str):
+                old_names.add(item["name"])
+    try:
+        preserve = asyncio.create_task(
+            asyncio.to_thread(preserve_unmanaged_files, WIKI_DATA_PATH, staging, old_names, files)
+        )
+        try:
+            await asyncio.shield(preserve)
+        except asyncio.CancelledError:
+            await preserve
+            raise
+        downloaded, reused = await stage_files(
+            client, WIKI_DATA_PATH, staging, files, manifest_url, template, force=force
+        )
+        finish = asyncio.create_task(asyncio.to_thread(_finish_staging, staging, release, files))
+        try:
+            await asyncio.shield(finish)
+        except asyncio.CancelledError:
+            await finish
+            raise
+        return _replace_package_dir(staging), {"files": len(files), "reused": reused, "downloaded": downloaded}
+    finally:
+        shutil.rmtree(workspace, ignore_errors=True)
 
 
-def _normalize_release_manifest(data: dict[str, Any]) -> dict[str, Any]:
-    release = data.get("release") if isinstance(data.get("release"), dict) else data
-    return dict(release)
-
-
-def _same_release(local_release: dict[str, Any], remote_release: dict[str, Any]) -> bool:
-    if not local_release or not remote_release:
-        return False
-    local_hash = _release_hash(local_release)
-    remote_hash = _release_hash(remote_release)
-    if local_hash and remote_hash:
-        return local_hash == remote_hash
-    return _release_version(local_release) == _release_version(remote_release)
-
-
-def _release_hash(release: dict[str, Any]) -> str:
-    return str(release.get("zip_sha256") or release.get("sha256") or "").strip()
-
-
-def _release_version(release: dict[str, Any]) -> str:
-    return str(release.get("version") or release.get("data_version") or "").strip()
-
-
-def _validate_release_manifest(release: dict[str, Any]) -> None:
-    package_schema = _schema_major(release.get("package_schema_version"))
-    if package_schema is not None and package_schema not in SUPPORTED_PACKAGE_SCHEMA:
-        raise WikiSyncError(f"不支持的数据包发布结构版本：{package_schema}")
-    if not _release_version(release):
-        raise WikiSyncError("release manifest 缺少 version/data_version")
-
-
-def _resolve_zip_url(release: dict[str, Any], urls: dict[str, str]) -> str:
-    for key in ("download_url", "zip_url", "wiki_data_url"):
-        value = release.get(key)
-        if isinstance(value, str) and value.strip():
-            return urljoin(urls["manifest"], value.strip())
-    zip_name = release.get("zip_name")
-    if isinstance(zip_name, str) and zip_name.strip():
-        return urljoin(urls["manifest"], zip_name.strip())
-    return urls["zip"]
-
-
-def _safe_extract_zip(zip_path: Path, target_dir: Path) -> None:
-    target_root = target_dir.resolve()
-    with zipfile.ZipFile(zip_path) as archive:
-        for member in archive.infolist():
-            destination = (target_root / member.filename).resolve()
-            if not (destination == target_root or target_root in destination.parents):
-                raise ValueError(f"数据包包含非法路径：{member.filename}")
-        archive.extractall(target_root)
+def _finish_staging(staging: Path, release: JSONObject, files: list[FileEntry]) -> None:
+    _validate_package(staging)
+    if release.get("recommendation_profile") == "sharded-v1":
+        shard_paths = {entry["name"] for entry in files if entry["name"].startswith(SHARDS_PREFIX)}
+        read_recommendation_shards(staging, shard_paths)
+    stored_release = dict(release)
+    stored_release["files"] = [
+        {"name": entry["name"], "size": entry["size"], "sha256": entry["sha256"]} for entry in files
+    ]
+    (staging / "release.json").write_text(json.dumps(stored_release, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def _validate_package(package_dir: Path) -> None:
-    missing = [filename for filename in REQUIRED_FILES if not (package_dir / filename).is_file()]
-    if missing:
-        raise WikiSyncError(f"数据包缺少必要文件：{', '.join(missing)}")
-
-    manifest_path = package_dir / "manifest.json"
-    try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise WikiSyncError(f"数据包 manifest.json 无法读取：{exc}") from exc
-    if not isinstance(manifest, dict):
-        raise WikiSyncError("数据包 manifest.json 必须是 JSON object")
-
-    schema_version = _schema_major(manifest.get("schema_version"))
-    if schema_version is not None and schema_version not in SUPPORTED_DATA_SCHEMA:
-        raise WikiSyncError(f"不支持的数据 schema_version：{schema_version}")
-
-
-def _install_package(package_bytes: bytes, release: dict[str, Any]) -> None:
-    package_parent = WIKI_DATA_PATH.parent
-    package_parent.mkdir(parents=True, exist_ok=True)
-    tmp_dir = package_parent / f".wiki_data_tmp_{os.getpid()}"
-    backup_dir = package_parent / ".wiki_data_backup"
-    if tmp_dir.exists():
-        shutil.rmtree(tmp_dir)
-    tmp_dir.mkdir(parents=True, exist_ok=True)
-
-    try:
-        zip_path = tmp_dir / "wiki_data.zip"
-        zip_path.write_bytes(package_bytes)
-        extract_dir = tmp_dir / "extract"
-        extract_dir.mkdir(parents=True, exist_ok=True)
-        _safe_extract_zip(zip_path, extract_dir)
-        _validate_package(extract_dir)
-        (extract_dir / "release.json").write_text(
-            json.dumps(release, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-
-        if backup_dir.exists():
-            shutil.rmtree(backup_dir)
-        if WIKI_DATA_PATH.exists():
-            shutil.move(str(WIKI_DATA_PATH), str(backup_dir))
+    for filename in REQUIRED_FILES:
+        path = package_dir / filename
+        if not path.is_file():
+            raise WikiSyncError(f"数据包缺少必要文件：{filename}")
         try:
-            shutil.move(str(extract_dir), str(WIKI_DATA_PATH))
-        except OSError:
-            if backup_dir.exists() and not WIKI_DATA_PATH.exists():
-                shutil.move(str(backup_dir), str(WIKI_DATA_PATH))
-            raise
-    finally:
-        shutil.rmtree(tmp_dir, ignore_errors=True)
-        shutil.rmtree(backup_dir, ignore_errors=True)
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise WikiSyncError(f"数据包 {filename} 无法读取：{exc}") from exc
+        if not isinstance(data, dict):
+            raise WikiSyncError(f"数据包 {filename} 必须是 JSON object")
+        if filename == "manifest.json" and "schema_version" in data:
+            if _schema_major(data["schema_version"]) not in SUPPORTED_DATA_SCHEMA:
+                raise WikiSyncError(f"不支持的数据 schema_version：{data['schema_version']}")
 
 
-def _read_json(path: Path, default: Any) -> Any:
-    if not path.is_file():
-        return default
+def _replace_package_dir(source_dir: Path) -> _InstalledPackage:
+    backup_root = Path(tempfile.mkdtemp(prefix=".wiki_data_backup_", dir=WIKI_DATA_PATH.parent))
+    backup = backup_root / "wiki_data"
+    had_previous = WIKI_DATA_PATH.exists()
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return default
+        if had_previous:
+            os.replace(WIKI_DATA_PATH, backup)
+        os.replace(source_dir, WIKI_DATA_PATH)
+    except BaseException:
+        if backup.exists() and not WIKI_DATA_PATH.exists():
+            try:
+                os.replace(backup, WIKI_DATA_PATH)
+            except OSError as exc:
+                raise WikiSyncError(f"切换数据后恢复失败，备份保留在 {backup_root}：{exc}") from exc
+        if not backup.exists():
+            backup_root.rmdir()
+        raise
+    return _InstalledPackage(backup_root, had_previous)
 
 
-def _schema_major(value: Any) -> int | None:
-    if isinstance(value, int):
-        return value
-    if isinstance(value, float):
-        return int(value)
-    if isinstance(value, str):
-        first = value.strip().split(".", 1)[0]
-        if first.isdigit():
-            return int(first)
-    return None
+def _read_json(path: Path) -> JSONObject:
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}

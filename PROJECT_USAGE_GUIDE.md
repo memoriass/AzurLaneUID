@@ -22,22 +22,29 @@ AzurLaneUID 是运行在 `gsuid_core` 下的碧蓝航线插件。插件目录本
 
 ## 常用命令入口
 
-- `al帮助`：显示插件帮助图。
+- `al帮助`、`al幫助`：显示插件帮助图。每张卡片下方都有可直接输入的指令。
 - `al舰船 <名称>`：查询舰船信息。
 - `al装备 <名称>`：查询装备信息。
 - `al兵装 <名称>`：查询特殊兵装信息。
-- `al地图 <关卡>` 或 `al关卡 <关卡>`：查询关卡信息。
+- `al地图 <关卡>` 或 `al关卡 <关卡>`：查询主线普通／困难关卡，例如 `1-1`、`1-1Hard`。
 - `al数据状态`、`alwiki状态`：查看本地 Wiki 数据包状态。
-- `al同步数据 <URL>`：从捕捉器云端同步 `manifest.json` 和 `wiki_data.zip`。
-- `al同步数据 <URL> force`：强制重新安装数据包。
+- `al同步数据 <URL>`：从 ALData 的逐文件清单同步数据。未变化的文件会复用。
+- `al同步数据 <URL> force`：重新下载清单中的全部文件。
+- `al检查更新`（也支持 `al檢查更新`、`al下载预览`）：只请求发布清单，检查本地 SHA-256，显示待下载和可复用的文件数与容量。不下载资源，不修改本地数据。预览只估算传输量；正式同步仍会校验内容和安装条件。
+- `al补充资源`、`al下载全部资源`：从已配置的 ALData 地址同步资源。
+- `al强制下载全部资源`：重新下载清单中的全部资源。同步命令默认仅限主人和超级管理员。
 
 ## 关键配置
 
-插件配置由 `AzurLaneUID/utils/al_config.py` 声明，运行时写入 `data/AzurLaneUID/config.json`。
+管理员在 GsCore 网页控制台打开「插件配置」，选择 AzurLaneUID。点击配置组旁的下拉按钮切换到「AzurLaneUID 公告」。聊天中发送 `al设置` 可查看入口。
 
-- `WikiDataBaseUrl`：捕捉器云端 release 地址。可以填 `/api/releases/latest`、完整 `manifest.json`，也可以直接填 `wiki_data.zip`。
+- `WikiDataBaseUrl`：新安装默认使用 `https://aluid.reishi.site/`。已有安装保留原值，包括空值。也可填写版本地址或完整的 `manifest.json` 地址。
 - `AutoSyncWikiData`：启动时是否自动同步 Wiki 数据包。
+- `WikiDataSyncTime`：每天同步资源的北京时间，格式为 `HH:MM`；留空关闭。插件在设定时间后一小时内随机同步，重启后生效。
 - `UseWikiHtmlRender`：查询舰船、装备、兵装、关卡时是否优先使用云端数据包中的共享 HTML renderer。
+- `RankingCacheHours`：井号榜图片的有效期，默认 24 小时。保存后，下次查询使用新时长。更新失败时，插件仍可发送旧缓存。
+
+「AzurLaneUID 公告」组包含 Wiki、微博和 B 站的开关，以及 Wiki 公告页、两个账号 UID、公告保留词和排除词。保存后，下次公告查询使用新值。首次加载这组设置时，插件会读入旧公告文件中的对应值，保留已关闭的来源和空词表。
 
 开发调试时还可以用环境变量：
 

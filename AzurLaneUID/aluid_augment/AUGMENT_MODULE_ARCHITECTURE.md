@@ -14,8 +14,8 @@
 ## 文件职责
 
 - `__init__.py`：注册兵装查询命令。
-- `get_augment.py`：查询编排层。负责别名转换、共享渲染、本地分片读取、兵装匹配和字段整理。
-- `draw_augment_info.py`：本地兵装卡片绘制。
+- `get_augment.py`：查询编排层。负责别名转换、共享渲染、本地分片读取、兵装匹配和图标路径查询。
+- `draw_augment_info.py`：本地兵装卡片绘制。优先读取传入的图标，再读取原有本地图标目录。
 - `data/`：内置兵装兜底数据目录。
 - `data/special_augments/`：从旧大 JSON 拆出的特殊兵装分片。
 - `AUGMENT_MODULE_ARCHITECTURE.md`：本文件。
@@ -28,7 +28,8 @@
 4. 渲染失败时，`load_local_augment_data()` 通过 `utils/json_loader.load_json_list()` 读取 `data/special_augments/` 分片。
 5. `find_augment_by_name()` 做本地包含匹配。
 6. `parse_local_augment_data()` 提取属性、兵装效果、技能强化。
-7. `draw_augment_info()` 绘制本地兜底图。
+7. `get_augment_img()` 从当前 Wiki 快照查找同名兵装图标；名称不一致时不采用模糊匹配结果。
+8. `draw_augment_info()` 使用图标路径绘制本地兜底图；图标读取失败时沿用本地目录。
 
 ## 关联模块
 

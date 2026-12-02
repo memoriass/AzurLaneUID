@@ -10,6 +10,10 @@
 
 ## 顶层文件职责
 
+`aluid_catalog/` 和 `aluid_query/` 注册手册里的图鉴列表、资料、别名与配装命令。它们通过 `utils/wiki_query.py` 读取本地数据包，共用名称消歧和分页规则。装备和兵装图片入口也使用该模块确认条目，再交给 `utils/wiki_render.py` 渲染。
+
+主设置由 `utils/al_config.py` 注册，公告设置由 `aluid_announcement/config.py` 注册。`al设置` 显示 WebConsole 的配置入口。
+
 - `__init__.py`：注册 `Plugins(name="AzurLaneUID")`，定义强制前缀 `al`、`AL`、`碧蓝`、`蔚蓝`、`azur`，并声明插件版本、作者和描述。
 - `__full__.py`：当前只保留占位，不承担加载逻辑。
 - `version.py`：插件版本常量。

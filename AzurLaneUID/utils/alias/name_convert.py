@@ -7,6 +7,7 @@ from typing import Dict, List
 from pathlib import Path
 
 from ..json_loader import load_json_dict
+from ..stage_scope import mainline_code
 
 # 别名数据文件路径
 SHIP_ALIAS_PATH = Path(__file__).parent / "ship_alias.json"
@@ -34,7 +35,9 @@ equipment_alias_data: Dict[str, List[str]] = _load_alias_data(EQUIPMENT_ALIAS_PA
 augment_alias_data: Dict[str, List[str]] = _load_alias_data(AUGMENT_ALIAS_PATH)
 
 # 加载地图关卡别名数据
-stage_alias_data: Dict[str, List[str]] = _load_alias_data(STAGE_ALIAS_PATH)
+stage_alias_data: Dict[str, List[str]] = {
+    name: aliases for name, aliases in _load_alias_data(STAGE_ALIAS_PATH).items() if mainline_code(name)
+}
 
 # 特殊版本映射（参考BAUID的sp_version）
 sp_version = {
@@ -78,11 +81,8 @@ def _find_alias_match(name: str, alias_data: Dict[str, List[str]]) -> str:
         return name
 
     # 别名匹配 - 检查是否在别名列表中
-    for key, aliases in alias_data.items():
-        if name in aliases:
-            return key
-
-    return name
+    matches = [key for key, aliases in alias_data.items() if name.casefold() in {alias.casefold() for alias in aliases}]
+    return matches[0] if len(matches) == 1 else name
 
 
 def _find_wiki_data_alias(name: str, item_type: str) -> str:
@@ -112,13 +112,6 @@ def alias_to_equipment_name(equipment_name: str) -> str:
     """装备别名转换为正式名称"""
     equipment_name = _clean_name(equipment_name)
 
-    # 处理等级版本（装备特有）
-    for tier in tier_version:
-        for _tier in tier_version[tier]:
-            if _tier in equipment_name:
-                equipment_name = equipment_name.replace(_tier, "").strip()
-                break
-
     matched = _find_alias_match(equipment_name, equipment_alias_data)
     return _find_wiki_data_alias(matched, "equipment")
 
@@ -127,14 +120,6 @@ def alias_to_equipment_name(equipment_name: str) -> str:
 def alias_to_augment_name(augment_name: str) -> str:
     """特殊兵装别名转换为正式名称"""
     augment_name = _clean_name(augment_name)
-
-    # 处理等级版本（特殊兵装特有，使用#格式）
-    for tier in tier_version:
-        for _tier in tier_version[tier]:
-            if _tier in augment_name:
-                augment_name = augment_name.replace(_tier, "")
-                augment_name = augment_name + f"#{tier}"
-                break
 
     matched = _find_alias_match(augment_name, augment_alias_data)
     return _find_wiki_data_alias(matched, "augment")

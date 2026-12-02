@@ -1,7 +1,9 @@
 from typing import Dict, Optional
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
+from gsuid_core.logger import logger
 from gsuid_core.utils.fonts.fonts import core_font
 from gsuid_core.utils.image.convert import convert_img
 from gsuid_core.utils.image.image_tools import crop_center_img
@@ -43,8 +45,9 @@ TEXT_SECTION_WIDTH = SECOND_COLUMN_RIGHT - TEXT_SECTION_LEFT  # 下方栏位宽�
 class AugmentStatsRenderer:
     """兵装属性渲染器"""
 
-    def __init__(self):
+    def __init__(self, icon_path: Optional[Path] = None):
         self.bg_path = BG_RESOURCE_PATH
+        self.icon_path = icon_path
 
     def _get_background(self) -> Image.Image:
         """获取背景图片并应用虚化效果"""
@@ -74,6 +77,13 @@ class AugmentStatsRenderer:
 
     def _get_augment_icon(self, augment_name: str) -> Image.Image:
         """获取兵装图标"""
+        if self.icon_path is not None:
+            try:
+                with Image.open(self.icon_path) as source:
+                    return crop_center_img(source.convert("RGBA"), ICON_SIZE, ICON_SIZE)
+            except OSError as exc:
+                logger.warning(f"[AzUID] 本地兵装图标读取失败: {self.icon_path} | {exc}")
+
         # 尝试从AUGMENT_ICON_PATH获取图标
         possible_names = [
             f"{augment_name}.png",
@@ -372,6 +382,7 @@ async def draw_augment_info(
     skill_enhancement: str = "",
     effect_type: str = "",
     skill_type: str = "",
+    icon_path: Optional[Path] = None,
 ) -> Optional[bytes]:
     """绘制兵装信息图片
 
@@ -382,13 +393,14 @@ async def draw_augment_info(
         skill_enhancement: 技能强化描述
         effect_type: 兵装效果类型
         skill_type: 技能强化类型
+        icon_path: 当前 Wiki 快照中的兵装图标路径
 
     Returns:
         渲染后的图片字节数据
     """
     try:
         # 使用传入的属性数据
-        renderer = AugmentStatsRenderer()
+        renderer = AugmentStatsRenderer(icon_path)
         img = renderer.render_augment_card(
             augment_name,
             augment_stats,

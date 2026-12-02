@@ -35,17 +35,7 @@ async def get_announcement(bot: Bot, ev: Event):
             if query.startswith("#"):
                 query = query[1:]
 
-            if not query.isdigit():
-                await bot.send("❌ 公告ID格式错误，请输入数字ID")
-                return
-
-            announcement_id = int(query)
-            img = await create_announcement_detail(announcement_id)
-
-            if isinstance(img, str):
-                await bot.send(img)
-            else:
-                await bot.send(img)
+            await bot.send(await create_announcement_detail(query))
 
     except Exception as e:
         logger.exception(f"获取公告失败: {e}")
@@ -53,7 +43,7 @@ async def get_announcement(bot: Bot, ev: Event):
 
 
 @sv_announcement.on_fullmatch("公告源状态")
-async def check_sources_status(bot: Bot, ev: Event):
+async def check_sources_status(bot: Bot, ev: Event) -> None:
     """检查各个公告源的状态"""
     try:
         wiki_source = WikiSource()
@@ -66,7 +56,10 @@ async def check_sources_status(bot: Bot, ev: Event):
         try:
             async with wiki_source:
                 wiki_announcements = await wiki_source.get_announcements()
-            status_msg += f"🌐 WIKI源: ✅ 正常 (获取到 {len(wiki_announcements)} 条公告)\n"
+            status = "读取不完整：" + "；".join(wiki_source.errors) if wiki_source.errors else "正常"
+            if not wiki_source.is_enabled():
+                status = "已禁用"
+            status_msg += f"🌐 WIKI源: {status} (获取到 {len(wiki_announcements)} 条公告)\n"
         except Exception as e:
             status_msg += f"🌐 WIKI源: ❌ 异常 ({str(e)})\n"
 
@@ -74,7 +67,10 @@ async def check_sources_status(bot: Bot, ev: Event):
         try:
             async with weibo_source:
                 weibo_announcements = await weibo_source.get_announcements()
-            status_msg += f"🐦 微博源: ✅ 正常 (获取到 {len(weibo_announcements)} 条公告)\n"
+            status = "读取不完整：" + "；".join(weibo_source.errors) if weibo_source.errors else "正常"
+            if not weibo_source.is_enabled():
+                status = "已禁用"
+            status_msg += f"🐦 微博源: {status} (获取到 {len(weibo_announcements)} 条公告)\n"
         except Exception as e:
             status_msg += f"🐦 微博源: ❌ 异常 ({str(e)})\n"
 
@@ -82,7 +78,10 @@ async def check_sources_status(bot: Bot, ev: Event):
         try:
             async with bilibili_source:
                 bilibili_announcements = await bilibili_source.get_announcements()
-            status_msg += f"📺 B站源: ✅ 正常 (获取到 {len(bilibili_announcements)} 条公告)\n"
+            status = "读取不完整：" + "；".join(bilibili_source.errors) if bilibili_source.errors else "正常"
+            if not bilibili_source.is_enabled():
+                status = "已禁用"
+            status_msg += f"📺 B站源: {status} (获取到 {len(bilibili_announcements)} 条公告)\n"
         except Exception as e:
             status_msg += f"📺 B站源: ❌ 异常 ({str(e)})\n"
 

@@ -6,12 +6,13 @@ WIKI公告数据源
 import re
 from typing import Any, Dict, List
 from datetime import datetime
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
 from gsuid_core.logger import logger
 
-from ..config import WIKI_CONFIG
+from ..config import announcement_settings
 from .base_source import BaseAnnouncementSource
 
 
@@ -20,8 +21,7 @@ class WikiSource(BaseAnnouncementSource):
 
     def __init__(self):
         super().__init__("wiki")
-        self.base_url = WIKI_CONFIG["base_url"]
-        self.announcement_url = self.base_url + WIKI_CONFIG["announcement_page"]
+        self.announcement_url = announcement_settings["sources.wiki.url"].data
 
     async def get_announcements(self) -> List[Dict[str, Any]]:
         """从WIKI获取公告列表"""
@@ -34,6 +34,7 @@ class WikiSource(BaseAnnouncementSource):
             html_content = await self.fetch_url(self.announcement_url)
             if not html_content:
                 logger.error("无法获取WIKI页面内容")
+                self.errors.append("未取得 Wiki 页面")
                 return []
 
             # 解析HTML
@@ -44,6 +45,7 @@ class WikiSource(BaseAnnouncementSource):
             content_area = soup.find("div", class_="mw-parser-output")
             if not content_area:
                 logger.error("未找到WIKI内容区域")
+                self.errors.append("Wiki 页面缺少公告内容区域")
                 return []
 
             # 解析公告条目
@@ -73,6 +75,7 @@ class WikiSource(BaseAnnouncementSource):
                         announcements.append(announcement)
                 except Exception as e:
                     logger.error(f"解析公告块失败: {e}")
+                    self.errors.append("部分公告解析失败")
                     continue
 
             logger.info(f"从WIKI获取到 {len(announcements)} 条公告")
@@ -80,6 +83,7 @@ class WikiSource(BaseAnnouncementSource):
 
         except Exception as e:
             logger.exception(f"获取WIKI公告失败: {e}")
+            self.errors.append("Wiki 公告读取失败")
             return []
 
     def _parse_date_header(self, text: str) -> int:
@@ -154,11 +158,7 @@ class WikiSource(BaseAnnouncementSource):
             for img in img_tags:
                 src = img.get("src")
                 if src:
-                    if src.startswith("//"):
-                        src = "https:" + src
-                    elif src.startswith("/"):
-                        src = self.base_url + src
-                    images.append(src)
+                    images.append(urljoin(self.announcement_url, src))
 
         # 判断公告类型
         announcement_type = self._classify_announcement(text)

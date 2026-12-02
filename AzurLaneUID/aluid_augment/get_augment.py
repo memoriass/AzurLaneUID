@@ -1,10 +1,12 @@
 from json import JSONDecodeError
 from typing import Any, Dict, Optional
+from asyncio import to_thread
 from pathlib import Path
 
 from gsuid_core.logger import logger
 
-from ..utils.alias import convert_alias
+from ..utils.wiki_data import wiki_data, normalize_key
+from ..utils.wiki_query import resolve_image_name
 from .draw_augment_info import draw_augment_info
 from ..utils.json_loader import load_json_list
 from ..utils.wiki_render import render_wiki_record_image
@@ -89,10 +91,11 @@ def parse_local_augment_data(augment: Dict) -> tuple:
     return stats, augment_effect, skill_enhancement, effect_type, skill_type
 
 
-async def get_augment_img(name: str) -> Optional[bytes]:
+async def get_augment_img(name: str) -> bytes | str | None:
     """获取兵装图片 - 使用本地JSON数据渲染"""
-    # 使用通用别名转换接口
-    name = convert_alias(name, "augment")
+    name, error = await to_thread(resolve_image_name, "augments", name)
+    if error:
+        return error
 
     rendered = await render_wiki_record_image("augments", name)
     if rendered:
@@ -110,6 +113,16 @@ async def get_augment_img(name: str) -> Optional[bytes]:
 
     stats, augment_effect, skill_enhancement, effect_type, skill_type = parse_local_augment_data(augment)
     augment_name = augment.get("name", name)
+    augment_name = augment_name if isinstance(augment_name, str) else name
+    record = wiki_data.find_record("augment", augment_name, use_alias=False)
+    icon_path = None
+    if (
+        record
+        and "name" in record
+        and isinstance(record["name"], str)
+        and normalize_key(record["name"]) == normalize_key(augment_name)
+    ):
+        icon_path = wiki_data.local_asset_path(record)
     result = await draw_augment_info(
         augment_name,
         stats,
@@ -117,6 +130,7 @@ async def get_augment_img(name: str) -> Optional[bytes]:
         skill_enhancement,
         effect_type,
         skill_type,
+        icon_path=icon_path,
     )
     if result:
         return result

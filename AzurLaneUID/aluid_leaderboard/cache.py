@@ -3,11 +3,17 @@ from datetime import datetime, timedelta
 
 from gsuid_core.logger import logger
 
+from ..utils.al_config import RANKING_CACHE_HOURS, al_config
 from ..utils.resource_path import LEADERBOARD_CACHE_PATH
 
-CACHE_TTL = timedelta(hours=24)
 CACHE_DIR = LEADERBOARD_CACHE_PATH
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def cache_is_fresh(cache_file: Path) -> bool:
+    selected = al_config["RankingCacheHours"].data
+    hours = int(selected) if isinstance(selected, str) and selected in RANKING_CACHE_HOURS else 24
+    return datetime.now() - datetime.fromtimestamp(cache_file.stat().st_mtime) < timedelta(hours=hours)
 
 
 def get_cache_file(ranking_name: str) -> Path:
@@ -19,8 +25,7 @@ def get_fresh_cache(ranking_name: str) -> Path | None:
     if not cache_file.exists():
         return None
 
-    cache_time = datetime.fromtimestamp(cache_file.stat().st_mtime)
-    if datetime.now() - cache_time < CACHE_TTL:
+    if cache_is_fresh(cache_file):
         logger.info(f"使用缓存的榜单图片: {ranking_name}")
         return cache_file
     return None

@@ -1,292 +1,176 @@
-from typing import Dict, List, Union, Optional
-from pathlib import Path
+from asyncio import to_thread
 from urllib.parse import quote
+from typing_extensions import TypedDict, NotRequired
 
 import aiohttp
+from pydantic import JsonValue, TypeAdapter, ValidationError
 
-from gsuid_core.logger import logger
-
-from .api import (
-    WIKI_PAGE_API,
-    WIKI_IMAGE_API,
-    REQUEST_TIMEOUT,
-    SHIP_SEARCH_API,
-    AUGMENT_SEARCH_API,
-    EQUIPMENT_SEARCH_API,
-    AZUR_LANE_WIKI_BASE_URL,
-)
+from .api import WIKI_PAGE_API, WIKI_IMAGE_API, REQUEST_TIMEOUT, WIKI_SEARCH_API, AZUR_LANE_WIKI_BASE_URL
 from ..wiki_data import wiki_data
 
 
+class WikiSourceError(RuntimeError):
+    """Wiki 来源故障；消息可直接返回用户，不包含请求地址。"""
+
+
+class WikiImage(TypedDict):
+    name: str
+    hash: str
+    path: str
+    wiki_url: NotRequired[str]
+    record: NotRequired[dict[str, JsonValue]]
+
+
+class WikiResult(TypedDict):
+    status: int
+    data: list[WikiImage]
+
+
+_JSON = TypeAdapter(JsonValue)
+_RESULT = TypeAdapter(WikiResult)
+
+
 class BaseALApi:
-    def __init__(self):
-        self.session: Optional[aiohttp.ClientSession] = None
-        self.headers = {
-            "User-Agent": "AzurLaneUID/0.1 (+https://github.com/Genshin-bots/gsuid_core)",
-            "Accept": "application/json, text/plain, */*",
-        }
-
-        # 本地数据文件路径
-        self.data_path = Path(__file__).parent.parent.parent / "aluid_equipment"
-        self.special_equipments_file = self.data_path / "special_equipments.json"
-
-        # 缓存数据
-        self._special_equipments_cache: Optional[Dict] = None
+    def __init__(self) -> None:
+        self.session: aiohttp.ClientSession | None = None
 
     async def _get_session(self) -> aiohttp.ClientSession:
-        """获取HTTP会话"""
         if self.session is None or self.session.closed:
             self.session = aiohttp.ClientSession(
-                headers=self.headers,
+                headers={"User-Agent": "AzurLaneUID/0.1 (+https://github.com/Genshin-bots/gsuid_core)"},
                 timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
             )
         return self.session
 
-    async def _request(self, url: str) -> Optional[Dict]:
-        """发送HTTP请求"""
+    async def _request(self, url: str) -> JsonValue:
         try:
             session = await self._get_session()
             async with session.get(url) as response:
-                if response.status == 200:
-                    return await response.json()
-                else:
-                    return None
-        except Exception as exc:
-            logger.warning(f"[AzUID] API请求失败: {url} | {exc}")
-            return None
+                if response.status != 200:
+                    raise WikiSourceError(f"Wiki 来源请求失败（HTTP {response.status}），请稍后重试。")
+                data = _JSON.validate_json(await response.read())
+        except TimeoutError as exc:
+            raise WikiSourceError("Wiki 来源请求超时，请稍后重试。") from exc
+        except aiohttp.ClientError as exc:
+            raise WikiSourceError("Wiki 来源连接失败，请稍后重试。") from exc
+        except ValidationError as exc:
+            raise WikiSourceError("Wiki 来源返回了无效数据，请稍后重试。") from exc
+        if isinstance(data, dict) and "error" in data:
+            error = data["error"]
+            if isinstance(error, dict) and "code" in error and error["code"] == "missingtitle":
+                return data
+            raise WikiSourceError("Wiki 来源报告接口错误，请稍后重试。")
+        return data
 
-    async def _request_html(self, url: str) -> Optional[str]:
-        """发送HTTP请求获取HTML内容"""
-        try:
-            session = await self._get_session()
-            async with session.get(url) as response:
-                if response.status == 200:
-                    return await response.text()
-                else:
-                    return None
-        except Exception as exc:
-            logger.warning(f"[AzUID] HTML请求失败: {url} | {exc}")
-            return None
+    async def _search_wiki(self, name: str) -> list[str]:
+        data = await self._request(WIKI_SEARCH_API.format(quote(name, safe="")))
+        if not isinstance(data, list) or len(data) < 2 or not isinstance(data[0], str):
+            raise WikiSourceError("Wiki 搜索返回格式无效，请稍后重试。")
+        names = data[1]
+        if not isinstance(names, list) or any(not isinstance(item, str) for item in names):
+            raise WikiSourceError("Wiki 搜索返回格式无效，请稍后重试。")
+        return [item for item in names if isinstance(item, str)]
 
-    async def _search_wiki(self, search_api: str, name: str) -> Optional[List[str]]:
-        """搜索WIKI页面"""
-        try:
-            url = search_api.format(quote(name))
-            data = await self._request(url)
-            if data and len(data) > 1:
-                return data[1]  # OpenSearch API返回格式: [query, [titles], [descriptions], [urls]]
-            return None
-        except Exception:
-            return None
+    async def _get_page_images(self, name: str) -> list[str] | None:
+        data = await self._request(WIKI_PAGE_API.format(quote(name, safe="")))
+        if isinstance(data, dict) and "error" in data:
+            error = data["error"]
+            if isinstance(error, dict) and "code" in error and error["code"] == "missingtitle":
+                return None
+        page = data["parse"] if isinstance(data, dict) and "parse" in data else None
+        images = page["images"] if isinstance(page, dict) and "images" in page else None
+        if not isinstance(images, list) or any(not isinstance(item, str) for item in images):
+            raise WikiSourceError("Wiki 页面返回格式无效，请稍后重试。")
+        return [item for item in images if isinstance(item, str)]
 
-    async def _get_page_content(self, page_name: str) -> Optional[Dict]:
-        """获取页面内容"""
-        try:
-            url = WIKI_PAGE_API.format(quote(page_name))
-            data = await self._request(url)
-            if data and "parse" in data:
-                return data["parse"]
-            return None
-        except Exception:
-            return None
-
-    async def _get_image_url(self, image_name: str) -> Optional[str]:
-        """获取图片URL"""
-        try:
-            url = WIKI_IMAGE_API.format(quote(f"File:{image_name}"))
-            data = await self._request(url)
-            if data and "query" in data and "pages" in data["query"]:
-                pages = data["query"]["pages"]
-                for page_id, page_data in pages.items():
-                    if "imageinfo" in page_data and page_data["imageinfo"]:
-                        return page_data["imageinfo"][0]["url"]
-            return None
-        except Exception:
-            return None
-
-    async def get_wiki_ship_index(self, name: str) -> Union[Dict, int]:
-        """获取舰船信息"""
-        try:
-            local_result = wiki_data.to_api_result("ship", name)
-            if local_result:
-                return local_result
-
-            # 搜索舰船
-            search_results = await self._search_wiki(SHIP_SEARCH_API, name)
-            if not search_results:
-                return -1
-
-            # 使用第一个搜索结果
-            ship_name = search_results[0]
-
-            # 获取页面内容
-            page_content = await self._get_page_content(ship_name)
-            if not page_content:
-                return -1
-
-            # 查找图片
-            images = page_content.get("images", [])
-            image_url = None
-            if images:
-                # 尝试找到舰船立绘
-                for img in images:
-                    if any(keyword in img.lower() for keyword in ["立绘", "头像", "icon"]):
-                        image_url = await self._get_image_url(img)
-                        break
-
-                # 如果没找到特定图片，使用第一张
-                if not image_url and images:
-                    image_url = await self._get_image_url(images[0])
-
-            return {
-                "status": 200,
-                "data": [
-                    {
-                        "name": ship_name,
-                        "hash": ship_name.replace(" ", "_"),
-                        "path": image_url or f"/舰船/{ship_name}.png",
-                    }
-                ],
-            }
-
-        except Exception:
-            return -1
-
-    async def get_wiki_equipment_index(self, name: str) -> Union[Dict, int]:
-        """获取装备信息"""
-        try:
-            local_result = wiki_data.to_api_result("equipment", name)
-            if local_result:
-                return local_result
-
-            # 搜索装备
-            search_results = await self._search_wiki(EQUIPMENT_SEARCH_API, name)
-            if not search_results:
-                return -1
-
-            # 使用第一个搜索结果
-            equipment_name = search_results[0]
-
-            # 获取页面内容
-            page_content = await self._get_page_content(equipment_name)
-            if not page_content:
-                return -1
-
-            # 查找图片
-            images = page_content.get("images", [])
-            image_url = None
-            if images:
-                # 尝试找到装备图标
-                for img in images:
-                    if any(keyword in img.lower() for keyword in ["图标", "icon", "装备"]):
-                        image_url = await self._get_image_url(img)
-                        break
-
-                # 如果没找到特定图片，使用第一张
-                if not image_url and images:
-                    image_url = await self._get_image_url(images[0])
-
-            return {
-                "status": 200,
-                "data": [
-                    {
-                        "name": equipment_name,
-                        "hash": equipment_name.replace(" ", "_"),
-                        "path": image_url or f"/装备/{equipment_name}.png",
-                    }
-                ],
-            }
-
-        except Exception:
-            return -1
-
-    async def get_wiki_augment_index(self, name: str) -> Union[Dict, int]:
-        """获取特殊兵装信息"""
-        try:
-            local_result = wiki_data.to_api_result("augment", name)
-            if local_result:
-                return local_result
-
-            search_results = await self._search_wiki(AUGMENT_SEARCH_API, name)
-            if not search_results:
-                return -1
-
-            augment_name = search_results[0]
-            page_content = await self._get_page_content(augment_name)
-            if not page_content:
-                return -1
-
-            images = page_content.get("images", [])
-            image_url = None
-            if images:
-                for img in images:
-                    if any(keyword in img.lower() for keyword in ["图标", "icon", "兵装"]):
-                        image_url = await self._get_image_url(img)
-                        break
-                if not image_url:
-                    image_url = await self._get_image_url(images[0])
-
-            return {
-                "status": 200,
-                "data": [
-                    {
-                        "name": augment_name,
-                        "hash": augment_name.replace(" ", "_"),
-                        "path": image_url or f"/兵装/{augment_name}.png",
-                    }
-                ],
-            }
-
-        except Exception:
-            return -1
-
-    async def search_ship(self, ship_name: str) -> Optional[Dict]:
-        """搜索舰船信息（兼容原API）"""
-        result = await self.get_wiki_ship_index(ship_name)
-        if isinstance(result, dict) and result.get("status") == 200:
-            data = result["data"][0]
-            return {
-                "name": data["name"],
-                "type": "",
-                "rarity": "",
-                "faction": "",
-                "stats": {},
-                "skills": [],
-                "description": "",
-                "image_url": data["path"],
-            }
+    async def _get_image_url(self, name: str) -> str | None:
+        data = await self._request(WIKI_IMAGE_API.format(quote(f"File:{name}", safe="")))
+        query = data["query"] if isinstance(data, dict) and "query" in data else None
+        pages = query["pages"] if isinstance(query, dict) and "pages" in query else None
+        if not isinstance(pages, dict) or not pages:
+            raise WikiSourceError("Wiki 图片返回格式无效，请稍后重试。")
+        for page in pages.values():
+            if isinstance(page, dict) and "missing" in page:
+                continue
+            info = page["imageinfo"] if isinstance(page, dict) and "imageinfo" in page else None
+            if not isinstance(info, list) or not info or not isinstance(info[0], dict):
+                raise WikiSourceError("Wiki 图片返回格式无效，请稍后重试。")
+            url = info[0]["url"] if "url" in info[0] else None
+            if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+                raise WikiSourceError("Wiki 图片地址无效，请稍后重试。")
+            return url
         return None
 
-    async def search_equipment(self, equipment_name: str) -> Optional[Dict]:
-        """搜索装备信息（兼容原API）"""
-        result = await self.get_wiki_equipment_index(equipment_name)
-        if isinstance(result, dict) and result.get("status") == 200:
-            data = result["data"][0]
-            return {
-                "name": data["name"],
-                "type": "",
-                "rarity": "",
-                "stats": {},
-                "description": "",
-                "image_url": data["path"],
-            }
-        return None
+    async def _get_index(self, entity: str, name: str, label: str) -> WikiResult | int:
+        local = await to_thread(wiki_data.to_api_result, entity, name)
+        if local:
+            return _RESULT.validate_python(local)
+        names = await self._search_wiki(name)
+        if not names:
+            return -1
+        title = names[0]
+        images = await self._get_page_images(title)
+        if images is None:
+            return -1
+        preferred = next(
+            (image for image in images if any(key in image.lower() for key in ("立绘", "头像", "图标", "icon", label))),
+            images[0] if images else None,
+        )
+        url = await self._get_image_url(preferred) if preferred is not None else None
+        return {"status": 200, "data": [{"name": title, "hash": title.replace(" ", "_"), "path": url or ""}]}
 
-    async def search_augment(self, augment_name: str) -> Optional[Dict]:
-        """搜索特殊兵装信息（兼容原API）"""
-        result = await self.get_wiki_augment_index(augment_name)
-        if isinstance(result, dict) and result.get("status") == 200:
-            data = result["data"][0]
-            return {
-                "name": data["name"],
-                "title": data["name"],
-                "url": f"{AZUR_LANE_WIKI_BASE_URL}/{data['name']}",
-                "description": "",
-                "image_url": data["path"],
-            }
-        return None
+    async def get_wiki_ship_index(self, name: str) -> WikiResult | int:
+        return await self._get_index("ship", name, "舰船")
 
-    async def close(self):
-        """关闭会话"""
-        if self.session and not self.session.closed:
+    async def get_wiki_equipment_index(self, name: str) -> WikiResult | int:
+        return await self._get_index("equipment", name, "装备")
+
+    async def get_wiki_augment_index(self, name: str) -> WikiResult | int:
+        return await self._get_index("augment", name, "兵装")
+
+    async def search_ship(self, name: str) -> dict[str, JsonValue] | None:
+        result = await self.get_wiki_ship_index(name)
+        if isinstance(result, int):
+            return None
+        item = result["data"][0]
+        return {
+            "name": item["name"],
+            "type": "",
+            "rarity": "",
+            "faction": "",
+            "stats": {},
+            "skills": [],
+            "description": "",
+            "image_url": item["path"],
+        }
+
+    async def search_equipment(self, name: str) -> dict[str, JsonValue] | None:
+        result = await self.get_wiki_equipment_index(name)
+        if isinstance(result, int):
+            return None
+        item = result["data"][0]
+        return {
+            "name": item["name"],
+            "type": "",
+            "rarity": "",
+            "stats": {},
+            "description": "",
+            "image_url": item["path"],
+        }
+
+    async def search_augment(self, name: str) -> dict[str, JsonValue] | None:
+        result = await self.get_wiki_augment_index(name)
+        if isinstance(result, int):
+            return None
+        item = result["data"][0]
+        return {
+            "name": item["name"],
+            "title": item["name"],
+            "description": "",
+            "image_url": item["path"],
+            "url": f"{AZUR_LANE_WIKI_BASE_URL}/{quote(item['name'], safe='')}",
+        }
+
+    async def close(self) -> None:
+        if self.session is not None and not self.session.closed:
             await self.session.close()

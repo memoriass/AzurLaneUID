@@ -20,6 +20,16 @@
 
 `request.py` 内部的 `get_wiki_ship_index()`、`get_wiki_equipment_index()`、`get_wiki_augment_index()` 也会先调用 `wiki_data.to_api_result()`，再访问远程 Wiki API。
 
+## 错误与连接生命周期
+
+- OpenSearch 明确返回空列表，或页面明确返回 `missingtitle` 时，索引接口返回 `-1`。
+- HTTP 非 200、连接失败、超时、无效 JSON、接口错误和结构不符抛出 `WikiSourceError`。
+  舰船与装备图片入口将其文字返回用户，不把来源故障显示为“未找到”。错误消息不包含请求 URL。
+- 图片 URL 必须来自 Wiki 图片接口；页面无图时返回空路径，不拼造图片地址。
+- 本地数据包结果先经过类型校验；命中本地数据时不请求远端。
+- 客户端按需创建一个共享 `aiohttp.ClientSession`。`close_api()` 注册到 Core 的
+  `on_core_shutdown`，关闭会话；重复关闭不报错。
+
 ## 关联模块
 
 - `aluid_ship/get_ship.py`：共享渲染失败后调用 `get_ship_data()`。
@@ -31,7 +41,7 @@
 
 - 远程 API 超时：看 `REQUEST_TIMEOUT` 和 `BaseALApi._get_session()`。
 - 搜索结果不准：看 OpenSearch 返回处理和第一个结果选择策略。
-- 图片 URL 为空：看 `_get_page_content()`、页面 images 字段和 `_get_image_url()`。
+- 图片 URL 为空：看 `_get_page_images()`、页面 images 字段和 `_get_image_url()`。
 - 本地数据包明明有数据但旧 API 仍请求远程：看 `wiki_data.to_api_result()` 和数据包索引。
 
 ## 模型读取顺序

@@ -1,1 +1,1 @@
-AzurLaneUID_version = "0.1.0"
+AzurLaneUID_version = "0.1.1"

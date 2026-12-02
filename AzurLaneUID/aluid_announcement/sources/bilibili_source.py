@@ -5,9 +5,11 @@ B站公告数据源
 
 from typing import Any, Dict, List
 
+from pydantic import JsonValue, TypeAdapter
+
 from gsuid_core.logger import logger
 
-from ..config import BILIBILI_CONFIG
+from ..config import BILIBILI_CONFIG, announcement_settings
 from .base_source import BaseAnnouncementSource
 
 
@@ -17,7 +19,7 @@ class BilibiliSource(BaseAnnouncementSource):
     def __init__(self):
         super().__init__("bilibili")
         self.api_base = BILIBILI_CONFIG["api_base"]
-        self.user_id = BILIBILI_CONFIG["user_id"]
+        self.user_id = announcement_settings["sources.bilibili.uid"].data
 
     async def get_announcements(self) -> List[Dict[str, Any]]:
         """从B站获取公告列表"""
@@ -50,6 +52,7 @@ class BilibiliSource(BaseAnnouncementSource):
 
         except Exception as e:
             logger.exception(f"获取B站公告失败: {e}")
+            self.errors.append("B站公告读取失败")
             return []
 
     async def _get_user_dynamics(self) -> List[Dict[str, Any]]:
@@ -61,24 +64,34 @@ class BilibiliSource(BaseAnnouncementSource):
             data = await self.fetch_json(api_url, params=params)
             if not data or data.get("code") != 0:
                 logger.error("获取B站动态失败")
+                self.errors.append("B站动态接口未返回成功结果")
                 return []
 
             announcements = []
-            items = data.get("data", {}).get("items", [])
+            payload: JsonValue = TypeAdapter(JsonValue).validate_python(data["data"]) if "data" in data else None
+            if not isinstance(payload, dict) or "items" not in payload or not isinstance(payload["items"], list):
+                self.errors.append("B站动态响应缺少 items 列表")
+                return []
+            items = payload["items"]
 
             for item in items:
+                if not isinstance(item, dict):
+                    self.errors.append("B站动态条目格式错误")
+                    continue
                 try:
                     announcement = self._parse_dynamic_item(item)
                     if announcement:
                         announcements.append(announcement)
                 except Exception as e:
                     logger.error(f"解析B站动态失败: {e}")
+                    self.errors.append("部分B站动态解析失败")
                     continue
 
             return announcements
 
         except Exception as e:
             logger.error(f"获取B站动态失败: {e}")
+            self.errors.append("B站动态读取失败")
             return []
 
     async def _get_user_videos(self) -> List[Dict[str, Any]]:
@@ -90,24 +103,35 @@ class BilibiliSource(BaseAnnouncementSource):
             data = await self.fetch_json(api_url, params=params)
             if not data or data.get("code") != 0:
                 logger.error("获取B站视频失败")
+                self.errors.append("B站视频接口未返回成功结果")
                 return []
 
             announcements = []
-            videos = data.get("data", {}).get("list", {}).get("vlist", [])
+            payload: JsonValue = TypeAdapter(JsonValue).validate_python(data["data"]) if "data" in data else None
+            listing = payload["list"] if isinstance(payload, dict) and "list" in payload else None
+            if not isinstance(listing, dict) or "vlist" not in listing or not isinstance(listing["vlist"], list):
+                self.errors.append("B站视频响应缺少 vlist 列表")
+                return []
+            videos = listing["vlist"]
 
             for video in videos:
+                if not isinstance(video, dict):
+                    self.errors.append("B站视频条目格式错误")
+                    continue
                 try:
                     announcement = self._parse_video_item(video)
                     if announcement:
                         announcements.append(announcement)
                 except Exception as e:
                     logger.error(f"解析B站视频失败: {e}")
+                    self.errors.append("部分B站视频解析失败")
                     continue
 
             return announcements
 
         except Exception as e:
             logger.error(f"获取B站视频失败: {e}")
+            self.errors.append("B站视频读取失败")
             return []
 
     def _parse_dynamic_item(self, item: Dict[str, Any]) -> Dict[str, Any]:

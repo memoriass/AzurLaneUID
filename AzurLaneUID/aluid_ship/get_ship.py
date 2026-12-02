@@ -1,25 +1,30 @@
-from typing import Optional
+from asyncio import to_thread
 
 from PIL import Image
 
 from gsuid_core.utils.image.convert import convert_img
 
-from ..utils.api import SOME_URL, get_ship_data
-from ..utils.alias import convert_alias
+from ..utils.api import SOME_URL, WikiSourceError, get_ship_data
 from ..utils.download import download_file
+from ..utils.wiki_data import wiki_data
+from ..utils.wiki_query import resolve_image_name
 from ..utils.wiki_render import render_wiki_record_image
 from ..utils.resource_path import SHIP_PATH
 
 
-async def get_ship_img(name: str) -> Optional[bytes]:
-    # 使用通用别名转换接口
-    name = convert_alias(name, "ship")
+async def get_ship_img(name: str) -> bytes | str | None:
+    name, error = await to_thread(resolve_image_name, "ships", name)
+    if error:
+        return error
 
     rendered = await render_wiki_record_image("ships", name)
     if rendered:
         return rendered
 
-    data = await get_ship_data(name)
+    try:
+        data = await get_ship_data(name)
+    except WikiSourceError as exc:
+        return str(exc)
     if isinstance(data, int):
         return None
 
@@ -28,9 +33,19 @@ async def get_ship_img(name: str) -> Optional[bytes]:
 
     ship_data = data["data"][0]
     pic_name = ship_data["hash"]
+    record = ship_data.get("record")
+    local = wiki_data.local_asset_path(record) if isinstance(record, dict) else None
+    if local is not None:
+        try:
+            with Image.open(local) as image:
+                return await convert_img(image.copy())
+        except OSError:
+            pass
 
     # 如果path是完整URL，直接使用；否则拼接SOME_URL
     path = ship_data["path"]
+    if not path:
+        return None
     if path.startswith("http"):
         url = path
     else:

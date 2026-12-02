@@ -41,6 +41,8 @@ IMPORT_TO_DEPENDENCY = {
     "httpx": "httpx",
     "msgspec": "msgspec",
     "PIL": "Pillow",
+    "pydantic": "pydantic",
+    "typing_extensions": "typing-extensions",
     "pyrenderhtml": "pyrenderhtml",
 }
 
