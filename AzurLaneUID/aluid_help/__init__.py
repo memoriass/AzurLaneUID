@@ -11,11 +11,12 @@ from .get_help import ICON, get_help
 sv_al_help = SV("AL帮助")
 
 
-@sv_al_help.on_fullmatch(("帮助", "碧蓝航线帮助"))
+@sv_al_help.on_fullmatch(("帮助", "幫助", "碧蓝航线帮助", "碧藍航線幫助"))
 async def send_help_img(bot: Bot, ev: Event) -> None:
     logger.info("开始执行[al帮助]")
     im = await get_help()
     await bot.send(im)
 
 
-register_help("AzurLaneUID", "al帮助", Image.open(ICON))
+with Image.open(ICON) as avatar:
+    register_help("AzurLaneUID", "al帮助", avatar.convert("RGBA"))

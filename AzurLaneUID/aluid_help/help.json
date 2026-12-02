@@ -1,12 +1,12 @@
 {
-  "基础服务": {
-    "desc": "一些基础的查询功能",
+  "港区图鉴": {
+    "desc": "舰船、装备与主线地图",
     "data": [
       {
         "name": "舰船查询",
         "desc": "查询指定舰船的详细信息",
         "eg": "舰船 企业",
-        "highlight": 0,
+        "highlight": 6,
         "need_ck": false,
         "need_sk": false,
         "need_admin": false
@@ -14,8 +14,8 @@
       {
         "name": "装备查询",
         "desc": "查询指定装备的详细信息",
-        "eg": "装备 三联装406mm主炮Mk6",
-        "highlight": 0,
+        "eg": "装备 金火控",
+        "highlight": 6,
         "need_ck": false,
         "need_sk": false,
         "need_admin": false
@@ -23,8 +23,113 @@
       {
         "name": "兵装查询",
         "desc": "查询指定兵装的详细信息",
-        "eg": "兵装 一式穿甲弹",
-        "highlight": 0,
+        "eg": "兵装 冬日权杖剑T0",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "主线地图",
+        "desc": "查询主线普通与困难关卡",
+        "eg": "地图 3-4",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "图鉴列表",
+        "desc": "按阵营、舰种或名称筛选，支持分页",
+        "eg": "图鉴列表 舰船 皇家",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "文字资料",
+        "desc": "按正式名称、别名或类型:ID读取资料",
+        "eg": "资料 舰船 企业",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      }
+    ]
+  },
+  "配装检索": {
+    "desc": "从舰船查配装，从装备找舰船",
+    "data": [
+      {
+        "name": "舰船配装",
+        "desc": "查看各槽摘要，末尾加第2槽可展开该槽候选",
+        "eg": "配装 贝爷 第2槽",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "装备反查",
+        "desc": "查询来源配装中推荐此装备的舰船，支持分页",
+        "eg": "推荐舰船 装备 Mk7",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "别名查询",
+        "desc": "查看当前发布包与插件收录的称呼",
+        "eg": "别名 舰船 贝爷",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      }
+    ]
+  },
+  "港区情报": {
+    "desc": "公告来源与社区榜单",
+    "data": [
+      {
+        "name": "公告查询",
+        "desc": "先查列表，再复制公告ID查看详情",
+        "eg": "公告",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "井号榜",
+        "desc": "查看社区榜单；图片附来源与抓取时间",
+        "eg": "井号榜 装备一图榜",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "desc": "查看 Wiki、微博和 B 站的读取状态",
+        "need_admin": false,
+        "need_ck": false,
+        "need_sk": false,
+        "name": "公告源状态",
+        "eg": "公告源状态",
+        "highlight": 6
+      }
+    ]
+  },
+  "设置与维护": {
+    "desc": "增量下载与全量下载限主人和超级管理员",
+    "data": [
+      {
+        "name": "插件设置",
+        "desc": "查看控制台设置入口和当前配置的查询命令",
+        "eg": "设置",
+        "highlight": 6,
         "need_ck": false,
         "need_sk": false,
         "need_admin": false
@@ -33,35 +138,52 @@
         "name": "资源状态",
         "desc": "查看本地 Wiki 数据包加载状态与数据量",
         "eg": "资源状态",
-        "highlight": 1,
+        "highlight": 6,
         "need_ck": false,
         "need_sk": false,
         "need_admin": false
-      }
-    ]
-  },
-  "资源维护": {
-    "desc": "本地数据包维护功能",
-    "data": [
+      },
       {
-        "name": "刷新资源",
+        "name": "重载资源",
         "desc": "重新加载本地 Wiki 数据包",
         "eg": "刷新资源",
-        "highlight": 0,
+        "highlight": 6,
         "need_ck": false,
         "need_sk": false,
         "need_admin": false
-      }
-    ]
-  },
-  "其他功能": {
-    "desc": "其他实用功能",
-    "data": [
+      },
       {
-        "name": "帮助信息",
+        "name": "检查更新",
+        "desc": "只取清单，校验本地文件并预览下载数量和容量",
+        "eg": "检查更新",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": false
+      },
+      {
+        "name": "增量下载",
+        "desc": "从已配置的地址同步缺失和更新的资源，仅限主人和超级管理员",
+        "eg": "补充资源",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": true
+      },
+      {
+        "name": "全量下载",
+        "desc": "重新下载清单中的全部资源，仅限主人和超级管理员",
+        "eg": "强制下载全部资源",
+        "highlight": 6,
+        "need_ck": false,
+        "need_sk": false,
+        "need_admin": true
+      },
+      {
+        "name": "指令帮助",
         "desc": "查看插件帮助信息",
         "eg": "帮助",
-        "highlight": 1,
+        "highlight": 6,
         "need_ck": false,
         "need_sk": false,
         "need_admin": false
