@@ -24,6 +24,7 @@ include = ["AzurLaneUID*"]
 
 [tool.setuptools.package-data]
 AzurLaneUID = [
+    "aluid_augment/data/special_augments/*.json",
     "aluid_help/help.json",
     "aluid_help/port_art/harbor.jpg",
     "aluid_help/port_art/avatar.png",
@@ -38,6 +39,10 @@ AzurLaneUID = [
     "utils/alias/augment_alias/*.json",
     "utils/alias/equipment_alias/*.json",
     "utils/alias/stage_alias/*.json",
+    "utils/map/data/*.json",
+    "utils/map/data/equipment_map/*.json",
+    "utils/map/data/ship_map/*.json",
+    "utils/map/data/stage_map/*.json",
 ]
 
 [project.urls]
