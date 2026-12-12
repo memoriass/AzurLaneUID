@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>{{ title|tc }} · ALUID</title><link rel="stylesheet" href="ui.css"></head>
+<body>
+{% macro label(cn,en) %}<h2>{{ cn }}<small>{{ en }}</small></h2>{% endmacro %}
+{% macro icon_stat(name) %}
+<svg viewBox="0 0 28 28" class="symbol" aria-hidden="true"><path d="{% if name=='航空' %}M14 2v24M3 15l11-8 11 8M8 24l6-4 6 4{% elif name in ['耐久','機體耐久'] %}M14 2L4 7v6q1 9 10 13 9-4 10-13V7zM14 9v9M10 13h8{% elif name=='航速' %}M2 19a12 12 0 1 1 24 0M14 17l7-9M7 17h-2m17 0h2M14 6V4M5 10l2 1M11 21h6{% elif name in ['起飛週期','標準射速'] %}M23 9A10 10 0 1 0 24 18M23 3V9H17M14 8v7l4 2{% else %}M14 2v6m0 12v6M2 14h6m12 0h6M14 5a9 9 0 1 1-.1 0{% endif %}"/></svg>
+{% endmacro %}
+<main style="--ghost:url('{{ icon }}')" class="sheet {{ theme }} {{ 'aux' if theme=='neutral' else '' }} {{ 'violet' if theme=='neutral' and item.rarity=='紫色' else '' }}">
+  {% include 'ground.jinja' %}
+  <header>
+    <svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+      <circle cx="20" cy="7" r="4"/><path d="M20 11v25M11 15h18M4 21q3 12 16 15 13-3 16-15M2 29l2-8 8 3m16 0 8-3 2 8"/>
+    </svg>
+    <b>AZUR LANE</b><span>艦裝圖鑑</span><em>NO.　{{ item.id }}</em>
+  </header>
+  <div class="hero">
+    <figure>
+      <svg class="dial" viewBox="0 0 500 500" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="250" cy="250" r="223"/><circle cx="250" cy="250" r="201" stroke-dasharray="1 12.16" stroke-width="8"/>
+        <circle cx="250" cy="250" r="201" stroke-dasharray="2 103.24" stroke-width="18"/>
+        <path d="M250 12l5 15-5 15-5-15zM12 250l15-5 15 5-15 5zM488 250l-15-5-15 5 15 5z" fill="currentColor"/>
+      </svg>
+      <img src="{{ icon }}" alt="{{ title|tc }}">
+    </figure>
+    <article>
+      <div class="eyebrow">{{ faction|tc if faction!='其他' else '通用' }}<i></i>{{ code }}</div>
+      <h1 class="{{ 'long' if gun else '' }}">{{ title|tc }}</h1>
+      <div class="tags"><b>{{ tier }}</b><span>{{ item.equipment_subtype|tc }}</span><i></i><span>強化 +10</span><i></i>
+      <span>{% if slots %}{{ slots|length }} 個武器槽{% elif gun %}{{ data.ammo_profile.弹药|tc }}{% else %}{{ item.rarity|tc }}{% endif %}</span></div>
+      {% if targets|length <= 5 %}<div class="targets"><b>適用艦種</b>{{ targets|join('、')|tc }}</div>{% endif %}
+    </article>
+  </div>
+  <dl>
+  {% for name,value,unit in info.stats %}
+    <div><dt>{{ icon_stat(name) }}{{ name }}</dt><dd>{{ value }}<small>{{ unit }}</small></dd></div>
+  {% endfor %}
+  {% if data.effects is defined %}
+    <div class="effect"><dt>技能　·　{{ title|tc }}</dt><dd>{{ data.effects[1]|tc|skill_text }}</dd></div>
+  {% endif %}
+  </dl>
+  {% if targets|length > 5 %}<div class="targets wide"><b>適用艦種</b><p>{% for target in targets %}<span>{{ target|tc }}{{ '、' if not loop.last }}</span>{% endfor %}</p></div>{% endif %}
+  <div class="levels">
+    <section>
+      {{ label('強化成長','ENHANCEMENT') }}
+      <table>
+       <thead><tr><th>屬性</th><th>初始</th><th>+10</th><th>+{{ info.cap }}</th></tr></thead>
+       <tbody>{% for key,vals in info.growth %}
+         <tr><th>{{ key }}</th>{% for v in vals %}<td>{{ v }}</td>{% endfor %}{% if vals|length==2 %}<td>同 +10</td>{% endif %}</tr>
+       {% endfor %}</tbody>
+      </table>
+    </section>
+    <section>
+      {{ label('裝備特性','PROFILE') }}
+      <div class="detail">
+        {% if slots or gun %}<p>攻擊類型<b>{{ item.tags[1]|tc }}</b></p>{% else %}<p>類型<b>{{ item.profile.tech|tc }}設備</b></p>{% endif %}
+        {% for name,value in info.extra %}<p>{{ name }}<b>{{ value }}</b></p>{% endfor %}
+      </div>
+    </section>
+  </div>
+  {% if slots %}
+  <section class="loadout">
+    <h2>機載武器槽<small>LOADOUT / {{ '%02d'|format(slots|length) }}</small></h2>
+    <div class="rack">
+      <div class="guide"><span></span><div>單發傷害</div><div>槽位屬性　/　+10</div></div>
+    {% for count,name,damage,rows in slots %}
+      <div class="slot">
+        <div class="identity">
+          <div class="slot-id"><small>SLOT</small>{{ '%02d'|format(loop.index) }}</div>
+          <h3>{{ name|tc }}<span>×{{ count }}</span></h3>
+        </div>
+        <div class="dmg"><div>初始<b>{{ damage[0] }}</b></div><div>+10<b>{{ damage[1] }}</b></div><div>+{{ info.cap }}<b>{{ damage[2] }}</b></div></div>
+        <div class="meta">{% for key,value in rows %}<p>{{ key }}<b>{{ value }}</b></p>{% endfor %}</div>
+      </div>
+    {% endfor %}
+    </div>
+    <p class="legend">對甲倍率依序為輕甲 / 中甲 / 重甲（%）</p>
+  </section>
+  {% elif gun %}
+    <div class="levels gun">
+      <section>
+        {{ label('對甲倍率','ARMOR MODIFIER') }}
+        {% for v in data.ammo_profile.对甲比例.split('-') %}
+        <div class="bar">{{ '輕中重'[loop.index0] }}甲<span><i style="width:{{ (v|int)/1.5 }}%"></i></span><b>{{ v }}%</b></div>
+        {% endfor %}
+      </section>
+      <section>
+        {{ label('裝備參數','DETAILS') }}
+        <div class="specs">
+        {% for k,v in data.ammo_profile.items() if k not in ['对甲比例','弹药'] %}<div>{{ k|tc }}<b>{{ v|replace('*',' × ') }}</b></div>{% endfor %}
+        {% for k,v in data.targeting.items() if k.startswith('索敌') %}<div>{{ k|tc }}<b>{{ v }}</b></div>{% endfor %}
+        <div>彈藥<b>{{ data.ammo_profile.弹药|tc }}</b></div>
+        </div>
+      </section>
+    </div>
+  {% endif %}
+  <section class="match">
+    <h2>艦船搭配<small>RECOMMENDED</small><em>收錄於 {{ total }} 艘艦船的推薦表</em></h2>
+    <div class="ships">
+    {% for name,kind,image,notes,nation in examples %}
+      <div class="ship">
+        <div><img src="{{ image }}" alt=""><div><h4>{{ name|tc }}</h4><small>{{ nation|tc }}　/　{{ kind|tc }}</small></div></div>
+        {% for slot,note in notes %}
+        <p><span>槽 {{ slot }}</span>{{ note|tc }}</p>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    </div>
+  </section>
+  <section class="origin">
+    {{ label('取得途徑','SOURCES') }}
+    {% for k,group in sources %}
+    <div><b>{{ k|tc }}</b><p>{% for v in group[:(4 if k=='作战档案' else 3) if k in ['作战档案','活动海域'] else 99] %}<span>{{ v|tc }}</span>{% endfor %}{% if (k=='作战档案' and group|length>4) or (k=='活动海域' and group|length>3) %}<small>等 {{ group|length }} 處</small>{% endif %}</p></div>
+    {% endfor %}
+  </section>
+  <footer><span>Created by <b>AzurLaneUID</b>　·　Powered by <b>GsCore</b></span><span>資料來源　AL WIKI DATA　/　BWIKI ID · {{ item.id }}</span></footer>
+</main></body></html>

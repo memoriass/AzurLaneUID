@@ -1,0 +1,29 @@
+.sheet.eagle{--sky:#99d5ff;--paper:#e9f9ff;--water:#b2e9ff;--accent:#17659f}
+.sheet.royal{--sky:#ffdfa2;--paper:#fff8e6;--water:#ffe5bc;--accent:#98611b}
+.sheet.neutral{--sky:#90e9d5;--paper:#e0fff1;--water:#a4eee3;--accent:#14786c}
+.sheet.neutral.violet{--sky:#ccb9ff;--paper:#f4edff;--water:#ffd9ed;--accent:#75509a}
+.sheet.iron{--sky:#bfcfe2;--paper:#f0f4fa;--water:#ffd4d5;--accent:#ae3e41}
+.sheet.sakura{--sky:#ffb5b0;--paper:#fff1eb;--water:#ffc3d2;--accent:#b43347}
+.sheet.dragon{--sky:#8cd7c6;--paper:#eaf9ec;--water:#b2efcc;--accent:#167761}
+.sheet.northern{--sky:#9acef9;--paper:#eaf6ff;--water:#97ceff;--accent:#2b6e9f}
+.sheet.sardegna{--sky:#cadf9a;--paper:#fbfae9;--water:#c5eabf;--accent:#68722c}
+.sheet.iris{--sky:#a0bdef;--paper:#f5f6ff;--water:#bdd7ff;--accent:#365ea2}
+.sheet.vichya{--sky:#d6b4c6;--paper:#fff3f5;--water:#e7bfd2;--accent:#882f53}
+.sheet.tempesta{--sky:#ffc67e;--paper:#fff4df;--water:#eeba7e;--accent:#915126}
+.sheet.meta{--sky:#c6afea;--paper:#f4efff;--water:#d6aff2;--accent:#744298}
+.sheet.tulip{--sky:#ffceaa;--paper:#fffbef;--water:#a5dae9;--accent:#a75627}
+.sheet.collab{--sky:#bec9ff;--paper:#f7f3ff;--water:#ffcaeb;--accent:#654ca7}
+.ground,.ground img,.ground svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ground{z-index:-2;overflow:hidden;color:var(--accent);mix-blend-mode:multiply;opacity:.83}
+.ground img{
+  filter:invert(1) hue-rotate(180deg) saturate(1.6) contrast(1.16);
+  opacity:.41;
+  mask-image:radial-gradient(ellipse 64% 68% at center,#0005 8%,#0007 48%,#000a 76%,black 99%);
+}
+:is(.collab,.tulip,.neutral) .ground img{filter:saturate(1.2);opacity:.42}
+.royal .ground img{filter:sepia(.85) saturate(1.6) brightness(1.25);opacity:.18;mask-image:radial-gradient(ellipse 60% 58%,#0002 9%,#0006 62%,black 97%)}
+.eagle .ground img{opacity:.37}
+.sheet .ground img{mask-image:radial-gradient(ellipse 59% 54% at 50% 50%,transparent 31%,#0001 62%,#0004 77%,#000b 96%,black 107%)}
+.ground svg{opacity:.13;mask-image:linear-gradient(90deg,black,#0005 13%,transparent 32% 66%,#0005 86%,black)}
+.eagle .ground svg{opacity:.09}
+.sheet .ground .edge{opacity:.2;mask-image:linear-gradient(90deg,black,transparent 8%,transparent 92%,black)}

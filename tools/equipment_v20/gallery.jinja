@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALUID · 艦裝圖鑑 V20</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(152deg,#def5ff,#fff9e9 60%,#d6f7f6);color:#254962;font:500 16px "Noto Sans TC",sans-serif}
+main{width:min(875px,calc(100% - 36px));margin:auto;padding:0 0 48px}
+header{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:22px 0 16px}
+strong{font:800 23px "Noto Sans TC";letter-spacing:.06em;margin-right:auto}
+nav{display:flex;gap:18px;flex-wrap:wrap}@media(max-width:995px){nav{display:grid;grid-template-columns:auto auto;gap:2px 18px}button{text-align:left}}
+button{background:none;cursor:pointer;border:0;color:#536b80;font:inherit;padding:7px 0;display:flex;align-items:center;gap:8px;border-bottom:3px solid transparent}
+button img{width:40px;height:40px;object-fit:contain}
+button[aria-pressed=true]{border-color:#4baeb0;color:#205a70;font-weight:700}
+section>a{display:block;overflow:hidden;border-radius:24px;color:inherit;box-shadow:0 10px 32px #1b33431c}
+header a{color:#276b81;font-weight:700;text-decoration:none}
+a img{display:block;width:100%;height:auto}
+section+section{margin-top:40px}
+@media(max-width:850px){main{width:calc(100% - 14px)}header,nav{gap:12px}strong{font-size:18px}button{font-size:14px}button img{width:30px;height:30px}}
+header{gap:12px}nav{display:flex;gap:10px 16px;flex-wrap:wrap}button{font-size:15px}
+@media(max-width:800px){nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:4px}button{font-size:13px;gap:3px}}
+details{margin:20px 6px;padding:15px 20px;background:#ffffffb8;border-radius:16px;line-height:1.85}summary{cursor:pointer;font-weight:700}details b{display:block;color:#247872;margin-top:12px}details span{display:inline-block;margin-right:16px}
+</style></head><body><main>
+{% for pair in pairs %}
+<section>
+  <header><strong>艦裝圖鑑</strong><a href="themes.html">陣營底圖總覽　↗</a>
+    <nav aria-label="切換裝備">{% for file,title,icon,sources in pair %}
+      <button data-src="{{ file }}.png" aria-pressed="{{ 'true' if loop.first else 'false' }}"><img src="{{ icon }}" alt="">{{ title.split()[-1] if 'Mk' in title else title|tc }}</button>
+    {% endfor %}</nav>
+  </header>
+  <a href="{{ pair[0][0] }}.png"><img src="{{ pair[0][0] }}.png" alt="{{ pair[0][1]|tc }}"></a>
+  {% for file,title,icon,sources in pair %}
+    <details data-src="{{ file }}.png" {{ 'hidden' if not loop.first else '' }}>
+      <summary>{{ title|tc }}　完整取得途徑與歷史活動</summary>
+      {% for k,group in sources %}<b>{{ k|tc }}</b>{% for v in group %}<span>{{ v|tc }}</span>{% endfor %}{% endfor %}
+    </details>
+  {% endfor %}
+</section>
+{% endfor %}
+</main>
+<script>
+for (const section of document.querySelectorAll('section')) {
+  const buttons = section.querySelectorAll('button')
+  const link = section.querySelector(':scope > a')
+  for (const button of buttons) button.onclick = () => {
+    for (const b of buttons) b.setAttribute('aria-pressed', b === button)
+    link.href = link.firstElementChild.src = button.dataset.src
+    link.firstElementChild.alt = button.textContent.trim()
+    for(const item of section.querySelectorAll('details'))item.hidden = item.dataset.src !== button.dataset.src
+  }
+}
+</script></body></html>
