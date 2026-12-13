@@ -20,7 +20,7 @@
         <circle cx="250" cy="250" r="201" stroke-dasharray="2 103.24" stroke-width="18"/>
         <path d="M250 12l5 15-5 15-5-15zM12 250l15-5 15 5-15 5zM488 250l-15-5-15 5 15 5z" fill="currentColor"/>
       </svg>
-      <img src="{{ icon }}" alt="{{ title|tc }}">
+      <img src="{{ icon }}" alt="{{ title|tc }}" style="transform:translate(-{{ anchor[0] }}%, -{{ anchor[1] }}%)">
     </figure>
     <article>
       <div class="eyebrow">{{ faction|tc if faction!='其他' else '通用' }}<i></i>{{ code }}</div>

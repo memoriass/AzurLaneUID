@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["jinja2", "opencc-python-reimplemented", "playwright"]
+# dependencies = ["jinja2", "opencc-python-reimplemented", "playwright", "pillow"]
 # ///
 import re
 import json
@@ -9,6 +9,7 @@ import argparse
 from hashlib import sha256
 from pathlib import Path
 
+from PIL import Image
 from jinja2 import Environment, StrictUndefined, FileSystemLoader
 from opencc import OpenCC
 from details import obtain, get_details
@@ -67,6 +68,17 @@ def save_asset(name: str) -> str:
     filename = objects[name][:16] + Path(name).suffix
     (here / filename).write_bytes(read_asset(name))
     return filename
+
+
+def icon_anchor(path: Path) -> tuple[float, float]:
+    """按可见图案的包围盒定位，忽略透明留白和极淡的边缘像素。"""
+    with Image.open(path) as image:
+        alpha = image.convert("RGBA").getchannel("A")
+        bounds = alpha.point([0] * 17 + [255] * 239).getbbox()
+        if bounds is None:
+            raise ValueError(f"装备图标完全透明或过淡：{path.name}")
+        left, top, right, bottom = bounds
+        return 50 * (left + right) / image.width, 50 * (top + bottom) / image.height
 
 
 # 展示順序僅用於樣板，搭配關係和條件來自各艦船的推薦表。
@@ -137,6 +149,7 @@ def build_gallery() -> list[tuple[str, str, str, list[tuple[str, list[str]]]]]:
             title=title,
             tier=tier,
             icon=icon,
+            anchor=icon_anchor(here / icon),
             targets=targets,
             data=data,
             gun=gun,
