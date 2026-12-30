@@ -1,4 +1,4 @@
-# 装备图鉴 V20
+# 海域与装备图鉴 V21.3
 
 此目录保存图鉴设计样本。插件运行时仍使用已安装的 Wiki 发布包。构建预览不会改动线上渲染器、舰船或兵装模板。
 
@@ -7,15 +7,16 @@
 安装 uv、Chrome 和 Noto Sans TC 字体。使用包含 `releases/latest.json`、`releases/.objects` 和对应七条 `data/cache` 页面缓存的 AL Wiki 工作目录。在插件仓库根目录运行以下命令，输出目录需尚未创建。
 
 ```sh
-uv run tools/equipment_v20/render.py --wiki /path/to/aluid_wiki_data --output /path/to/v20
+uv run tools/equipment_v20/render.py --wiki /path/to/aluid_wiki_data --output /path/to/v21
 ```
 
-打开输出目录的 `index.html` 切换七张装备卡，打开 `themes.html` 对照十四种底图。可直接复制完整输出目录进行离线预览。
+打开输出目录的 `atlas.html` 并排查看 3-4、12-4 和装备卡。对照按钮只切换装备背景，海域沿用 V21.2。点击「查看四張掉落海圖」可从维修工具卡打开海图原图。打开 `index.html` 切换七张装备卡，打开 `themes.html` 对照十四种底图。可直接复制完整输出目录进行离线预览。
 
 ## 文件与数据
 
 - `render.py` 校验发布包对象，并从舰船推荐表中读取示例舰船的槽位和条件。
 - `details.py` 读取七个样本的 Wiki 页面缓存，核对条目 ID 和标题。部分强化与机载槽位信息依赖这些页面，只有公开发布包时无法重建全部样本。
-- `card.jinja`、`ground.jinja` 与两份 CSS 负责布局和背景。`assets/` 存放生成的海港水彩与阵营底框。游戏图标和头像在构建时从本地发布包读取。
+- `stages.py` 读取普通主线海图、敌舰与掉落表，核对维修工具 T3 的主线图纸来源。两张海域样本的战术提示、补给点和旗舰名单按图整理。没有同名装备记录的图纸（如吉鲁鱼雷机 T3）使用通用图纸图标。
+- `card.jinja` 和 `stage.jinja` 共用 `ground.jinja` 与阵营样式。`atlas.css` 负责海域和装备掉落区。`assets/` 存放生成的海港水彩与阵营底框。游戏图标和头像在构建时从本地发布包读取。
 - 主图与罗盘在左侧文字区、卡片右边缘、卡片顶边和属性栏之间居中。`render.py` 读取图标的透明通道，按可见区域定位。各类图标只需单独设置显示宽度。
 - 生成的 HTML、截图和 Wiki 缓存留在输出目录或原工作目录，不随插件提交。

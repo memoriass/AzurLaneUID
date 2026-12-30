@@ -14,7 +14,7 @@
 .sheet.tulip{--sky:#ffceaa;--paper:#fffbef;--water:#a5dae9;--accent:#a75627}
 .sheet.collab{--sky:#bec9ff;--paper:#f7f3ff;--water:#ffcaeb;--accent:#654ca7}
 .ground,.ground img,.ground svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.ground{z-index:-2;overflow:hidden;color:var(--accent);mix-blend-mode:multiply;opacity:.83}
+.ground{z-index:-2;overflow:hidden;color:var(--accent);mix-blend-mode:multiply;opacity:.39}
 .ground img{
   filter:invert(1) hue-rotate(180deg) saturate(1.6) contrast(1.16);
   opacity:.41;

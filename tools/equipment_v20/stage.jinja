@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><title>{{code}} · {{ title|tc }}</title><link rel="stylesheet" href="atlas.css">
+<main class="sheet sea {{'deep' if code=='12-4' else ''}}">
+{% include 'ground.jinja' %}
+<header><svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="20" cy="20" r="16"/><path d="M27 10L23 23 12 30 16 17Z M16 17L23 23"/></svg><b>AZUR LANE</b><span>海域圖鑑</span><em>MAIN CAMPAIGN　/　{{code}}</em></header>
+<section class="lead"><strong>{{code}}</strong><div><div class="eyebrow">{{chapter|tc}} <i></i> 主線　/　普通</div><h1>{{title|tc}}</h1></div></section>
+<dl>{% for label,value,unit in stats %}<div><dt>{{label}}</dt><dd>{{value}}<small>{{unit}}</small></dd></div>{% endfor %}</dl>
+<div class="battle">
+<section class="chart"><h2>作戰海圖<small>SEA CHART</small><em>道中敵艦　Lv.{{level}}</em></h2>
+<a href="{{code}}.jpg"><img src="{{code}}.jpg" alt="{{title|tc}} 的原始海圖"></a>
+<div class="waypoints"><span><b>潛艇起點</b>{{sub}}</span><span><b>彈藥補給</b>F2</span></div></section>
+<section class="boss"><h2>敵方旗艦<small>BOSS</small><em>Lv.{{bosslv}}</em></h2>
+<div class="commanders">{% for n,img in bosses %}<div><img src="{{img}}" alt="">{{n|tc}}</div>{% endfor %}</div>
+<div class="coordinates">{{locations}}</div>
+<p><b>旗艦出現</b>道中 {{spawn}} 戰後</p><p><b>通關進度</b>擊敗旗艦 {{needed}} 次</p><p><b>全清戰數</b>含旗艦共 {{battles}} 戰</p>
+<aside>{{tip}}</aside></section></div>
+<div class="goals"><b>三星條件</b><span><i>✦</i>擊破敵方旗艦</span><span><i>✦</i>擊破護衛艦隊 {{count}} 次</span><span><i>✦</i>擊破所有敵艦</span></div>
+<section class="loot"><h2>裝備圖紙<small>BLUEPRINTS</small><em>{{plans|length}} 種</em></h2>
+<div class="prints">{% for label,tier,img in plans %}<div><div>{% if img %}<img src="{{img}}" alt="">{% else %}<svg viewBox="0 0 128 112"><path fill="#e5f3fa" stroke="#477a9f" stroke-width="3" d="M27 8h55l20 20v76H27Z M81 8v21h21"/><path fill="#477a9f" d="M60 40q4-12 8 0l1 13 24 14v6l-25-6-1 13 8 6v4l-11-3-11 3v-4l8-6-1-13-25 6v-6l24-14Z"/></svg>{% endif %}<span>{{tier}}</span></div><p>{% for part in label.split('|') %}<span>{{part|tc}}</span>{% endfor %}</p></div>{% endfor %}</div></section>
+<section class="loot"><h2>艦船掉落<small>SHIP DROPS</small><em>依 Wiki 掉落表列示</em></h2>
+<div class="drops">{% for t,ships in drops %}<b>{{t|tc}}</b><p>{% for name in ships %}<span>{{name|tc}}</span>{% endfor %}</p>{% endfor %}</div></section>
+<footer><span>Created by <b>AzurLaneUID</b>　·　Powered by <b>GsCore</b></span><span>資料來源　AL WIKI DATA　/　BWIKI ID · {{page}}</span></footer>
+</main></html>

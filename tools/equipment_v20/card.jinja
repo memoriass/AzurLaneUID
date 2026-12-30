@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><title>{{ title|tc }} · ALUID</title><link rel="stylesheet" href="ui.css"></head>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>{{ title|tc }} · ALUID</title><link rel="stylesheet" href="{{ 'atlas' if routes else 'ui' }}.css"></head>
 <body>
 {% macro label(cn,en) %}<h2>{{ cn }}<small>{{ en }}</small></h2>{% endmacro %}
 {% macro icon_stat(name) %}
@@ -106,9 +106,23 @@
     {% endfor %}
     </div>
   </section>
+  {% if routes %}
+  <section class="routes">
+    <h2>主線圖紙掉落<small>BLUEPRINT LOCATIONS</small><em>旗艦於指定戰數後出現</em></h2>
+    <article>
+    {% for route in routes %}
+      <a href="{{ route.code }}.jpg">
+        <img alt="{{ route.code }}" src="{{ route.code }}.jpg">
+        <strong><b>{{ route.code }}</b>{{ route.title|tc }}</strong>
+        <p>道中 {{ route.spawn }} 戰　旗艦 Lv.{{ route.level }}</p>
+      </a>
+    {% endfor %}
+    </article>
+  </section>
+  {% endif %}
   <section class="origin">
-    {{ label('取得途徑','SOURCES') }}
-    {% for k,group in sources %}
+    {{ label('其他取得途徑' if routes else '取得途徑','SOURCES') }}
+    {% for k,group in sources if not routes or k != '主线海域' %}
     <div><b>{{ k|tc }}</b><p>{% for v in group[:(4 if k=='作战档案' else 3) if k in ['作战档案','活动海域'] else 99] %}<span>{{ v|tc }}</span>{% endfor %}{% if (k=='作战档案' and group|length>4) or (k=='活动海域' and group|length>3) %}<small>等 {{ group|length }} 處</small>{% endif %}</p></div>
     {% endfor %}
   </section>

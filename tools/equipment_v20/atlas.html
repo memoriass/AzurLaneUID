@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>海域與艦裝圖鑑 · ALUID</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(125deg,#e1f1f5,#f9f9f6 49%,#eeeaf6) fixed;color:#18364b;font:500 16px/1.5 "Noto Sans TC",sans-serif}
+main{width:min(1490px,95%);margin:auto;padding:24px 0 60px}nav,header,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{justify-content:space-between}h1{margin:0;font-size:26px}h1 small{letter-spacing:.12em;color:#40738c;font:700 13px Arial;display:block;margin-bottom:4px}
+button,a{border:0;font:inherit;text-decoration:none;color:#22576f;cursor:pointer}button{padding:8px 15px;background:#ffffffa8;border-radius:40px;font-size:15px}button[aria-pressed=true]{background:#185e75;color:#fff}
+article{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:15px}header{margin-bottom:12px;min-height:44px;gap:8px}header a{font-size:14px;margin-left:auto}img{width:100%;border-radius:12px;box-shadow:0 10px 30px #15364d1a;display:block}figure{margin:0;min-width:0}section a{padding:7px 10px;border-bottom:1px solid #28658255}figure+figure button[aria-pressed=true]{background:#71528e}
+@media(max-width:850px){article{grid-template-columns:1fr}main{max-width:720px}button{font-size:14px;padding:7px 12px}header{gap:6px}section a{font-size:14px;padding:5px 0}h1{font-size:22px}}
+</style></head><body><main>
+<nav><h1><small>AZUR LANE　/　ALUID　　21.3</small>海域與艦裝圖鑑</h1><section><button id="contrast" aria-pressed="false">對照裝備 V21.2</button><a href="index.html">七款裝備圖鑑 ↗</a><a href="repair.html">查看四張掉落海圖 ↗</a></section></nav>
+<article><figure><header><button aria-pressed="true" data-src="3-4">3-4</button><button aria-pressed="false" data-src="12-4">12-4</button><a href="3-4.png">原尺寸 ↗</a></header><a href="3-4.png"><img src="3-4.png" alt="3-4 最後的反擊"></a></figure>
+<figure id="equipment"><header><button aria-pressed="true" data-src="repair">維修工具 T3</button><button aria-pressed="false" data-src="885">V20 版式</button><button aria-pressed="false" data-src="683">F6F 地獄貓</button><a href="repair.png">原尺寸 ↗</a></header><a href="repair.png"><img src="repair.png" alt="維修工具 T3"></a></figure></article>
+</main><script>
+const contrast=document.querySelector('#contrast')
+const refresh=[]
+for(const box of document.querySelectorAll('figure')){
+ const buttons=box.querySelectorAll('button[data-src]')
+ function update(){
+  const active=box.querySelector('[data-src][aria-pressed=true]')
+  const file=active.dataset.src
+  const compare=box.id==='equipment' && contrast.ariaPressed==='true'
+  const src=(compare?'before/':'')+file+'.png'
+  for(const a of box.querySelectorAll('a'))a.href=src
+  box.querySelector('img').src=src
+  box.querySelector('img').alt=active.textContent
+ }
+ refresh.push(update)
+ for(const btn of buttons)btn.onclick=()=>{for(const b of buttons)b.setAttribute('aria-pressed',b===btn);update()}
+}
+contrast.onclick=()=>{
+ const show=contrast.ariaPressed!=='true'
+ contrast.ariaPressed=String(show)
+ contrast.textContent=show?'返回 V21.3':'對照裝備 V21.2'
+ for(const update of refresh)update()
+}
+</script></body></html>

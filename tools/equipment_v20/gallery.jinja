@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALUID · 艦裝圖鑑 V20</title>
+<title>ALUID · 艦裝圖鑑 V21.3</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(152deg,#def5ff,#fff9e9 60%,#d6f7f6);color:#254962;font:500 16px "Noto Sans TC",sans-serif}
@@ -23,7 +23,7 @@ details{margin:20px 6px;padding:15px 20px;background:#ffffffb8;border-radius:16p
 </style></head><body><main>
 {% for pair in pairs %}
 <section>
-  <header><strong>艦裝圖鑑</strong><a href="themes.html">陣營底圖總覽　↗</a>
+  <header><strong>艦裝圖鑑</strong><a href="atlas.html">海域與裝備對照　↗</a><a href="themes.html">陣營底圖總覽　↗</a>
     <nav aria-label="切換裝備">{% for file,title,icon,sources in pair %}
       <button data-src="{{ file }}.png" aria-pressed="{{ 'true' if loop.first else 'false' }}"><img src="{{ icon }}" alt="">{{ title.split()[-1] if 'Mk' in title else title|tc }}</button>
     {% endfor %}</nav>

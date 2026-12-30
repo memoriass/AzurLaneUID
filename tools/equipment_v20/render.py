@@ -12,12 +12,13 @@ from pathlib import Path
 from PIL import Image
 from jinja2 import Environment, StrictUndefined, FileSystemLoader
 from opencc import OpenCC
+from stages import SAMPLES, build_stages
 from details import obtain, get_details
 from markupsafe import Markup, escape
 from playwright.sync_api import sync_playwright
 
 source = Path(__file__).resolve().parent
-parser = argparse.ArgumentParser(description="生成 V20 装备图鉴样本")
+parser = argparse.ArgumentParser(description="生成海域与装备图鉴样本")
 parser.add_argument("--wiki", type=Path, required=True, help="本地 aluid_wiki_data 目录")
 parser.add_argument("--output", type=Path, required=True, help="新建预览输出目录")
 args = parser.parse_args()
@@ -144,7 +145,7 @@ def build_gallery() -> list[tuple[str, str, str, list[tuple[str, list[str]]]]]:
         theme, code = themes[nation] if nation in themes else themes["联动"]
         targets = "、".join(data["targets"]).replace("主: ", "").split("、")
         sources = obtain(data["obtain_methods"])
-        page = card.render(
+        context = dict(
             item=item,
             title=title,
             tier=tier,
@@ -162,7 +163,11 @@ def build_gallery() -> list[tuple[str, str, str, list[tuple[str, list[str]]]]]:
             code=code,
             theme=theme,
         )
-        (here / f"{key}.html").write_text(page, encoding="utf-8")
+        (here / f"{key}.html").write_text(card.render(**context, routes=[]), encoding="utf-8")
+        if key == "885":
+            codes = next(group for label, group in sources if label == "主线海域")
+            routes = build_stages(here, env, objects, read_asset, save_asset, codes)
+            (here / "repair.html").write_text(card.render(**context, routes=routes), encoding="utf-8")
         pages.append((key, title, icon, sources))
         print(key, title, len(ships[key]), examples)
     return pages
@@ -180,18 +185,23 @@ wording = {
 if __name__ == "__main__":
     here.mkdir(parents=True, exist_ok=False)
     shutil.copytree(source / "assets", here / "assets")
-    for stylesheet in ("ui.css", "themes.css"):
-        shutil.copyfile(source / stylesheet, here / stylesheet)
+    for filename in ("ui.css", "themes.css", "atlas.css", "atlas.html"):
+        shutil.copyfile(source / filename, here / filename)
+    (here / "before").mkdir()
     pages = build_gallery()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True)
         page = browser.new_page(viewport={"width": 1520, "height": 1160})
-        for key, *_ in pages:
+        for key in [*samples, *SAMPLES, "repair"]:
             page.goto((here / f"{key}.html").as_uri())
             page.evaluate("document.fonts.ready")
             page.evaluate("Promise.all([...document.images].map(img => img.decode()))")
             page.locator(".sheet").screenshot(path=here / f"{key}.png", omit_background=True, timeout=90000)
             print(key, page.locator(".sheet").bounding_box())
+            if key in ("repair", "683", "885"):
+                previous_style = ".sheet:not(.sea) .ground{opacity:.39}.hero:before{opacity:.21}"
+                page.add_style_tag(content=previous_style)
+                page.locator(".sheet").screenshot(path=here / "before" / f"{key}.png", omit_background=True)
         browser.close()
     (here / "index.html").write_text(env.get_template("gallery.jinja").render(pairs=[pages]), encoding="utf-8")
     (here / "themes.html").write_text(env.get_template("themes.jinja").render(themes=themes), encoding="utf-8")
